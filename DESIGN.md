@@ -6,7 +6,7 @@ Status: preliminary visual and introductory content baseline accepted on 2026-12
 Futuristic luxury, digital intelligence, liquid chrome, and restrained mauve. Preserve the approved homepage composition, typography, geometry, motion and dark palette unless the owner requests a change. English default and Arabic RTL with equivalent content. Keep the identity technology-agnostic and 80% professional / 20% personal.
 
 ## Content
-Focus on professional technology experience since 2021, enterprise software engineering, systems architecture, technical leadership, ongoing MSc Data Science at NTU, and applied AI interests. Do not mention the earlier biology background in website or GitHub profile copy. Distinguish current practice, ongoing study, and future ambitions. Do not publish confidential employer information, unverified metrics, private contact details, or unfinished credentials as achievements.
+Focus on professional technology experience since 2021, enterprise software engineering, systems architecture, technical leadership, ongoing MSc Data Science at NTU, and applied AI interests. Keep public copy focused on the current technology career and current academic direction. Distinguish current practice, ongoing study, and future ambitions. Do not publish confidential employer information, unverified metrics, private contact details, or unfinished credentials as achievements.
 
 ## Roadmap (proposed)
 1. Refine mobile, accessibility, performance and WebGL fallback; test both languages.
@@ -20,3 +20,6 @@ Domain: afnanaltamimi.com. GitHub Pages serves main. V1.0 launch authorized; pub
 
 ## Maintenance
 The accepted baseline is index.html, first developed in design/first-prototype. Preserve it in Git history and develop incrementally; do not replace the design with a generic portfolio. The inline HTML/CSS/JS architecture is a prototype decision, not a mandated production stack. Prior preview checks covered responsive sizes and language switching; WebGL was not fully verified.
+
+## V1.2 — Chrome identity
+The owner selected the intertwined AA monogram with an infinity-like metallic ribbon, silver and mauve reflections, on 2026-12-10. Preserve the original selected shape. Use a compact optimized raster version for the header, footer and browser icon; keep larger artwork separate for future hero experiments. The LinkedIn cover is a separate plain dark gradient without the mark. Added sticky navigation, active-section indication, scroll progress, pointer-responsive lighting and reduced-motion-aware effects. Retain existing professional content, bilingual support and domain configuration.
