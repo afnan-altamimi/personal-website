@@ -1,6 +1,6 @@
 # Connected Intelligence — V1.0
 
-Status: preliminary visual and introductory content baseline accepted on 2026-12-10. Not authorization for public website deployment.
+Status: preliminary visual and introductory content baseline accepted on 2026-12-10. Owner explicitly authorized public launch of V1.0 on 2026-12-10.
 
 ## Identity
 Futuristic luxury, digital intelligence, liquid chrome, and restrained mauve. Preserve the approved homepage composition, typography, geometry, motion and dark palette unless the owner requests a change. English default and Arabic RTL with equivalent content. Keep the identity technology-agnostic and 80% professional / 20% personal.
@@ -16,7 +16,7 @@ Focus on professional technology experience since 2021, enterprise software engi
 5. Extend SEO and automated validation for launch.
 
 ## Deployment
-Domain: afnanaltamimi.com. GitHub Pages serves main. Keep Coming Soon on main until explicit launch authorization. Preserve CNAME and existing DNS configuration. The current prototype uses noindex and must be reviewed before enabling indexing. Development branches in this public repository are publicly accessible; private career data belongs only in career-private.
+Domain: afnanaltamimi.com. GitHub Pages serves main. V1.0 launch authorized; publish approved index.html on main. Future content changes still require publication approval. Preserve CNAME and existing DNS configuration. Launch version removes prototype noindex and sets the canonical domain. Development branches in this public repository are publicly accessible; private career data belongs only in career-private.
 
 ## Maintenance
-The accepted prototype is index.html in design/first-prototype. Preserve it in Git history and develop incrementally; do not replace the design with a generic portfolio. The inline HTML/CSS/JS architecture is a prototype decision, not a mandated production stack. Prior preview checks covered responsive sizes and language switching; WebGL was not fully verified.
+The accepted baseline is index.html, first developed in design/first-prototype. Preserve it in Git history and develop incrementally; do not replace the design with a generic portfolio. The inline HTML/CSS/JS architecture is a prototype decision, not a mandated production stack. Prior preview checks covered responsive sizes and language switching; WebGL was not fully verified.
