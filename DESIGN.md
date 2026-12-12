@@ -23,3 +23,7 @@ The accepted baseline is index.html, first developed in design/first-prototype. 
 
 ## V1.2 — Chrome identity
 The owner selected the intertwined AA monogram with an infinity-like metallic ribbon, silver and mauve reflections, on 2026-12-10. Preserve the original selected shape. Use a compact optimized raster version for the header, footer and browser icon; keep larger artwork separate for future hero experiments. The LinkedIn cover is a separate plain dark gradient without the mark. Added sticky navigation, active-section indication, scroll progress, pointer-responsive lighting and reduced-motion-aware effects. Retain existing professional content, bilingual support and domain configuration.
+
+## V2.0 — Galaxy (approved 2026-12-12)
+The owner approved the interactive galaxy experience as the official homepage and authorized its publication on 2026-12-12. Single-file Three.js 0.160 scene (loaded from jsDelivr): procedurally baked Andromeda-inspired backdrop and nebula, liquid-chrome extruded A at the centre, six planets for Software Engineering, Data Science, Applied AI, Systems Architecture, Enterprise Systems and Technical Leadership, cinematic camera flights, touch/pinch orbit controls, English and Arabic RTL, adaptive quality for mobile. Visuals and content must stay as approved unless the owner requests a change.
+Backup of the previous live site (V1.2, commit f153811): `backups/site-v1.2-f153811.zip`, and the commit itself in main's history. To roll back, restore index.html from f153811.
