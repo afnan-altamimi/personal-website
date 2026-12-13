@@ -46,3 +46,11 @@ No change to design, content or identity. Requested because the galaxy stuttered
 - Analytic picking (no per-triangle raycasts), one draw call for all orbit lines, shared planet shader, no per-frame layout reads.
 - The engine starts 1.5 s after load, or immediately on the visitor's first interaction.
 - Backup of V3.0: `backups/site-v3.0-8d805c5.zip`.
+
+## V3.2 — Career & Portfolio Expansion (approved and published 2026-12-13)
+Content update approved by the owner on 2026-12-13 from her private career brief (the brief itself is not published). No change to the galaxy, planets, chrome A, palette or V3.1 performance work.
+- Projects: 13 project groups in five domains (Education Technology 3, HR Technology 4, Financial Systems 1, LegalTech & Corporate Governance 3, Enterprise Systems & Integration 2). Six are featured and shown first; "All projects" shows all 13. Each detail has overview, key contributions, purpose and impact, technical expertise and related projects. Project groups are editorial groupings of professional work, not separate commercial products.
+- Employer names appear only on projects whose link is confirmed; others read "Professional work".
+- Updated hero, About, experience bullets, eight skill groups plus academic focus, leadership stages, resume page (summary, six selected projects, compact skills) and metadata. The "4 business domains" highlight became "Cross-industry enterprise solutions".
+- Older project links (#project-erp, -school, -attendance, -performance, -legal, -compliance, -telegram, -reporting) redirect to their new entries.
+- Backup of V3.1: `backups/site-v3.1-820a5f6.zip`.

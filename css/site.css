@@ -73,6 +73,7 @@ main{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:calc(var
 .hl li{padding:14px 14px 14px 0;display:flex;flex-direction:column;gap:2px}
 [dir=rtl] .hl li{padding:14px 0 14px 14px}
 .hl b{font-family:var(--fd);font-weight:300;font-size:30px;line-height:1.1;color:#fff}
+.hl b.w{font-size:22px;line-height:1.5;white-space:nowrap}
 .hl span{font-size:13px;color:var(--muted);line-height:1.35}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .nogl [data-view=galaxy],.pv:not(.js) [data-view=galaxy]{display:none}
@@ -131,7 +132,7 @@ ul.pts li::marker{color:var(--violet)}
 .job summary{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 22px;cursor:pointer}
 .job summary::-webkit-details-marker{display:none}
 .jt{display:flex;flex-direction:column}
-.jt b{font-size:24px;line-height:1.25}
+.jt b,.jt .jn{font-size:24px;line-height:1.25;font-weight:300;margin:0}
 .jt span{color:var(--violet);font-size:15px;margin-top:2px}
 .jm{color:var(--muted);font-size:14px;text-align:end;flex:none}
 .job details>:not(summary){margin-inline:22px}
@@ -147,7 +148,9 @@ ul.pts li::marker{color:var(--violet)}
 .pgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .pc a{display:flex;flex-direction:column;gap:6px;height:100%;padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--card);text-decoration:none;transition:border-color .3s,transform .3s}
 .pc a:hover{border-color:rgba(197,165,225,.6);transform:translateY(-2px)}
-.pn2{font-family:var(--fd);font-size:13px;color:var(--dim)}
+.pn2{font-family:var(--fd);font-size:13px;color:var(--dim);display:flex;align-items:center;gap:10px}
+.fbadge{font-family:inherit;font-size:11px;letter-spacing:.04em;color:var(--violet);border:1px solid rgba(197,165,225,.4);border-radius:999px;padding:1px 9px}
+.alias{display:block;position:relative;top:-80px}
 .pcat{font-size:13px;color:var(--violet)}
 .pc b{font-size:21px;line-height:1.25}
 .po{font-size:14px;color:var(--ink);opacity:.85}
@@ -226,6 +229,7 @@ ol.nums li::marker{color:var(--violet);font-family:Inter,sans-serif}
 .gx .hl{margin-top:16px;max-width:560px}
 .gx .hl li{padding:10px 10px 10px 0}
 .gx .hl b{font-size:22px}
+.gx .hl b.w{font-size:16px;line-height:1.55}
 .gx .hl span{font-size:12px}
 .gx .cta{margin-top:16px}
 .gx [data-view=galaxy]{display:none}

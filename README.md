@@ -1,6 +1,6 @@
 # afnanaltamimi.com
 
-Personal website of Afnan Altamimi — **V3.1** (V3.0 Professional Portfolio, performance-optimised). Static site served by GitHub Pages from `main` (custom domain in `CNAME`).
+Personal website of Afnan Altamimi — **V3.2 — Career & Portfolio Expansion** (galaxy identity and V3.1 performance work unchanged). Static site served by GitHub Pages from `main` (custom domain in `CNAME`).
 
 ## Structure
 | Path | Role |
@@ -16,10 +16,10 @@ Personal website of Afnan Altamimi — **V3.1** (V3.0 Professional Portfolio, pe
 | `css/site.css`, `css/resume.css` | Styles |
 | `fonts/` | Self-hosted Outfit, Inter, IBM Plex Sans Arabic (OFL) |
 | `scripts/build.mjs` | Pre-renders content into the HTML, refreshes JSON-LD and `sitemap.xml` |
-| `backups/` | Zips of previous releases (V1.2, V2.0, V3.0) |
+| `backups/` | Zips of previous releases (V1.2, V2.0, V3.0, V3.1) |
 
 ## Updating content
-1. Edit `js/content.js` (both `en` and `ar`). To add a project, add an entry to `projects` and its id to the matching role's `projects` list in `experience`.
+1. Edit `js/content.js` (both `en` and `ar`). Projects have a `domain` (one of `filters`), `featured`, optional `org` (only where the employer link is confirmed), `related` (real relationships only) and `aliases` (older `#project-…` links that should open it). Only add content the owner has approved.
 2. Run `node scripts/build.mjs` (Node 20+).
 3. Commit to a branch, open a pull request, merge to `main`.
 
@@ -31,4 +31,4 @@ Only needed if a planet look in `js/shaders.js` (`PLANET_FS`, `ANDRO_FS`, `SKY_F
 The engine picks a quality tier (ultra, high, balanced, low) from the device and then from the measured frame rate; only resolution, bloom resolution, anti-aliasing and particle count change. Add `?q=high` (or `ultra`, `balanced`, `low`) to pin a tier when testing; `window.__gxStats` shows the tier and measured fps. Rendering stops in portfolio view and in background tabs, and drops to about 30 fps while a panel or dialog is open.
 
 ## Shareable links
-`#about`, `#experience`, `#projects`, `#expertise`, `#education`, `#leadership`, `#contact`, `#project-<id>` (for example `#project-erp`), `#portfolio`, `#galaxy`.
+`#about`, `#experience`, `#projects`, `#expertise`, `#education`, `#leadership`, `#contact`, `#project-<id>` (for example `#project-school-management`; older V3.0 project links redirect to the project that now covers them), `#portfolio`, `#galaxy`.
