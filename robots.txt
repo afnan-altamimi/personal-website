@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /backups/
 Sitemap: https://afnanaltamimi.com/sitemap.xml
