@@ -27,3 +27,12 @@ The owner selected the intertwined AA monogram with an infinity-like metallic ri
 ## V2.0 — Galaxy (approved 2026-12-12)
 The owner approved the interactive galaxy experience as the official homepage and authorized its publication on 2026-12-12. Single-file Three.js 0.160 scene (loaded from jsDelivr): procedurally baked Andromeda-inspired backdrop and nebula, liquid-chrome extruded A at the centre, six planets for Software Engineering, Data Science, Applied AI, Systems Architecture, Enterprise Systems and Technical Leadership, cinematic camera flights, touch/pinch orbit controls, English and Arabic RTL, adaptive quality for mobile. Visuals and content must stay as approved unless the owner requests a change.
 Backup of the previous live site (V1.2, commit f153811): `backups/site-v1.2-f153811.zip`, and the commit itself in main's history. To roll back, restore index.html from f153811.
+
+## V3.0 — Professional Portfolio (approved and published 2026-12-13)
+The owner approved the content and its publication on 2026-12-13. The galaxy stays the visual identity; the portfolio is the professional identity.
+- Two experiences: Galaxy (default; six planets = Experience, Projects, Technical Expertise, Education, Technical Leadership, Contact; the chrome A = About) and Portfolio view (all content on one scrollable page). Same palette, type and chrome identity.
+- Content is in `js/content.js` only, approved verbatim by the owner; Arabic translations cover all content. Do not add roles, projects, metrics or certifications that are not in that file.
+- Content is visible immediately (pre-rendered); the 3D engine loads after the page is ready and never blocks reading. Without WebGL or JavaScript the full portfolio is shown.
+- Planet looks: Experience = ocean world, Projects = ringed giant, Expertise = obsidian network world, Education = fractured ice, Leadership = rose desert with moon, Contact = cratered rock.
+- Project illustrations are abstract and labelled as such; no screenshots, client data or company code.
+- Backup of V2.0: `backups/site-v2.0-1132ba7.zip`.
