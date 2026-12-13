@@ -31,6 +31,8 @@ article{margin-bottom:12px}
 ul{margin:4px 0 0;padding-inline-start:20px}
 li{margin-bottom:3px}
 .rp li{margin-bottom:6px}
+.rl{font-size:13px;color:#3d3547;margin-top:6px!important}
+a{color:inherit}
 .rk{margin:0}
 .rk div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;padding:4px 0}
 .rk dt{font-weight:500}

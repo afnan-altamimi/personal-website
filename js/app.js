@@ -2,8 +2,8 @@
  * Interface: views (galaxy / portfolio), routing, language, panels, project dialog.
  * Content lives in content.js, templates in render.js, the 3D scene in galaxy.js.
  */
-import { site, ui, sections, projects } from './content.js';
-import * as R from './render.js';
+import { site, ui, sections, projects } from './content.js?v=3.2';
+import * as R from './render.js?v=3.2';
 
 const $ = s => document.querySelector(s);
 const root = document.documentElement;
@@ -13,7 +13,7 @@ const SECS = ['about', ...sections.map(s => s.id)];
 let lang = root.lang === 'ar' ? 'ar' : 'en';
 let G = null;            // galaxy API once loaded
 let panelId = null;      // section shown in the galaxy panel
-let filter = 'all';
+let filter = 'featured';   // the six featured projects first; 'All projects' shows all 13
 const t = () => ui[lang];
 const isGx = () => root.classList.contains('gx');
 const title = id => id === 'about' ? R.esc(ui[lang].aboutA) : R.esc(sections.find(s => s.id === id)[lang]);
@@ -79,8 +79,12 @@ function setView(v, target) {
 }
 
 /* ---------- routing (plain #name hashes) ---------- */
+// older shared links (#project-erp, #project-school, ...) open the project that now covers them
+const ALIAS = {};
+projects.forEach(p => (p.aliases || []).forEach(a => { ALIAS['project-' + a] = 'project-' + p.id; }));
 function route(initial) {
-  const h = decodeURIComponent(location.hash.slice(1));
+  let h = decodeURIComponent(location.hash.slice(1));
+  if (ALIAS[h]) { h = ALIAS[h]; history.replaceState(null, '', '#' + h); }
   if (h.startsWith('project-') && projects.some(p => 'project-' + p.id === h)) {
     if (initial) { if (isGx()) setView('portfolio', 'projects'); else document.getElementById('projects')?.scrollIntoView(); }
     openProject(h.slice(8), false); return;

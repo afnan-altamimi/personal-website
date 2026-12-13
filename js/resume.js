@@ -1,6 +1,6 @@
 /* Printable resume: rendered from the same content as the site. */
-import { ui } from './content.js';
-import { resume } from './render.js';
+import { ui } from './content.js?v=3.2';
+import { resume } from './render.js?v=3.2';
 const root = document.documentElement, $ = s => document.querySelector(s);
 let lang = root.lang === 'ar' ? 'ar' : 'en';
 function render() {
