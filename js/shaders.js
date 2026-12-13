@@ -167,30 +167,33 @@ export const PLANET_VS = `varying vec2 vUv; varying vec3 vN; varying vec3 vT; va
 void main(){ vUv=uv; vec3 n=normalize(position); vec3 t=normalize(cross(vec3(0.,1.,0.),n)+vec3(1e-4,0.,0.));
  vN=normalize(mat3(modelMatrix)*n); vT=normalize(mat3(modelMatrix)*t);
  vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
-export const PLANET_RFS = `uniform sampler2D map, emap; uniform vec3 L, atm, tint; uniform float atmK, specK, emK, bumpK, cloudK, time; uniform vec2 texel;
+export const PLANET_RFS = `uniform sampler2D map, aux; uniform vec3 L, atm, tint; uniform float atmK, specK, emK, bumpK, cloudK, time; uniform vec2 texel;
 varying vec2 vUv; varying vec3 vN; varying vec3 vT; varying vec3 vW;
 void main(){
- vec4 t=texture2D(map,vUv);
- float hx=texture2D(map,vUv+vec2(texel.x,0.)).a-t.a;
- float hy=texture2D(map,vUv+vec2(0.,texel.y)).a-t.a;
+ vec3 t=texture2D(map,vUv).rgb;
+ vec2 a=texture2D(aux,vUv).rg;               // r: height, g: emissive network or cloud cover
+ float hx=texture2D(aux,vUv+vec2(texel.x,0.)).r-a.x;
+ float hy=texture2D(aux,vUv+vec2(0.,texel.y)).r-a.x;
  vec3 N=normalize(vN); vec3 Tg=normalize(vT-N*dot(N,vT)); vec3 B=cross(N,Tg);
  vec3 n=normalize(N-(Tg*hx+B*hy)*bumpK);
  vec3 V=normalize(cameraPosition-vW);
- vec3 alb=pow(t.rgb,vec3(2.2))*tint;
- float macro=smoothstep(-.14,.32,dot(N,L));
+ vec3 alb=pow(t,vec3(2.2))*tint;
+ float NL=dot(N,L);
+ float macro=smoothstep(-.14,.32,NL);
  float cl=0.;
- if(cloudK>0.){ cl=texture2D(emap,vUv+vec2(time*.0035,0.)).r*cloudK;
-   float sh=texture2D(emap,vUv+vec2(time*.0035-.006,.003)).r*cloudK;
+ if(cloudK>0.){ float o=time*.0035; cl=texture2D(aux,vUv+vec2(o,0.)).g*cloudK;
+   float sh=texture2D(aux,vUv+vec2(o-.006,.003)).g*cloudK;
    alb*=1.-sh*.45; alb=mix(alb,vec3(.86,.86,.92),cl); n=normalize(mix(n,N,cl)); }
  float dif=max(dot(n,L),0.)*macro;
  vec3 col=alb*dif*vec3(1.,.97,.95)*1.85 + alb*vec3(.010,.008,.016);
- float water=(1.-step(.02,t.a))*(1.-cl);
- vec3 H=normalize(L+V);
- col+=pow(max(dot(n,H),0.),70.)*specK*water*macro*vec3(1.,.95,.92)*1.6;
- col+=pow(max(dot(n,H),0.),12.)*specK*.04*macro;
- if(emK>0.){ float e=texture2D(emap,vUv).r; col+=vec3(.80,.66,1.)*e*emK*(1.-smoothstep(-.25,.12,dot(N,L))) + vec3(.6,.5,.85)*e*emK*.06; }
- float fr=pow(1.-max(dot(N,V),0.),2.6);
- col+=atm*fr*atmK*smoothstep(-.35,.7,dot(N,L))*1.3;
+ float water=(1.-step(.02,a.x))*(1.-cl);
+ float nh=max(dot(n,normalize(L+V)),0.);
+ float nh2=nh*nh, nh4=nh2*nh2, nh12=nh4*nh4*nh4;
+ col+=pow(nh,70.)*specK*water*macro*vec3(1.,.95,.92)*1.6;
+ col+=nh12*specK*.04*macro;
+ if(emK>0.){ col+=vec3(.80,.66,1.)*a.y*emK*(1.-smoothstep(-.25,.12,NL)) + vec3(.6,.5,.85)*a.y*emK*.06; }
+ float f1=1.-max(dot(N,V),0.); float fr=pow(f1,2.6);
+ col+=atm*fr*atmK*smoothstep(-.35,.7,NL)*1.3;
  col=mix(col,atm*dif*.6,fr*.35*atmK);
  gl_FragColor=vec4(col,1.);
  #include <tonemapping_fragment>
