@@ -36,3 +36,13 @@ The owner approved the content and its publication on 2026-12-13. The galaxy sta
 - Planet looks: Experience = ocean world, Projects = ringed giant, Expertise = obsidian network world, Education = fractured ice, Leadership = rose desert with moon, Contact = cratered rock.
 - Project illustrations are abstract and labelled as such; no screenshots, client data or company code.
 - Backup of V2.0: `backups/site-v2.0-1132ba7.zip`.
+
+## V3.1 — Performance (approved and published 2026-12-13)
+No change to design, content or identity. Requested because the galaxy stuttered while loading and navigating.
+- Procedural textures are pre-baked to WebP (`assets/tex/`, 768px set for phones and tablets) instead of being generated on the GPU at load.
+- Adaptive quality tiers (ultra / high / balanced / low) chosen from the device, then from measured fps; the look stays the same, only resolution, bloom resolution, MSAA and particle density change.
+- Rendering stops in portfolio view and in background tabs, runs at ~30 fps while reading a panel or dialog, and recovers from WebGL context loss by showing the portfolio and rebuilding the galaxy on demand.
+- Intro shortened to 3.4 s and skippable; planets and labels can be selected during the intro and during flights; flights are 1.7-1.9 s and interruptible; the panel opens at 45% of the flight.
+- Analytic picking (no per-triangle raycasts), one draw call for all orbit lines, shared planet shader, no per-frame layout reads.
+- The engine starts 1.5 s after load, or immediately on the visitor's first interaction.
+- Backup of V3.0: `backups/site-v3.0-8d805c5.zip`.

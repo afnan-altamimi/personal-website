@@ -22,14 +22,18 @@ const title = id => id === 'about' ? R.esc(ui[lang].aboutA) : R.esc(sections.fin
 function navHTML() {
   return `<nav id="nav" aria-label="${R.esc(t().sections)}">${SECS.map(id => `<a href="#${id}" data-sec="${id}">${title(id)}</a>`).join('')}</nav>`;
 }
-function renderAll() {
+function renderAll(boot) {
   const T = t();
   root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = T[el.dataset.t]; });
-  $('#hero').innerHTML = R.hero(lang);
-  $('#hero').setAttribute('aria-label', lang === 'ar' ? 'مقدمة' : 'Introduction');
-  $('#nav').outerHTML = navHTML();
-  $('#pf').innerHTML = R.portfolio(lang);
+  // index.html already holds the English content (scripts/build.mjs): on first load only Arabic needs a render
+  const pre = boot && lang === 'en' && $('#pf').firstElementChild;
+  if (!pre) {
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = T[el.dataset.t]; });
+    $('#hero').innerHTML = R.hero(lang);
+    $('#hero').setAttribute('aria-label', lang === 'ar' ? 'مقدمة' : 'Introduction');
+    $('#nav').outerHTML = navHTML();
+    $('#pf').innerHTML = R.portfolio(lang);
+  }
   applyFilter(document.querySelector('#pf .pgrid'));
   const lg = $('#lg'); lg.textContent = T.lang; lg.lang = T.langCode;
   $('#rbtn').textContent = T.resume; $('#rbtn').href = 'resume.html' + (lang === 'ar' ? '#ar' : '');
@@ -65,7 +69,7 @@ function setView(v, target) {
     if (location.hash && location.hash !== '#galaxy') history.replaceState(null, '', '#galaxy');
   } else {
     closePanel();
-    if (G) setTimeout(() => { if (!isGx()) G.pause(); }, 900);
+    if (G) G.pause();
     root.classList.remove('away');
     requestAnimationFrame(() => {
       const el = target && document.getElementById(target);
@@ -100,33 +104,57 @@ function shift() {
   const w = Math.min(540, innerWidth * .44);
   return { x: (lang === 'ar' ? -1 : 1) * w * .5, y: 0 };
 }
+const lblW = [], lblT = [];
 function renderLabels() {
+  lblW.length = 0; lblT.length = 0;
   const box = $('#labels');
   box.innerHTML = sections.map(s => `<button type="button" class="lbl off" data-planet="${s.planet}" data-sec="${s.id}"><i></i><span>${R.esc(s[lang])}</span></button>`).join('') +
     `<button type="button" class="lbl a off" data-sec="about"><span>${R.esc(t().aboutA)}</span></button>`;
 }
-function frame(info, state, a) {
-  const show = state === 'home' && isGx() && !panelEl.classList.contains('open');
+const labelsBox = $('#labels');
+function wantLabels() { return isGx() && !panelEl.classList.contains('open') && !root.classList.contains('away') && !dlg.open; }
+function placeLabel(k, b, on, x, y) {
+  if (b.classList.contains('off') === on) b.classList.toggle('off', !on);
+  if (!on) return;
+  const tr = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+  if (lblT[k] !== tr) { lblT[k] = tr; b.style.transform = tr; }
+}
+function frame(info, state, a, wl) {
+  const show = wl !== false && (state === 'home' || state === 'intro');
   const rtl = lang === 'ar';
-  const btns = $('#labels').children;
+  const btns = labelsBox.children, W = innerWidth, H = innerHeight;
   sections.forEach((s, k) => {
     const b = btns[k], o = info[s.planet];
-    const vis = show && o.vis && o.x > -50 && o.x < innerWidth + 50 && o.y > 70 && o.y < innerHeight - 20;
-    b.classList.toggle('off', !vis);
-    if (vis) { const lx = rtl ? o.x - o.r - b.offsetWidth + 12 : o.x + o.r; b.style.transform = `translate3d(${lx.toFixed(1)}px,${o.y.toFixed(1)}px,0)`; }
+    const vis = show && o.vis && o.x > -50 && o.x < W + 50 && o.y > 70 && o.y < H - 20;
+    if (vis && lblW[k] === undefined) lblW[k] = b.offsetWidth;   // measured once per language, not per frame
+    placeLabel(k, b, vis, vis ? (rtl ? o.x - o.r - lblW[k] + 12 : o.x + o.r) : 0, o.y);
   });
-  const ab = btns[sections.length], av = show && a.vis;
-  ab.classList.toggle('off', !av);
-  if (av) ab.style.transform = `translate3d(${(a.x - ab.offsetWidth / 2).toFixed(1)}px,${a.y.toFixed(1)}px,0)`;
+  const n = sections.length, ab = btns[n], av = show && a.vis;
+  if (av && lblW[n] === undefined) lblW[n] = ab.offsetWidth;
+  placeLabel(n, ab, av, av ? a.x - lblW[n] / 2 : 0, a.y);
+}
+function mode() {
+  if (!isGx() || document.hidden) return 'off';
+  if (panelEl.classList.contains('open') || dlg.open || $('#menu').classList.contains('open')) return 'reading';
+  return 'full';
+}
+function contextLost() {
+  // the GPU dropped the context (driver reset, memory pressure): show the portfolio, rebuild the galaxy on demand
+  const old = G; G = null;
+  try { old && old.dispose(); } catch (e) {}
+  const fresh = cv.cloneNode(false); cv.replaceWith(fresh); cv = fresh; bindCanvas(cv);
+  closePanel(); root.classList.remove('away');
+  if (isGx()) { setView('portfolio'); history.replaceState(null, '', '#portfolio'); }
 }
 async function loadGalaxy() {
   if (G || galaxyFailed || root.classList.contains('nogl') || loadGalaxy.busy) return;
   loadGalaxy.busy = true;
   try {
-    const mod = await import('./galaxy.js');
-    G = await mod.start($('#c'), {
-      reducedMotion: RM, shift, frame,
-      ready() { if (!isGx()) G.pause(); },
+    const mod = await import('./galaxy.js?v=3.1');
+    G = await mod.start(cv, {
+      reducedMotion: RM, shift, frame, mode, wantLabels,
+      ready() {},
+      lost: contextLost,
       introDone() { introDone = true; if (isGx()) { $('#hint').classList.remove('off'); } }
     });
     if (!isGx()) G.pause();
@@ -134,6 +162,7 @@ async function loadGalaxy() {
     galaxyFailed = true; root.classList.add('nogl'); console.warn('Galaxy unavailable:', e && e.message);
     if (isGx()) setView('portfolio');
   }
+  loadGalaxy.busy = false;
 }
 function focusSection(id) {
   if (!G) return;
@@ -143,6 +172,9 @@ function focusSection(id) {
   const wait = id === 'about' ? G.focusA() : G.focusPlanet(sections.find(s => s.id === id).planet);
   panelId = id;
   clearTimeout(focusSection.tm);
+  // prepare the panel while the camera is still accelerating (after the old panel has slid away)
+  clearTimeout(focusSection.fill);
+  if (wait > 450) focusSection.fill = setTimeout(() => { if (panelId === id && !panelEl.classList.contains('open')) fillPanel(id); }, 380);
   focusSection.tm = setTimeout(() => { if (panelId === id) openPanel(id); }, wait);
 }
 function fillPanel(id) {
@@ -154,36 +186,41 @@ function fillPanel(id) {
     `<span class="grow"></span><button class="btn" type="button" data-home>${R.esc(T.back)}</button></div>` +
     `<a class="plink" href="#${id}">${R.esc(T.inPortfolio)}</a>`;
   panelEl.innerHTML = html;
+  panelEl.dataset.sec = id; panelEl.dataset.lang = lang;
   applyFilter(panelEl.querySelector('.pgrid'));
 }
 function openPanel(id) {
-  fillPanel(id); panelEl.scrollTop = 0;
+  if (panelEl.dataset.sec !== id || panelEl.dataset.lang !== lang) fillPanel(id);
+  panelEl.scrollTop = 0;
   panelEl.classList.add('open');
   panelEl.focus({ preventScroll: true });
 }
-function closePanel() { panelEl.classList.remove('open'); panelId = null; }
+function closePanel() { panelEl.classList.remove('open'); panelId = null; clearTimeout(focusSection.tm); }
 function goHome() { closePanel(); root.classList.remove('away'); if (G) G.home(); }
 let hintHidden = false;
 function hideHint() { if (hintHidden || !introDone) return; hintHidden = true; setTimeout(() => $('#hint').classList.add('off'), 2500); }
 
 /* canvas picking */
-const cv = $('#c');
+let cv = $('#c');
 let down = null, hvT = 0;
-cv.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; if (G) G.interact(); hideHint(); });
-cv.addEventListener('pointerup', e => {
-  if (!down || !G || G.state === 'intro' || G.flying) return;
-  const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
-  if (moved < 8 && dt < 500) {
-    const i = G.pick(e.clientX, e.clientY);
-    if (i === -2) focusSection('about');
-    else if (i >= 0) { const s = sections.find(q => q.planet === i); if (s && s.id !== panelId) focusSection(s.id); }
-  }
-});
-cv.addEventListener('pointermove', e => {
-  if (coarse || !G || G.flying) return; const now = performance.now(); if (now - hvT < 70) return; hvT = now;
-  const i = G.pick(e.clientX, e.clientY); cv.style.cursor = i !== -1 ? 'pointer' : 'grab';
-});
-cv.addEventListener('wheel', () => { if (G) G.interact(); hideHint(); }, { passive: true });
+function bindCanvas(el) {
+  el.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; if (G) { G.interact(); G.skipIntro(); } hideHint(); });
+  el.addEventListener('pointerup', e => {
+    if (!down || !G) return;
+    const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
+    if (moved < 8 && dt < 500) {
+      const i = G.pick(e.clientX, e.clientY);
+      if (i === -2) { if (panelId !== 'about') focusSection('about'); }
+      else if (i >= 0) { const s = sections.find(q => q.planet === i); if (s && s.id !== panelId) focusSection(s.id); }
+    }
+  });
+  el.addEventListener('pointermove', e => {
+    if (coarse || !G || G.flying || e.buttons) return; const now = performance.now(); if (now - hvT < 90) return; hvT = now;
+    const c = G.pick(e.clientX, e.clientY) !== -1 ? 'pointer' : 'grab'; if (el.style.cursor !== c) el.style.cursor = c;
+  });
+  el.addEventListener('wheel', () => { if (G) { G.interact(); G.skipIntro(); } hideHint(); }, { passive: true });
+}
+bindCanvas(cv);
 
 /* ---------- project dialog ---------- */
 const dlg = $('#pdlg');
@@ -269,13 +306,19 @@ addEventListener('keydown', e => {
 document.addEventListener('gesturestart', e => { if (isGx()) e.preventDefault(); });
 
 /* ---------- boot ---------- */
-renderAll();
+renderAll(true);
 route(true);
 if (!root.classList.contains('nogl')) {
   const go = () => loadGalaxy();
   // load the 3D engine once the content has painted; it is never required to read the content
   // (in portfolio view it loads only when the visitor switches to the galaxy).
   // Progressive enhancement: the text is painted and interactive first, then the GPU work starts.
-  const later = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(go, { timeout: 800 }), 1800);
-  if (isGx()) { if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true }); }
+  // Starts 1.5 s after load, or at once when the visitor first moves, touches, scrolls or types.
+  const evs = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart'];
+  const now = () => { evs.forEach(e => removeEventListener(e, now, true)); go(); };
+  const later = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(now, { timeout: 500 }), 1500);
+  if (isGx()) {
+    evs.forEach(e => addEventListener(e, now, { capture: true, passive: true }));
+    if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+  }
 }
