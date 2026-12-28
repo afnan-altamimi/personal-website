@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /backups/
-Disallow: /tools/
+Disallow: /scripts/
+Disallow: /src/
+
 Sitemap: https://afnanaltamimi.com/sitemap.xml

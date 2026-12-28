@@ -1,34 +1,31 @@
 # afnanaltamimi.com
 
-Personal website of Afnan Altamimi — **V3.2 — Career & Portfolio Expansion** (galaxy identity and V3.1 performance work unchanged). Static site served by GitHub Pages from `main` (custom domain in `CNAME`).
+Personal website of Afnan Altamimi, in English and Arabic. Static HTML generated from one content file, served by GitHub Pages.
 
 ## Structure
-| Path | Role |
+
+| Path | What it is |
 |---|---|
-| `index.html` | Page shell, metadata, structured data, pre-rendered English content |
-| `resume.html` | Printable resume (Print / Save as PDF) |
-| `js/content.js` | **All professional content and EN/AR translations** — edit here |
-| `js/render.js` | HTML templates shared by the browser and the build script |
-| `js/app.js` | Interface: galaxy/portfolio views, routing, language, panels, project dialog, filters |
-| `js/galaxy.js`, `js/shaders.js` | 3D galaxy engine (Three.js 0.160, vendored in `js/vendor/three`) |
-| `assets/tex/` | Pre-baked galaxy textures (WebP); `assets/tex/m/` is the smaller set for phones and tablets |
-| `tools/` | `bake-textures.mjs` + `bake.html` regenerate `assets/tex/` from the shaders; `mobile-textures.py` makes `assets/tex/m/` |
-| `css/site.css`, `css/resume.css` | Styles |
-| `fonts/` | Self-hosted Outfit, Inter, IBM Plex Sans Arabic (OFL) |
-| `scripts/build.mjs` | Pre-renders content into the HTML, refreshes JSON-LD and `sitemap.xml` |
-| `backups/` | Zips of previous releases (V1.2, V2.0, V3.0, V3.1) |
+| `src/content.mjs` | All text (EN + AR): profile, experience, case studies, archive, education, résumé |
+| `scripts/build.mjs` | Generates every page, `sitemap.xml` and `robots.txt` from the content |
+| `scripts/pdf.cjs` | Renders the résumé PDFs in `files/` from the built résumé pages |
+| `assets/css/site.css` | The whole design system (tokens, layout, RTL, print) |
+| `assets/js/site.js` | Small enhancements; every page works without JavaScript |
+| `assets/fonts/` | Self-hosted fonts (OFL, see LICENSE.txt there) |
+| `/`, `/ar/` | Home pages |
+| `/work/<slug>/`, `/ar/work/<slug>/` | Case studies |
+| `/resume/`, `/ar/resume/` | Printable résumé; PDFs in `files/` |
+| `backups/` | Zipped copies of earlier site versions for rollback |
 
-## Updating content
-1. Edit `js/content.js` (both `en` and `ar`). Projects have a `domain` (one of `filters`), `featured`, optional `org` (only where the employer link is confirmed), `related` (real relationships only) and `aliases` (older `#project-…` links that should open it). Only add content the owner has approved.
-2. Run `node scripts/build.mjs` (Node 20+).
-3. Commit to a branch, open a pull request, merge to `main`.
+## Editing
 
-## Galaxy textures
-Only needed if a planet look in `js/shaders.js` (`PLANET_FS`, `ANDRO_FS`, `SKY_FS`, `NEB_FS`) changes. Serve the repo locally on port 8080, then:
-`node tools/bake-textures.mjs` (needs Playwright) and `python3 tools/mobile-textures.py` (needs Pillow). Bump `TEXV` in `js/galaxy.js`.
+1. Change text in `src/content.mjs`.
+2. `node scripts/build.mjs`
+3. If the résumé changed: start a local server (`python3 -m http.server 8080`) and run `node scripts/pdf.cjs` (needs Playwright).
+4. Preview locally, then commit.
 
-## Performance
-The engine picks a quality tier (ultra, high, balanced, low) from the device and then from the measured frame rate; only resolution, bloom resolution, anti-aliasing and particle count change. Add `?q=high` (or `ultra`, `balanced`, `low`) to pin a tier when testing; `window.__gxStats` shows the tier and measured fps. Rendering stops in portfolio view and in background tabs, and drops to about 30 fps while a panel or dialog is open.
+Older links (`/resume.html`, `#project-…`, old section anchors) are redirected to the new pages.
 
-## Shareable links
-`#about`, `#experience`, `#projects`, `#expertise`, `#education`, `#leadership`, `#contact`, `#project-<id>` (for example `#project-school-management`; older V3.0 project links redirect to the project that now covers them), `#portfolio`, `#galaxy`.
+## Licence
+
+Code: MIT (see LICENSE). Written content and personal information © Afnan Altamimi; fonts under the SIL OFL.

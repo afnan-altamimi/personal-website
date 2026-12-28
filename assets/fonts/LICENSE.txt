@@ -1,0 +1,10 @@
+Fonts in this folder are self-hosted copies (WOFF2 subsets from the @fontsource packages)
+of typefaces released under the SIL Open Font License, Version 1.1:
+
+- Source Serif 4 — Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+- Inter — Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter).
+- IBM Plex Mono, IBM Plex Sans Arabic — Copyright © 2017 IBM Corp. with Reserved Font Name "Plex".
+- Noto Naskh Arabic — Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic).
+
+The full license text is available at https://openfontlicense.org/open-font-license-official-text/
+These fonts are not covered by the repository's MIT license.
