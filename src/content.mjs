@@ -46,7 +46,13 @@ export const ui = {
     expIntro: 'From building one firm’s legal platform as a developer to leading a team and the technical delivery of enterprise applications across several business domains.',
     capsIntro: 'What I bring to an engineering organization, with the technologies I use for each.',
     eduIntro: 'Current study, kept separate from professional experience.',
-    contactCta: 'Write to me'
+    contactCta: 'Write to me',
+    hubTitle: 'Enterprise platform', hubSub: 'Odoo · Python · PostgreSQL',
+    topNode: 'Portals · APIs · Devices', botNode: 'Data · Reports · Dashboards',
+    mapLabel: 'Map of the systems in this portfolio', mapHint: 'Select a system to open its case study',
+    trajTitle: 'Career trajectory', laneWork: 'Professional experience', laneStudy: 'Study', now: 'Now',
+    capsHint: 'Select a capability to see the technologies behind it.', techT: 'Technologies',
+    toc: 'On this page', workLbl: 'Case studies', stackShort: 'Core stack', exploreAll: 'Explore all six systems'
   },
   ar: {
     skip: 'انتقل إلى المحتوى', menu: 'القائمة', close: 'إغلاق', home: 'الرئيسية',
@@ -77,7 +83,13 @@ export const ui = {
     expIntro: 'من بناء منصة قانونية لمكتب واحد مطوّرةً، إلى قيادة فريق والتنفيذ التقني لتطبيقات مؤسسية في عدة مجالات أعمال.',
     capsIntro: 'ما أقدمه لفريق هندسي، مع التقنيات التي أستخدمها في كل مجال.',
     eduIntro: 'الدراسة الحالية، منفصلة عن الخبرة المهنية.',
-    contactCta: 'راسلني'
+    contactCta: 'راسلني',
+    hubTitle: 'المنصة المؤسسية', hubSub: 'Odoo · Python · PostgreSQL',
+    topNode: 'البوابات · الواجهات البرمجية · الأجهزة', botNode: 'البيانات · التقارير · لوحات المعلومات',
+    mapLabel: 'خريطة الأنظمة في هذا الملف', mapHint: 'اختر نظامًا لفتح دراسة الحالة',
+    trajTitle: 'المسار المهني', laneWork: 'الخبرة المهنية', laneStudy: 'الدراسة', now: 'الآن',
+    capsHint: 'اختر قدرة لعرض التقنيات المرتبطة بها.', techT: 'التقنيات',
+    toc: 'في هذه الصفحة', workLbl: 'دراسات الحالة', stackShort: 'التقنيات الأساسية', exploreAll: 'استكشف الأنظمة الستة'
   }
 };
 
@@ -257,7 +269,7 @@ export const statuses = {
  */
 export const cases = [
   {
-    slug: 'workforce-payroll', domain: 'hr', org: 'Maten Investment Company', years: '2023 —', status: 'ongoing',
+    slug: 'workforce-payroll', hue: '#A88BFF', short: { en: 'Workforce & payroll', ar: 'القوى العاملة والرواتب' }, motif: 'grid', domain: 'hr', org: 'Maten Investment Company', years: '2023 —', status: 'ongoing',
     aliases: ['workforce-payroll', 'attendance', 'biometric-integration'],
     stack: ['Python', 'Odoo ORM', 'Odoo HR & Payroll', 'PostgreSQL', 'REST API', 'XML / QWeb'],
     diagram: [
@@ -333,7 +345,7 @@ export const cases = [
     }
   },
   {
-    slug: 'school-platform', domain: 'education', org: 'Maten Investment Company', years: '2023 —', status: 'deployed',
+    slug: 'school-platform', hue: '#5CC8E8', short: { en: 'School platform', ar: 'منصة المدارس' }, motif: 'timetable', domain: 'education', org: 'Maten Investment Company', years: '2023 —', status: 'deployed',
     aliases: ['school-management', 'school', 'academic-scheduling', 'enrichment-enrollment'],
     stack: ['Python', 'Odoo ORM', 'PostgreSQL', 'OWL', 'QWeb', 'JavaScript', 'Web portals'],
     diagram: [
@@ -405,7 +417,7 @@ export const cases = [
     }
   },
   {
-    slug: 'legal-operations', domain: 'legal', org: 'The City Law Firm', years: '2021 — 2023', status: 'delivered',
+    slug: 'legal-operations', hue: '#E9B872', short: { en: 'Legal operations', ar: 'العمليات القانونية' }, motif: 'pipeline', domain: 'legal', org: 'The City Law Firm', years: '2021 — 2023', status: 'delivered',
     aliases: ['legal-operations', 'legal', 'messaging-automation', 'telegram', 'reporting'],
     stack: ['Python', 'Odoo ORM', 'PostgreSQL', 'QWeb', 'Web portals', 'Telegram API'],
     diagram: [
@@ -478,7 +490,7 @@ export const cases = [
     }
   },
   {
-    slug: 'financial-custody', domain: 'finance', org: null, years: null, status: 'developed',
+    slug: 'financial-custody', hue: '#6ED6A6', short: { en: 'Finance & custody', ar: 'المالية والعهد' }, motif: 'ledger', domain: 'finance', org: null, years: null, status: 'developed',
     aliases: ['financial-custody'],
     stack: ['Python', 'Odoo ORM', 'Odoo Accounting', 'PostgreSQL', 'QWeb reports'],
     diagram: [
@@ -543,7 +555,7 @@ export const cases = [
     }
   },
   {
-    slug: 'governance-compliance', domain: 'legal', org: 'The City Law Firm', years: '2021 — 2023', status: 'delivered',
+    slug: 'governance-compliance', hue: '#EE8FBF', short: { en: 'Governance', ar: 'الحوكمة' }, motif: 'vote', domain: 'legal', org: 'The City Law Firm', years: '2021 — 2023', status: 'delivered',
     aliases: ['compliance-governance', 'compliance'],
     stack: ['Python', 'Odoo ORM', 'PostgreSQL', 'QWeb reports'],
     diagram: [
@@ -604,7 +616,7 @@ export const cases = [
     }
   },
   {
-    slug: 'legal-document-automation', domain: 'legal', org: null, years: null, status: 'developed',
+    slug: 'legal-document-automation', hue: '#8FA9FF', short: { en: 'Legal documents', ar: 'المستندات القانونية' }, motif: 'doc', domain: 'legal', org: null, years: null, status: 'developed',
     aliases: ['legal-document-automation'],
     stack: ['Python', 'Odoo ORM', 'PostgreSQL', 'QWeb', 'Bilingual templates'],
     diagram: [
