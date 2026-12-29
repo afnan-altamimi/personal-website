@@ -39,7 +39,7 @@
 <header class="hdr">
  <div class="wrap">
   <a class="brand" href="../../"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mk-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F2FB"/><stop offset=".55" stop-color="#C5A5E1"/><stop offset="1" stop-color="#B37FC3"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#100C18" stroke="rgba(197,165,225,.35)"/><path d="M8 46 18 17 28 46M12 35h12M36 46 46 17 56 46M40 35h12" fill="none" stroke="url(#mk-mark)" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><path d="m27.5 48 9.5-31" stroke="#9D74E0" stroke-width="2.2" stroke-linecap="round"/></svg><span>Afnan Altamimi</span></a>
-  <nav class="nav" id="nav" aria-label="Main"><a href="../../#work" data-sec="work">Work</a><a href="../../#experience" data-sec="experience">Experience</a><a href="../../#capabilities" data-sec="capabilities">Capabilities</a><a href="../../#education" data-sec="education">Education</a><a href="../../#contact" data-sec="contact">Contact</a><a class="m-only" href="../../resume/">Résumé</a><span class="ind" aria-hidden="true"></span></nav>
+  <nav class="nav" id="nav" aria-label="Main"><a href="../../#work" data-sec="work">Work</a><a href="../../#impact" data-sec="impact">Impact</a><a href="../../#experience" data-sec="experience">Experience</a><a href="../../#capabilities" data-sec="capabilities">Capabilities</a><a href="../../#education" data-sec="education">Education</a><a href="../../#contact" data-sec="contact">Contact</a><a class="m-only" href="../../resume/">Résumé</a><span class="ind" aria-hidden="true"></span></nav>
   <div class="h-act">
    <a class="lang" href="../../ar/work/legal-operations/" lang="ar" hreflang="ar">العربية</a>
    <a class="btn sm" href="../../resume/">Résumé</a>
@@ -51,6 +51,7 @@
 <span class="cprog" aria-hidden="true"></span>
 <main id="main" style="position:relative">
 <div class="c-amb" aria-hidden="true"></div>
+<div class="c-pat" data-pat="pipeline" aria-hidden="true"></div>
 <div class="wrap">
  <p class="crumb rise"><a href="../../#work"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> Back to selected work</a></p>
  <header class="c-hero">
@@ -61,12 +62,16 @@
   <div class="rise" style="--d:.2s"><svg class="motif" viewBox="0 0 120 72" fill="none" aria-hidden="true"><path d="M12 36H108" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path d="M12 36H72" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="36" r="8" fill="currentColor"  /><circle cx="44" cy="36" r="8" fill="currentColor"  /><circle cx="76" cy="36" r="8" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="108" cy="36" r="7" fill="none" stroke="currentColor" stroke-width="2" stroke-opacity=".35"/><path d="M40 16h8M72 16h8M8 56h8M104 56h8" stroke="currentColor" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/></svg><p class="dek" style="margin-top:18px">Moving a law firm’s cases, consultations and documents onto one platform, with clients able to follow their own matters securely.</p></div>
  </header>
  <dl class="c-meta rise" style="--d:.28s">
-  <div><dt class="lbl">My role</dt><dd>Designed and developed the platform as the firm’s software developer.</dd></div>
   <div><dt class="lbl">Organization</dt><dd>The City Law Firm<br><span style="color:var(--mute)">2021 — 2023</span></dd></div>
   <div><dt class="lbl">Domain</dt><dd>Legal and governance</dd></div>
   <div><dt class="lbl">Status</dt><dd><span class="pill delivered">Delivered</span></dd></div>
  </dl>
- <div class="c-dia spot rise" style="--d:.36s"><figure class="flow"><ol><li class="col"><span class="node2">Client requests</span></li><li class="col"><span class="node2">Cases and litigation</span><span class="node2">Consultations and services</span></li><li class="col"><span class="node2">Documents</span><span class="node2">Tasks and service stages</span></li><li class="col"><span class="node2">Client portal</span><span class="node2">Telegram updates</span><span class="node2">Reports</span></li></ol><figcaption>Simplified view of the main data flow. It is not the production architecture.</figcaption></figure></div>
+ <dl class="brief c-brief rise"><div><dt class="lbl">Challenge</dt><dd>Cases, consultations and client updates had no shared digital record.</dd></div><div><dt class="lbl">My part</dt><dd>Designed and built the platform as the firm’s developer.</dd></div><div><dt class="lbl">Result</dt><dd>Digitized legal services with a client portal and instant notifications.</dd></div></dl>
+ <div class="c-dia spot rise" style="--d:.36s"><div class="c-dh"><span class="lbl">System diagram</span></div><figure class="flow arch2" data-arch>
+ <ol><li class="col"><span class="a-l">01 · Intake</span><span class="node2">Client requests</span></li><li class="col"><span class="a-l">02 · Matters</span><span class="node2">Cases and litigation</span><span class="node2">Consultations and services</span></li><li class="col"><span class="a-l">03 · Work</span><span class="node2">Documents</span><span class="node2">Tasks and service stages</span></li><li class="col"><span class="a-l">04 · Channels</span><span class="node2">Client portal</span><span class="node2">Telegram updates</span><span class="node2">Reports</span></li></ol>
+ <svg class="a-w" aria-hidden="true"></svg>
+ <figcaption><ul class="a-tags"><li>Telegram API</li><li>Client portal</li><li>Service stages</li><li>Document tracking</li></ul><span>Simplified view of the main data flow. It is not the production architecture.</span></figcaption>
+</figure></div>
  <div class="c-body">
   <nav class="toc" aria-label="On this page"><span class="lbl">On this page</span><a href="#overview"><span class="num">01</span>Overview</a><a href="#challenge"><span class="num">02</span>Business challenge</a><a href="#role"><span class="num">03</span>My role and ownership</a><a href="#architecture"><span class="num">04</span>System architecture</a><a href="#approach"><span class="num">05</span>Engineering approach</a><a href="#challenges"><span class="num">06</span>Technical challenges and how they were addressed</a><a href="#stack"><span class="num">07</span>Technology stack</a><a href="#impact"><span class="num">08</span>Business impact</a><a href="#status"><span class="num">09</span>Project status</a></nav>
   <div><section class="cs rv" id="overview"><h2><span class="num">01</span>Overview</h2><div class="bd"><p class="big">A legal operations platform built on Odoo that connects litigation, legal consultations, service requests, documents, client portals and operational tracking, with Telegram notifications and analytical reporting.</p></div></section>

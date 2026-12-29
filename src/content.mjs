@@ -19,7 +19,7 @@ export const site = {
 export const ui = {
   en: {
     skip: 'Skip to content', menu: 'Menu', close: 'Close', home: 'Home',
-    nav: { work: 'Work', experience: 'Experience', capabilities: 'Capabilities', education: 'Education', contact: 'Contact' },
+    nav: { work: 'Work', impact: 'Impact', experience: 'Experience', capabilities: 'Capabilities', education: 'Education', contact: 'Contact' },
     resume: 'Résumé', downloadPdf: 'Download PDF', viewResume: 'View résumé', print: 'Print',
     otherLang: 'العربية', otherLangName: 'Arabic',
     selectedWork: 'Selected work', caseStudy: 'Case study', readCase: 'Read the case study', allWork: 'All work',
@@ -43,20 +43,25 @@ export const ui = {
     skillsT: 'Technical skills', educationT: 'Education', portfolioLink: 'Full case studies',
     lastUpdated: 'Updated',
     workIntro: 'Six systems that show the range of the work: the problem, my role, the design and the outcome.',
-    expIntro: 'From building one firm’s legal platform as a developer to leading a team and the technical delivery of enterprise applications across several business domains.',
+    expIntro: 'Two organizations, one direction: from building systems to leading how they are designed and delivered.',
     capsIntro: 'What I bring to an engineering organization, with the technologies I use for each.',
-    eduIntro: 'Current study, kept separate from professional experience.',
+    eduIntro: 'Where enterprise engineering meets data science.',
     contactCta: 'Write to me',
     hubTitle: 'Enterprise platform', hubSub: 'Odoo · Python · PostgreSQL',
     topNode: 'Portals · APIs · Devices', botNode: 'Data · Reports · Dashboards',
     mapLabel: 'Map of the systems in this portfolio', mapHint: 'Select a system to open its case study',
     trajTitle: 'Career trajectory', laneWork: 'Professional experience', laneStudy: 'Study', now: 'Now',
     capsHint: 'Select a capability to see the technologies behind it.', techT: 'Technologies',
+    briefC: 'Challenge', briefR: 'My part', briefO: 'Result',
+    impactLbl: 'Results', impactT: 'Engineering Impact', impactIntro: 'How operations changed once these systems were in place, as documented in the delivered work.',
+    compare: 'Compare before and after', before: 'Before', after: 'After', shiftsN: '6 documented shifts',
+    deliveryT: 'Delivery and leadership', deliveryIntro: 'The engineering practice behind those changes.', measured: 'Measured results',
+    sysDiagram: 'System diagram',
     toc: 'On this page', workLbl: 'Case studies', stackShort: 'Core stack', exploreAll: 'Explore all six systems'
   },
   ar: {
     skip: 'انتقل إلى المحتوى', menu: 'القائمة', close: 'إغلاق', home: 'الرئيسية',
-    nav: { work: 'الأعمال', experience: 'الخبرات', capabilities: 'القدرات', education: 'التعليم', contact: 'التواصل' },
+    nav: { work: 'الأعمال', impact: 'الأثر', experience: 'الخبرات', capabilities: 'القدرات', education: 'التعليم', contact: 'التواصل' },
     resume: 'السيرة الذاتية', downloadPdf: 'تنزيل PDF', viewResume: 'عرض السيرة الذاتية', print: 'طباعة',
     otherLang: 'English', otherLangName: 'الإنجليزية',
     selectedWork: 'أعمال مختارة', caseStudy: 'دراسة حالة', readCase: 'اقرأ دراسة الحالة', allWork: 'كل الأعمال',
@@ -80,15 +85,20 @@ export const ui = {
     skillsT: 'المهارات التقنية', educationT: 'التعليم', portfolioLink: 'دراسات الحالة الكاملة',
     lastUpdated: 'آخر تحديث',
     workIntro: 'ستة أنظمة تعرض نطاق العمل: المشكلة، ودوري، والتصميم، والنتيجة.',
-    expIntro: 'من بناء منصة قانونية لمكتب واحد مطوّرةً، إلى قيادة فريق والتنفيذ التقني لتطبيقات مؤسسية في عدة مجالات أعمال.',
+    expIntro: 'جهتان واتجاه واحد: من بناء الأنظمة إلى قيادة تصميمها وتسليمها.',
     capsIntro: 'ما أقدمه لفريق هندسي، مع التقنيات التي أستخدمها في كل مجال.',
-    eduIntro: 'الدراسة الحالية، منفصلة عن الخبرة المهنية.',
+    eduIntro: 'حيث تلتقي هندسة الأنظمة المؤسسية بعلوم البيانات.',
     contactCta: 'راسلني',
     hubTitle: 'المنصة المؤسسية', hubSub: 'Odoo · Python · PostgreSQL',
     topNode: 'البوابات · الواجهات البرمجية · الأجهزة', botNode: 'البيانات · التقارير · لوحات المعلومات',
     mapLabel: 'خريطة الأنظمة في هذا الملف', mapHint: 'اختر نظامًا لفتح دراسة الحالة',
     trajTitle: 'المسار المهني', laneWork: 'الخبرة المهنية', laneStudy: 'الدراسة', now: 'الآن',
     capsHint: 'اختر قدرة لعرض التقنيات المرتبطة بها.', techT: 'التقنيات',
+    briefC: 'التحدي', briefR: 'دوري', briefO: 'النتيجة',
+    impactLbl: 'النتائج', impactT: 'الأثر الهندسي', impactIntro: 'كيف تغيّرت العمليات بعد تشغيل هذه الأنظمة، كما يوثقها العمل المنفذ.',
+    compare: 'قارن بين قبل وبعد', before: 'قبل', after: 'بعد', shiftsN: '٦ تحولات موثقة',
+    deliveryT: 'التسليم والقيادة', deliveryIntro: 'الممارسة الهندسية التي صنعت هذه التحولات.', measured: 'نتائج مقيسة',
+    sysDiagram: 'مخطط النظام',
     toc: 'في هذه الصفحة', workLbl: 'دراسات الحالة', stackShort: 'التقنيات الأساسية', exploreAll: 'استكشف الأنظمة الستة'
   }
 };
@@ -111,7 +121,7 @@ export const profile = {
     aboutTitle: 'Approach',
     about: [
       'My work sits where business rules meet software design. I take operational processes that are usually spread across spreadsheets, paper and separate tools, and turn them into connected systems with clear data models, approval paths and reporting.',
-      'I started as a developer building a legal case and document platform, and today I lead a development team and the technical delivery of enterprise applications across several business domains. I care about systems that the next engineer can understand and extend, and about solutions that fit the platform rather than fight it.',
+      'I care about systems that the next engineer can understand and extend, about solutions that fit the platform rather than fight it, and about rules that stay explainable when someone asks why a number changed.',
       'Alongside my work, I am studying for an MSc in Data Science at NTU Singapore, focusing on machine learning, natural language processing and data analytics.'
     ]
   },
@@ -131,7 +141,7 @@ export const profile = {
     aboutTitle: 'منهجي',
     about: [
       'يقع عملي عند التقاء قواعد الأعمال بتصميم البرمجيات. آخذ الإجراءات التشغيلية الموزعة عادة بين الجداول والأوراق والأدوات المنفصلة، وأحوّلها إلى أنظمة مترابطة بنماذج بيانات واضحة ومسارات اعتماد وتقارير.',
-      'بدأت مطوّرةً لمنصة لإدارة القضايا والمستندات القانونية، وأقود اليوم فريق تطوير والتنفيذ التقني لتطبيقات مؤسسية في عدة مجالات أعمال. أهتم بأنظمة يستطيع المهندس التالي فهمها والبناء عليها، وبحلول تنسجم مع المنصة بدل أن تعمل ضدها.',
+      'أهتم بأنظمة يفهمها المهندس الذي يأتي بعدي ويبني عليها، وبحلول تنسجم مع المنصة بدل أن تعاكسها، وبقواعد تبقى واضحة حين يسأل أحدهم لماذا تغيّر رقم ما.',
       'إلى جانب عملي، أدرس ماجستير علوم البيانات في جامعة نانيانغ التقنية في سنغافورة، مع تركيز على تعلم الآلة ومعالجة اللغات الطبيعية وتحليل البيانات.'
     ]
   }
@@ -316,10 +326,10 @@ export const cases = [
       dek: 'ربط سجلات الوقت وجداول العمل وقواعد الأعمال بالرواتب، حتى ينعكس ما يحدث فعليًا في العمل بشكل صحيح على ما يتقاضاه الموظف.',
       role: 'قدت تصميم الإجراءات المتكاملة وفريق التطوير الذي بناها.',
       overview: 'منظومة متكاملة للقوى العاملة والرواتب في سياق الأعمال السعودي. تجمع الحضور والتأخر والغياب والتصحيحات وجداول العمل والعمل الإضافي والمهمات، وتنقل أثرها عبر سجلات العمل إلى تعديلات الرواتب والاعتمادات ومسيرات الرواتب.',
-      challenge: 'يُعالج الحضور والرواتب عادة كخطوتين منفصلتين. والاستثناءات مثل التأخر والتصحيح والإعفاء والإجازات والعمل الإضافي يجب تفسيرها وفق جداول عمل مختلفة، فتظهر الأخطاء في نهاية الشهر فقط. احتاجت الشركة إلى مسار واحد مترابط تُطبق فيه القواعد بشكل ثابت، ويمكن تتبع كل تعديل إلى مصدره.',
+      challenge: 'عادةً ما يُدار الحضور والرواتب كخطوتين منفصلتين، بينما تحتاج الاستثناءات مثل التأخر والتصحيح والإعفاء والإجازات والعمل الإضافي إلى تفسير وفق جداول عمل مختلفة، فتظهر الأخطاء في نهاية الشهر فقط. احتاجت الشركة إلى مسار واحد مترابط تُطبق فيه القواعد بشكل ثابت، ويمكن تتبع كل تعديل إلى مصدره.',
       ownership: [
         'تصميم الإجراء الكامل من أحداث الحضور حتى الرواتب.',
-        'قيادة فريق التطوير وتنسيق المتطلبات مع أصحاب المصلحة في الموارد البشرية والرواتب.',
+        'قيادة فريق التطوير وتنسيق المتطلبات مع فرق الموارد البشرية والرواتب.',
         'تحديد قواعد الأعمال للجداول والاستثناءات والخصومات والاعتمادات.'
       ],
       architecture: 'تصل أحداث الحضور من أجهزة البصمة ومن طلبات الموظفين، ويُتحقق منها وفق قيود الموقع وعنوان IP، ثم تُطابق مع جدول عمل الموظف وتتحول إلى سجلات عمل. بعد ذلك تقرأ الرواتب هذه السجلات مع العقود والمديونيات والمخالفات والجزاءات، وتمر التعديلات بالاعتماد قبل تأكيد مسيرات الرواتب.',
@@ -389,7 +399,7 @@ export const cases = [
       dek: 'منصة واحدة للحياة الأكاديمية والإدارية والمالية للمدرسة، مع تجربة خاصة لكل دور.',
       role: 'صممت المنصة وأطلقتها، وأقود الفريق الذي يطوّرها ويصونها.',
       overview: 'منصة لإدارة المدارس تربط الإدارة والطلاب وأولياء الأمور والمعلمين والمرشدين والفرق التشغيلية. تغطي هيكلة المدرسة والقبول والتسجيل والسجلات الأكاديمية والحضور والسلوك والإرشاد والرسوم والعقود، وبوابات لكل دور.',
-      challenge: 'تعمل المدرسة عبر إجراءات كثيرة مترابطة: القبول والجداول والدرجات والحضور والسلوك والإرشاد والرسوم. وعندما يكون كل منها في مكان مختلف يتكرر العمل، ولا يرى ولي الأمر إلا أجزاء متفرقة. كان على المنصة أن تمثّل المدرسة كاملة مرة واحدة، وتخدم كل فئة بالواجهة المناسبة لها.',
+      challenge: 'تعمل المدرسة عبر إجراءات كثيرة مترابطة: القبول والجداول والدرجات والحضور والسلوك والإرشاد والرسوم. وعندما يكون كل منها في مكان مختلف يتكرر العمل، ولا يرى ولي الأمر إلا أجزاء متفرقة. وكان المطلوب منصة تمثّل المدرسة كاملة في مكان واحد، وتخدم كل فئة بالواجهة المناسبة لها.',
       ownership: [
         'تصميم المنصة ونموذج بياناتها في الجوانب الأكاديمية والإدارية والمالية.',
         'قيادة تنفيذ البوابات وامتدادات الجداول والبرامج الإثرائية.',
@@ -462,7 +472,7 @@ export const cases = [
       dek: 'نقل قضايا المكتب واستشاراته ومستنداته إلى منصة واحدة، مع تمكين العملاء من متابعة قضاياهم بأمان.',
       role: 'صممت المنصة وطوّرتها بصفتي مطوّرة البرمجيات في المكتب.',
       overview: 'منصة للعمليات القانونية مبنية على Odoo تربط التقاضي والاستشارات القانونية وطلبات الخدمات والمستندات وبوابات العملاء والمتابعة التشغيلية، مع إشعارات Telegram وتقارير تحليلية.',
-      challenge: 'ينتج العمل القانوني قضايا ومواعيد ومستندات كثيرة، ويتوقع العميل أن يعرف موقف قضيته. ومتابعة ذلك عبر الملفات والرسائل تجعل المتابعة بطيئة ويصعب تدقيقها. احتاج المكتب إلى رقمنة عملياته القانونية مع وصول آمن للعملاء.',
+      challenge: 'ينتج العمل القانوني قضايا ومواعيد ومستندات كثيرة، ويتوقع العميل أن يعرف موقف قضيته. وإدارة ذلك عبر الملفات والرسائل تُبطئ المتابعة وتصعّب التدقيق. احتاج المكتب إلى رقمنة عملياته القانونية مع وصول آمن للعملاء.',
       ownership: [
         'تصميم وتطوير إجراءات القضايا والاستشارات والمستندات.',
         'بناء بوابة العملاء والوصول الآمن إلى معلومات القضايا.',
@@ -600,7 +610,7 @@ export const cases = [
       ],
       architecture: 'تُصنَّف المنشآت حسب النظام والنوع والنشاط، وهذا التصنيف يحدد أسئلة الامتثال ومتطلباته المنطبقة، وتُتابع الالتزامات والمخالفات والجزاءات بناءً عليها. وبالتوازي تعقد جهات الحوكمة اجتماعاتها بالدعوات والحضور وبنود الجدول والمناقشات والتصويت والقرارات، وتُختم بالمحاضر والتوقيعات والاعتراضات.',
       approach: [
-        'متطلبات الامتثال مهيأة لا مكتوبة في الكود، فتتبع تصنيف المنشأة.',
+        'تُهيّأ متطلبات الامتثال من الإعدادات بدل كتابتها في الكود، وتتبع تصنيف المنشأة.',
         'كل خطوة في الحوكمة، من الدعوة إلى المحضر، سجل مستقل، مما يبقي القرارات قابلة للتتبع.'
       ],
       challenges: [
@@ -654,7 +664,7 @@ export const cases = [
       title: 'أتمتة العقود والمستندات القانونية',
       dek: 'بناء العقود والنماذج والإشعارات القانونية من بنود ومتغيرات قابلة لإعادة الاستخدام، بدل البدء من صفحة فارغة.',
       role: 'مساهمة هندسية في تطوير القوالب وإجراءات توليد المستندات.',
-      overview: 'توليد قابل للتهيئة للمستندات القانونية والعقود والنماذج الموحدة ولوائح تنظيم العمل والإشعارات القانونية، مع المسودة والتقديم والمراجعة قبل إصدار المستند.',
+      overview: 'نظام قابل للتهيئة لتوليد المستندات القانونية والعقود والنماذج الموحدة ولوائح تنظيم العمل والإشعارات القانونية، يمر فيه كل مستند بالمسودة والتقديم والمراجعة قبل إصداره.',
       challenge: 'تتكرر في العقود والنماذج القانونية البنية نفسها مع اختلاف الأطراف والشروط والخيارات. وكتابة كل منها يدويًا بطيئة وتفتح الباب لعدم الاتساق، خاصة عندما تكون المستندات بلغتين.',
       ownership: [
         'تطوير نموذج القوالب والبنود والمتغيرات وإجراء المسودة والمراجعة.'
@@ -733,7 +743,7 @@ export const resume = {
       ['legal-operations', 'رقمنة إجراءات القضايا والاستشارات وبوابة العملاء والمستندات والخدمات القانونية، مع إشعارات Telegram.'],
       ['financial-custody', 'تخصيص إجراءات المصروفات والشراء والعهد المالية والعينية والتسويات والاعتمادات المالية.'],
       ['governance-compliance', 'إجراءات منظمة للالتزامات والاجتماعات والقرارات والتصويت.'],
-      ['legal-document-automation', 'توليد قابل للتهيئة للعقود والمستندات من بنود ومتغيرات وقوالب قابلة لإعادة الاستخدام.']
+      ['legal-document-automation', 'توليد العقود والمستندات من بنود ومتغيرات وقوالب قابلة لإعادة الاستخدام.']
     ],
     skills: [
       ['الهندسة', 'Python وJavaScript وSQL وPostgreSQL وXML وHTML وCSS؛ Odoo ERP 15–19 وOdoo ORM وOWL وQWeb'],
@@ -743,5 +753,149 @@ export const resume = {
       ['القيادة', 'قيادة فرق التطوير، وإدارة المشاريع التقنية، وتحليل المتطلبات، وتصميم الحلول'],
       ['الصلاحيات والتقارير', 'التحكم في الصلاحيات حسب الأدوار، وقواعد السجلات، والوصول متعدد الشركات، والمصادقة في البوابات، ولوحات المعلومات']
     ]
+  }
+};
+
+/*
+ * Refinement layer (29 Dec 2026).
+ * caseExtra: per-case engineering diagram labels, integration tags and a three-line brief
+ * (challenge, my part, result) used on the home explorer and at the top of each case page.
+ * Every line restates approved case content; nothing here adds a claim.
+ */
+export const caseExtra = {
+  'workforce-payroll': {
+    layers: [{ en: 'Sources', ar: 'المصادر' }, { en: 'Validation', ar: 'التحقق' }, { en: 'Schedule engine', ar: 'محرك الجداول' }, { en: 'Rules and approvals', ar: 'القواعد والاعتمادات' }, { en: 'Outputs', ar: 'المخرجات' }],
+    tags: ['BioStar 2 API', 'Scheduled sync', 'Location and IP rules', 'Approval workflow'],
+    pattern: 'grid',
+    brief: {
+      en: { c: 'Attendance and payroll ran as separate steps, so exceptions surfaced only at month end.', r: 'Led the workflow design and the team that built it.', o: 'One traceable flow from device punch to approved payslip.' },
+      ar: { c: 'كان الحضور والرواتب خطوتين منفصلتين، فلا تظهر الاستثناءات إلا في نهاية الشهر.', r: 'قدت تصميم الإجراءات والفريق الذي نفّذها.', o: 'مسار واحد قابل للتتبع من بصمة الجهاز إلى مسير الراتب المعتمد.' }
+    }
+  },
+  'school-platform': {
+    layers: [{ en: 'Intake', ar: 'الاستقبال' }, { en: 'Core records', ar: 'السجلات الأساسية' }, { en: 'Services', ar: 'الخدمات' }],
+    tags: ['National ID sign-up', 'OTP sign-in', 'OWL timetable grid', 'QWeb reports'],
+    pattern: 'timetable',
+    brief: {
+      en: { c: 'Academic, administrative and financial work lived in separate places.', r: 'Designed and deployed the platform; lead the team that maintains it.', o: 'One system with a portal for each role and school-wide reporting.' },
+      ar: { c: 'كانت الأعمال الأكاديمية والإدارية والمالية موزعة في أماكن منفصلة.', r: 'صممت المنصة وأطلقتها، وأقود الفريق الذي يطوّرها.', o: 'نظام واحد ببوابة لكل دور وتقارير على مستوى المدرسة.' }
+    }
+  },
+  'legal-operations': {
+    layers: [{ en: 'Intake', ar: 'الاستقبال' }, { en: 'Matters', ar: 'الملفات' }, { en: 'Work', ar: 'التنفيذ' }, { en: 'Channels', ar: 'قنوات التواصل' }],
+    tags: ['Telegram API', 'Client portal', 'Service stages', 'Document tracking'],
+    pattern: 'pipeline',
+    brief: {
+      en: { c: 'Cases, consultations and client updates had no shared digital record.', r: 'Designed and built the platform as the firm’s developer.', o: 'Digitized legal services with a client portal and instant notifications.' },
+      ar: { c: 'لم يكن للقضايا والاستشارات وتحديثات العملاء سجل رقمي مشترك.', r: 'صممت المنصة وبنيتها بصفتي مطوّرة البرمجيات في المكتب.', o: 'خدمات قانونية رقمية مع بوابة للعملاء وإشعارات فورية.' }
+    }
+  },
+  'financial-custody': {
+    layers: [{ en: 'Requests', ar: 'الطلبات' }, { en: 'Control', ar: 'الرقابة' }, { en: 'Settlement', ar: 'التسوية' }, { en: 'Accounting', ar: 'المحاسبة' }],
+    tags: ['Multi-level approvals', 'Custody tracking', 'Accounting entries', 'Budget reports'],
+    pattern: 'ledger',
+    brief: {
+      en: { c: 'Requests, custody and approvals were followed up separately.', r: 'Engineering contribution to the custom financial workflows.', o: 'One controlled path from request to accounting entry.' },
+      ar: { c: 'كانت الطلبات والعهد والاعتمادات تُتابع كلٌّ على حدة.', r: 'مساهمة هندسية في تطوير الإجراءات المالية المخصصة.', o: 'مسار واحد منضبط من الطلب حتى القيد المحاسبي.' }
+    }
+  },
+  'governance-compliance': {
+    layers: [{ en: 'Entities', ar: 'الجهات' }, { en: 'Requirements', ar: 'المتطلبات' }, { en: 'Follow-up', ar: 'المتابعة' }, { en: 'Records', ar: 'السجلات' }],
+    tags: ['Obligation tracking', 'Voting', 'Minutes', 'Digital signatures'],
+    pattern: 'vote',
+    brief: {
+      en: { c: 'Regulatory obligations and board decisions were hard to trace.', r: 'Developed the compliance and document-tracking workflows.', o: 'Structured follow-up of obligations and traceable decisions.' },
+      ar: { c: 'كان تتبع الالتزامات النظامية وقرارات المجالس صعبًا.', r: 'طوّرت إجراءات الامتثال وتتبع المستندات.', o: 'متابعة منظمة للالتزامات وقرارات قابلة للتتبع.' }
+    }
+  },
+  'legal-document-automation': {
+    layers: [{ en: 'Library', ar: 'المكتبة' }, { en: 'Inputs', ar: 'المدخلات' }, { en: 'Review', ar: 'المراجعة' }, { en: 'Output', ar: 'المخرج' }],
+    tags: ['Reusable clauses', 'Variables', 'Conditional sections', 'Generated documents'],
+    pattern: 'doc',
+    brief: {
+      en: { c: 'Each contract and legal document was prepared from scratch.', r: 'Engineering contribution to the template and generation workflows.', o: 'Configurable templates that produce consistent drafts.' },
+      ar: { c: 'كان كل عقد ومستند قانوني يُعدّ من البداية.', r: 'مساهمة هندسية في تطوير القوالب وإجراءات التوليد.', o: 'قوالب قابلة للتهيئة تُنتج مسودات متسقة.' }
+    }
+  }
+};
+
+/*
+ * Engineering Impact. Only documented outcomes from approved case content.
+ * metrics: measured before/after figures. Leave empty until Afnan supplies figures she
+ * approves for publication; the site renders a chart only when this list has entries.
+ *   { area, en, ar, before, after, unit, period }   (lower is better unless better: 'up')
+ */
+export const impact = {
+  metrics: [],
+  shifts: [
+    { case: 'workforce-payroll', area: { en: 'Integration', ar: 'التكامل' },
+      en: { b: 'Attendance moved from devices to payroll through separate manual steps.', a: 'Devices sync on a schedule; work entries feed payroll directly.' },
+      ar: { b: 'تنتقل بيانات الحضور من الأجهزة إلى الرواتب عبر خطوات يدوية منفصلة.', a: 'مزامنة مجدولة مع الأجهزة، وسجلات عمل تغذي الرواتب مباشرة.' } },
+    { case: 'workforce-payroll', area: { en: 'Data integrity', ar: 'سلامة البيانات' },
+      en: { b: 'Exceptions were interpreted at month end and adjustments were hard to explain.', a: 'Every deduction is its own record, linked to its cause and approved before payslips.' },
+      ar: { b: 'تُفسَّر الاستثناءات في نهاية الشهر، ويصعب تفسير التعديلات.', a: 'كل خصم سجل مستقل مرتبط بسببه ومعتمد قبل إصدار المسير.' } },
+    { case: 'school-platform', area: { en: 'Consolidation', ar: 'التوحيد' },
+      en: { b: 'Academic, administrative and financial processes handled apart.', a: 'One platform, with a portal for each role and shared reporting.' },
+      ar: { b: 'العمليات الأكاديمية والإدارية والمالية تُدار منفصلة.', a: 'منصة واحدة ببوابة لكل دور وتقارير مشتركة.' } },
+    { case: 'legal-operations', area: { en: 'Digitization', ar: 'الرقمنة' },
+      en: { b: 'Case follow-up and client updates without a shared record.', a: 'Digital case workflow, client portal and Telegram notifications.' },
+      ar: { b: 'متابعة القضايا وتحديثات العملاء دون سجل مشترك.', a: 'مسار رقمي للقضايا وبوابة للعملاء وإشعارات Telegram.' } },
+    { case: 'financial-custody', area: { en: 'Process control', ar: 'ضبط الإجراءات' },
+      en: { b: 'Requests, custody and approvals followed up one by one.', a: 'A single approval path to settlement and accounting, with open custody visible.' },
+      ar: { b: 'الطلبات والعهد والاعتمادات تُتابع واحدًا واحدًا.', a: 'مسار اعتماد واحد حتى التسوية والمحاسبة، مع ظهور العهد المفتوحة.' } },
+    { case: 'legal-document-automation', area: { en: 'Reuse', ar: 'إعادة الاستخدام' },
+      en: { b: 'Each legal document drafted individually.', a: 'Reusable clauses and variables generate consistent drafts.' },
+      ar: { b: 'كل مستند قانوني يُصاغ على حدة.', a: 'بنود ومتغيرات قابلة لإعادة الاستخدام تُنتج مسودات متسقة.' } }
+  ],
+  delivery: {
+    en: [
+      { k: '30+', v: 'custom Odoo modules developed and maintained by the team I lead' },
+      { k: '15 → 19', v: 'Odoo versions the applications have been built and maintained on' },
+      { k: 'Developer → Lead', v: 'from building one firm’s legal platform in 2021 to leading a development team today' },
+      { k: 'Staging → Production', v: 'release flow with Git, GitHub and Odoo.sh, including debugging and release management' }
+    ],
+    ar: [
+      { k: '+30', v: 'وحدة Odoo مخصصة يطوّرها ويصونها الفريق الذي أقوده' },
+      { k: '15 ← 19', v: 'إصدارات Odoo التي بُنيت عليها التطبيقات وصيانتها' },
+      { k: 'مطوّرة ← قائدة', v: 'من بناء منصة قانونية لمكتب واحد في ٢٠٢١ إلى قيادة فريق تطوير اليوم' },
+      { k: 'الاختبار ← الإنتاج', v: 'مسار إصدار عبر Git وGitHub وOdoo.sh، يشمل تصحيح الأخطاء وإدارة الإصدارات' }
+    ]
+  },
+  versions: [15, 16, 17, 18, 19]
+};
+
+/* Education: the bridge from enterprise engineering to data science, and room to grow. */
+export const eduExtra = {
+  en: {
+    from: 'From enterprise systems', to: 'Toward data science and AI',
+    pairs: [
+      ['Relational data models', 'Data systems'],
+      ['Reports and dashboards', 'Data visualisation'],
+      ['Business rules and workflows', 'Machine learning'],
+      ['Legal documents and templates', 'Natural language processing']
+    ],
+    bridge: 'Years of modeling business data and rules now meet the methods that learn from that data.',
+    slots: [
+      { t: 'Academic projects', s: 'Added as they are completed' },
+      { t: 'Capstone project', s: 'Added once it starts' },
+      { t: 'Research and writing', s: 'Added when published' }
+    ],
+    semester: 'Semester 1'
+  },
+  ar: {
+    from: 'من الأنظمة المؤسسية', to: 'إلى علوم البيانات والذكاء الاصطناعي',
+    pairs: [
+      ['نماذج البيانات العلائقية', 'أنظمة البيانات'],
+      ['التقارير ولوحات المعلومات', 'عرض البيانات'],
+      ['قواعد الأعمال والإجراءات', 'تعلم الآلة'],
+      ['المستندات والقوالب القانونية', 'معالجة اللغات الطبيعية']
+    ],
+    bridge: 'سنوات من نمذجة بيانات الأعمال وقواعدها تلتقي الآن بالأساليب التي تتعلم من هذه البيانات.',
+    slots: [
+      { t: 'المشاريع الأكاديمية', s: 'تُضاف عند اكتمالها' },
+      { t: 'مشروع التخرج', s: 'يُضاف عند بدئه' },
+      { t: 'الأبحاث والكتابات', s: 'تُضاف عند نشرها' }
+    ],
+    semester: 'الفصل الأول'
   }
 };

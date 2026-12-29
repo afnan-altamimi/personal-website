@@ -72,7 +72,7 @@
   if ('IntersectionObserver' in W && !RM) {
     var rvObs = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); rvObs.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: .05 });
+    }, { rootMargin: '0px 0px -4% 0px', threshold: .02 });
     rvs.forEach(function (el) { rvObs.observe(el); });
   } else rvs.forEach(function (el) { el.classList.add('in'); });
 
@@ -86,7 +86,7 @@
       es.forEach(function (en) {
         if (!en.isIntersecting) return; cObs.unobserve(en.target);
         var el = en.target, raw = el.getAttribute('data-to'), ar = /[٠-٩]/.test(raw), to = toNum(raw), t0 = performance.now();
-        (function step(t) { var k = Math.min(1, (t - t0) / 1200), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = fmt(v, ar); if (k < 1) raf(step); })(t0);
+        (function step(t) { var k = Math.min(1, (t - t0) / 900), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = fmt(v, ar); if (k < 1) raf(step); })(t0);
       });
     }, { threshold: .6 });
     cnts.forEach(function (el) { cObs.observe(el); });
@@ -207,6 +207,83 @@
         caps.forEach(function (c, k) { if (JSON.parse(c.getAttribute('data-t')).indexOf(key) >= 0 && c.getAttribute('aria-pressed') !== 'true') { show(k); } });
       });
     });
+  });
+
+  /* ---- engineering diagrams: draw every link between neighbouring layers ---- */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  d.querySelectorAll('[data-arch]').forEach(function (fig) {
+    var svg = fig.querySelector('.a-w'), cols = [].slice.call(fig.querySelectorAll('.col'));
+    var nodes = cols.map(function (c) { return [].slice.call(c.querySelectorAll('.node2')); });
+    var links = [];
+    function draw() {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      links = [];
+      var fr = fig.getBoundingClientRect();
+      if (fr.width < 600) {
+        // narrow screens: one connector between stacked layers keeps the diagram readable
+        var box = function (list) { var r = { l: 1e9, r: -1e9, t: 1e9, b: -1e9 }; list.forEach(function (n) { var q = n.getBoundingClientRect(); r.l = Math.min(r.l, q.left); r.r = Math.max(r.r, q.right); r.t = Math.min(r.t, q.top); r.b = Math.max(r.b, q.bottom); }); return r; };
+        for (var m = 0; m < nodes.length - 1; m++) {
+          var A = box(nodes[m]), B = box(nodes[m + 1]), cx = (fr.left + fr.right) / 2 - fr.left;
+          var dv = 'M' + cx + ' ' + (A.b - fr.top) + ' V' + (B.t - fr.top - 22);
+          ['b', 'p'].forEach(function (k) { var pth = d.createElementNS(SVGNS, 'path'); pth.setAttribute('d', dv); if (k === 'p') pth.setAttribute('class', 'p'); svg.appendChild(pth); });
+        }
+        fig.classList.add('wired'); return;
+      }
+      for (var c = 0; c < nodes.length - 1; c++) {
+        nodes[c].forEach(function (a) {
+          nodes[c + 1].forEach(function (b) {
+            var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(), dd;
+            var side = Math.abs(rb.top - ra.top) < Math.max(ra.height, rb.height) * 3 && Math.abs(rb.left - ra.left) > ra.width * .6;
+            if (side) {
+              var rtl = rb.left < ra.left;
+              var x1 = (rtl ? ra.left : ra.right) - fr.left, y1 = ra.top + ra.height / 2 - fr.top;
+              var x2 = (rtl ? rb.right : rb.left) - fr.left, y2 = rb.top + rb.height / 2 - fr.top, mx = (x1 + x2) / 2;
+              dd = 'M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ',' + mx + ' ' + y2 + ',' + x2 + ' ' + y2;
+            } else {
+              var X1 = ra.left + ra.width / 2 - fr.left, Y1 = ra.bottom - fr.top, X2 = rb.left + rb.width / 2 - fr.left, Y2 = rb.top - fr.top, my = (Y1 + Y2) / 2;
+              dd = 'M' + X1 + ' ' + Y1 + ' C' + X1 + ' ' + my + ',' + X2 + ' ' + my + ',' + X2 + ' ' + Y2;
+            }
+            ['b', 'p'].forEach(function (k) {
+              var pth = d.createElementNS(SVGNS, 'path'); pth.setAttribute('d', dd); if (k === 'p') pth.setAttribute('class', 'p'); svg.appendChild(pth);
+              links.push({ a: a, b: b, el: pth });
+            });
+          });
+        });
+      }
+      fig.classList.add('wired');
+    }
+    function hl(n) {
+      fig.classList.toggle('hov', !!n);
+      var on = [];
+      links.forEach(function (L) { var hit = n && (L.a === n || L.b === n); L.el.classList.toggle('on', !!hit); if (hit) on.push(L.a, L.b); });
+      nodes.forEach(function (col) { col.forEach(function (x) { x.classList.toggle('on', on.indexOf(x) >= 0); }); });
+    }
+    nodes.forEach(function (col) { col.forEach(function (x) {
+      x.addEventListener('pointerenter', function () { hl(x); });
+      x.addEventListener('pointerleave', function () { hl(null); });
+    }); });
+    // first draw marks the figure as wired, which changes the gaps, so draw twice
+    var go = function () { draw(); draw(); };
+    go();
+    var tm; W.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(go, 120); });
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(go);
+    // panels on the home page start hidden; redraw when one becomes active
+    var host = fig.closest('.xp-p');
+    if (host && 'MutationObserver' in W) new MutationObserver(function () { if (host.hasAttribute('data-act')) raf(go); }).observe(host, { attributes: true, attributeFilter: ['data-act'] });
+  });
+
+  /* ---- engineering impact: before / after ---- */
+  d.querySelectorAll('[data-imp]').forEach(function (box) {
+    var bs = [].slice.call(box.querySelectorAll('.sw button'));
+    function set(st) { box.setAttribute('data-state', st); bs.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-s') === st); }); }
+    bs.forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-s')); }); });
+    // show the change once when the section first comes into view
+    if (!RM && 'IntersectionObserver' in W) {
+      set('before');
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(function () { if (box.getAttribute('data-state') === 'before' && !box.__touched) set('after'); }, 650); } }, { threshold: .35 });
+      io.observe(box);
+      bs.forEach(function (b) { b.addEventListener('click', function () { box.__touched = true; }); });
+    }
   });
 
   /* ---- statement lit word by word while scrolling ---- */
