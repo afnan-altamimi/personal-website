@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 import * as C from '../src/content.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const { site, ui, profile, experience, capabilities, education, contact, domains, statuses, cases, archive, resume } = C;
+const { site, ui, profile, experience, capabilities, education, contact, domains, statuses, cases, archive, resume, caseExtra, impact, eduExtra } = C;
+const X = slug => caseExtra[slug];
 const UPDATED = '2026-12-29';
 const PREVIEW = !!process.env.PREVIEW;
 const out = [];
@@ -110,7 +111,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 
 function header(l, { alt, current }) {
   const t = ui[l], h = P.home(l);
-  const nav = ['work', 'experience', 'capabilities', 'education', 'contact'].map(k => `<a href="${u(h + '#' + k)}" data-sec="${k}">${e(t.nav[k])}</a>`).join('') + `<a class="m-only" href="${u(P.resume(l))}">${e(t.resume)}</a>`;
+  const nav = ['work', 'impact', 'experience', 'capabilities', 'education', 'contact'].map(k => `<a href="${u(h + '#' + k)}" data-sec="${k}">${e(t.nav[k])}</a>`).join('') + `<a class="m-only" href="${u(P.resume(l))}">${e(t.resume)}</a>`;
   return `<a class="skip" href="#main">${e(t.skip)}</a>
 <div class="amb" aria-hidden="true"></div>
 <header class="hdr">
@@ -141,7 +142,19 @@ const tail = (extra = '') => `${extra}<script src="${asset('/assets/js/site.js')
 const pill = (l, st) => `<span class="pill ${st}">${e(statuses[st][l])}</span>`;
 const orgOf = (l, c) => c.org || ui[l].professionalWork;
 const secHead = (l, lbl, id, title, intro) => `<div class="sec-h rv"><div><span class="lbl">${e(lbl)}</span><h2 id="${id}-t"><span class="g">${e(title)}</span></h2></div>${intro ? `<p>${e(intro)}</p>` : ''}</div>`;
+// (legacy column flow kept for reference)
 const flow = (l, c) => `<figure class="flow"><ol>${c.diagram.map(col => `<li class="col">${col.map(n => `<span class="node2">${e(n[l])}</span>`).join('')}</li>`).join('')}</ol><figcaption>${e(ui[l].diagramNote)}</figcaption></figure>`;
+
+/* engineering diagram: layered columns; JS draws every link between neighbouring layers */
+function archDia(l, c) {
+  const x = X(c.slug);
+  return `<figure class="flow arch2" data-arch>
+ <ol>${c.diagram.map((col, k) => `<li class="col"><span class="a-l">${pad(k + 1)} · ${e(x.layers[k][l])}</span>${col.map(n => `<span class="node2">${e(n[l])}</span>`).join('')}</li>`).join('')}</ol>
+ <svg class="a-w" aria-hidden="true"></svg>
+ <figcaption><ul class="a-tags">${x.tags.map(t => `<li>${e(t)}</li>`).join('')}</ul><span>${e(ui[l].diagramNote)}</span></figcaption>
+</figure>`;
+}
+const briefRows = (l, c, cls = 'brief') => { const b = X(c.slug).brief[l], t = ui[l]; return `<dl class="${cls}"><div><dt class="lbl">${e(t.briefC)}</dt><dd>${e(b.c)}</dd></div><div><dt class="lbl">${e(t.briefR)}</dt><dd>${e(b.r)}</dd></div><div><dt class="lbl">${e(t.briefO)}</dt><dd>${e(b.o)}</dd></div></dl>`; };
 
 /* ---------------- hero system map ---------------- */
 function sysmap(l) {
@@ -208,14 +221,13 @@ function homePage(l) {
   ${secHead(l, t.workLbl, 'work', t.selectedWork, t.workIntro)}
   <div class="xp rv" data-tabs>
    <div class="xp-list" role="tablist" aria-orientation="vertical" aria-label="${e(t.selectedWork)}">${cases.map((c, i) => `<button class="tab" role="tab" id="tab-${c.slug}" aria-controls="p-${c.slug}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" style="--h:${c.hue}"><span class="bar"></span><span class="n">${pad(i + 1)}</span><span class="t"><b>${e(c.short[l])}</b><span>${e(orgOf(l, c))}</span></span><span class="d"></span></button>`).join('')}</div>
-   <div class="xp-panels">${cases.map((c, i) => `<article class="xp-p spot" role="tabpanel" id="p-${c.slug}" aria-labelledby="tab-${c.slug}" style="--h:${c.hue}"${i ? '' : ' data-act'}>
+   <div class="xp-panels">${cases.map((c, i) => `<div class="xp-p spot" role="tabpanel" id="p-${c.slug}" aria-labelledby="tab-${c.slug}" style="--h:${c.hue}" data-pat="${X(c.slug).pattern}"${i ? '' : ' data-act'}>
     <div class="xp-top"><div><span class="lbl">${pad(i + 1)} · ${e(domains[c.domain][l])}</span></div>${motif(c.motif)}</div>
     <h3>${e(c[l].title)}</h3>
-    <p class="dek">${e(c[l].dek)}</p>
-    <div class="xp-meta"><div><span class="lbl">${e(t.organization)}</span>${e(orgOf(l, c))}</div><div><span class="lbl">${e(t.role)}</span>${e(c[l].role)}</div><div><span class="lbl">${e(t.status)}</span>${pill(l, c.status)}</div></div>
-    ${flow(l, c)}
+    <p class="xp-org">${e(orgOf(l, c))}${pill(l, c.status)}</p>
+    ${briefRows(l, c)}
     <div class="xp-foot"><ul class="chips" aria-label="${e(t.stackShort)}">${c.stack.slice(0, 5).map(s => `<li>${e(s)}</li>`).join('')}</ul><a class="go" href="${u(P.case(l, c.slug))}">${e(t.readCase)} ${I.arrow}</a></div>
-   </article>`).join('')}</div>
+   </div>`).join('')}</div>
   </div>
   <div class="arch rv" id="archive">
    <div class="arch-h"><h3>${e(t.archive)}</h3><p>${e(t.archiveIntro)}</p></div>
@@ -224,11 +236,13 @@ function homePage(l) {
  </div>
 </section>`;
 
+  const imp = impactSec(l);
+
   const about = `<section class="sec" id="about" aria-labelledby="about-t">
  <span class="edge" aria-hidden="true"></span>
  <div class="wrap stmt">
   <div><span class="lbl">${e(p.aboutTitle)}</span><h2 id="about-t" class="vh">${e(p.aboutTitle)}</h2></div>
-  <div><p class="lit" data-lit>${e(p.about[0])}</p><div class="cols rv"><p>${e(p.about[1])}</p><p>${e(p.about[2])}</p></div></div>
+  <div><p class="lit" data-lit>${e(p.about[0])}</p><p class="cols1 rv">${e(p.about[1])}</p></div>
  </div>
 </section>`;
 
@@ -269,18 +283,7 @@ function homePage(l) {
  </div>
 </section>`;
 
-  const ed = education[l];
-  const edu = `<section class="sec" id="education" aria-labelledby="education-t">
- <span class="edge" aria-hidden="true"></span>
- <div class="wrap">
-  ${secHead(l, t.study, 'education', t.nav.education, t.eduIntro)}
-  <div class="edu spot rv">
-   <div><p class="deg h">${e(ed.degree)}</p><p class="sch">${e(ed.school)}</p><p class="mt"><span>${e(ed.place)} · ${e(ed.period)}</span><span class="badge">${e(ed.status)}</span></p><p class="intro">${e(ed.intro)}</p></div>
-   <div><h3>${e(ed.focusTitle)}</h3><ul class="focus">${ed.focus.map(f => `<li>${e(f)}</li>`).join('')}</ul></div>
-   <div><h3>${e(ed.courseTitle)}</h3><ul class="courses">${ed.courses.map((c, i) => `<li><span>${pad(i + 1)}</span>${e(c)}</li>`).join('')}</ul><p class="next">${e(ed.next)}</p></div>
-  </div>
- </div>
-</section>`;
+  const edu = eduSec(l);
 
   const ct = contact[l];
   const con = `<section class="contact" id="contact" aria-labelledby="contact-t">
@@ -301,8 +304,69 @@ function homePage(l) {
 
   const title = `${p.name} — ${p.headline} | ${p.headline2}`;
   write(P.home(l) + 'index.html', head(l, { title, desc: `${p.value} ${p.study}.`, path: P.home(l), alt, ld })
-    + `\n<body>\n${header(l, { alt, current: 'home' })}\n<main id="main">\n${hero}\n${work}\n${about}\n${exp}\n${caps}\n${edu}\n${con}\n</main>\n${footer(l, alt)}\n` + tail(legacyScript));
+    + `\n<body>\n${header(l, { alt, current: 'home' })}\n<main id="main">\n${hero}\n${work}\n${imp}\n${about}\n${exp}\n${caps}\n${edu}\n${con}\n</main>\n${footer(l, alt)}\n` + tail(legacyScript));
   out.push({ path: P.home(l), alt });
+}
+
+/* ---------------- engineering impact ---------------- */
+function impactSec(l) {
+  const t = ui[l], im = impact, num = v => (l === 'ar' ? arD(v) : v);
+  // positions for the before (scattered) and after (connected) states of each mini diagram
+  const B = [[8, 9], [29, 28], [50, 6], [70, 27], [92, 11]], A = [[8, 18], [29, 18], [50, 18], [71, 18], [92, 18]];
+  const vis = k => `<svg class="sh-v" viewBox="0 0 100 36" aria-hidden="true"><path class="ln" d="M8 18H92" pathLength="1"/>${B.map((b, i) => { const r = (k + i) % 5; const bb = B[r]; return `<circle r="${i === 4 ? 4.2 : 3.2}" style="--bx:${bb[0]};--by:${bb[1]};--ax:${A[i][0]};--ay:${A[i][1]};--i:${i}"/>`; }).join('')}</svg>`;
+  const metrics = im.metrics.length ? `<div class="mtr spot rv"><h3>${e(t.measured)}</h3>${im.metrics.map(m => { const mx = Math.max(m.before, m.after) || 1; return `<div class="mrow"><p>${e(m[l])}<span class="lbl">${e(m.period || '')}</span></p><div class="bars"><span class="b0" style="--v:${(m.before / mx).toFixed(3)}"><i>${e(t.before)}</i>${num(m.before)} ${e(m.unit || '')}</span><span class="b1" style="--v:${(m.after / mx).toFixed(3)}"><i>${e(t.after)}</i>${num(m.after)} ${e(m.unit || '')}</span></div></div>`; }).join('')}</div>` : '';
+  return `<section class="sec" id="impact" aria-labelledby="impact-t">
+ <span class="edge" aria-hidden="true"></span>
+ <div class="wrap">
+  ${secHead(l, t.impactLbl, 'impact', t.impactT, t.impactIntro)}
+  <div class="imp rv" data-imp data-state="after">
+   <div class="imp-bar"><div class="sw" role="group" aria-label="${e(t.compare)}"><button type="button" data-s="before" aria-pressed="false">${e(t.before)}</button><button type="button" data-s="after" aria-pressed="true">${e(t.after)}</button><span class="sw-i" aria-hidden="true"></span></div><span class="lbl">${e(t.shiftsN)}</span></div>
+   <ol class="shifts">${im.shifts.map((x, k) => { const c = cases.find(z => z.slug === x.case); return `<li class="sh" style="--h:${c.hue};--d:${(k * .05).toFixed(2)}s">
+    <div class="sh-h"><span class="n">${pad(k + 1)}</span><span class="ar">${e(x.area[l])}</span>${vis(k)}</div>
+    <div class="sh-b"><span class="lbl">${e(t.before)}</span><p>${e(x[l].b)}</p></div>
+    <div class="sh-a"><span class="lbl">${e(t.after)}</span><p>${e(x[l].a)}</p></div>
+    <a class="sh-l" href="${u(P.case(l, c.slug))}">${e(c.short[l])} ${I.arrow}</a>
+   </li>`; }).join('')}</ol>
+  </div>
+  <div class="dlv rv">
+   <div class="dlv-h"><h3>${e(t.deliveryT)}</h3><p>${e(t.deliveryIntro)}</p></div>
+   <dl class="dlv-g">${im.delivery[l].map((d, k) => `<div${k === 1 ? ' class="ver"' : ''}><dt>${e(num(d.k))}</dt><dd>${e(d.v)}</dd>${k === 1 ? `<ol class="vs" aria-hidden="true">${im.versions.map(v => `<li>${num(v)}</li>`).join('')}</ol>` : ''}</div>`).join('')}</dl>
+  </div>
+  ${metrics}
+ </div>
+</section>`;
+}
+
+/* ---------------- education ---------------- */
+function eduSec(l) {
+  const t = ui[l], ed = education[l], x = eduExtra[l];
+  return `<section class="sec" id="education" aria-labelledby="education-t">
+ <span class="edge" aria-hidden="true"></span>
+ <div class="wrap">
+  ${secHead(l, t.study, 'education', t.nav.education, t.eduIntro)}
+  <div class="ntu spot rv">
+   <div class="ntu-h">
+    <div>
+     <span class="lbl">NTU · ${e(ed.place)}</span>
+     <p class="deg">${e(ed.degree)}</p>
+     <p class="sch">${e(ed.school)}</p>
+     <p class="mt"><span>${e(ed.period)}</span><span class="badge">${e(ed.status)}</span></p>
+    </div>
+    <p class="intro">${e(ed.intro)}</p>
+   </div>
+   <div class="bridge">
+    <div class="br-h"><span class="lbl">${e(x.from)}</span><span></span><span class="lbl">${e(x.to)}</span></div>
+    <ul>${x.pairs.map(([a, b], k) => `<li style="--d:${(k * .3).toFixed(1)}s"><span class="fr">${e(a)}</span><span class="wire" aria-hidden="true"><i></i></span><span class="to">${e(b)}</span></li>`).join('')}</ul>
+    <p class="br-t">${e(x.bridge)}</p>
+   </div>
+   <div class="ntu-g">
+    <div><h3>${e(ed.focusTitle)}</h3><ul class="focus">${ed.focus.map(f => `<li>${e(f)}</li>`).join('')}</ul></div>
+    <div><h3>${e(ed.courseTitle)}</h3><ol class="courses">${ed.courses.map((c, i) => `<li><span class="num">${pad(i + 1)}</span><b>${e(c)}</b></li>`).join('')}</ol></div>
+   </div>
+   <div class="slots"><span class="lbl">${e(ed.nextTitle)}</span><ul>${x.slots.map(s => `<li><b>${e(s.t)}</b><span>${e(s.s)}</span></li>`).join('')}</ul></div>
+  </div>
+ </div>
+</section>`;
 }
 
 /* ---------------- case study ---------------- */
@@ -332,6 +396,7 @@ function casePage(l, c, i) {
   const body = `<span class="cprog" aria-hidden="true"></span>
 <main id="main" style="position:relative">
 <div class="c-amb" aria-hidden="true"></div>
+<div class="c-pat" data-pat="${X(c.slug).pattern}" aria-hidden="true"></div>
 <div class="wrap">
  <p class="crumb rise"><a href="${u(P.home(l) + '#work')}">${I.back} ${e(t.backToWork)}</a></p>
  <header class="c-hero">
@@ -342,12 +407,12 @@ function casePage(l, c, i) {
   <div class="rise" style="--d:.2s">${motif(c.motif)}<p class="dek" style="margin-top:18px">${e(d.dek)}</p></div>
  </header>
  <dl class="c-meta rise" style="--d:.28s">
-  <div><dt class="lbl">${e(t.role)}</dt><dd>${e(d.role)}</dd></div>
   <div><dt class="lbl">${e(t.organization)}</dt><dd>${e(orgOf(l, c))}${yrs}</dd></div>
   <div><dt class="lbl">${e(t.domain)}</dt><dd>${e(domains[c.domain][l])}</dd></div>
   <div><dt class="lbl">${e(t.status)}</dt><dd>${pill(l, c.status)}</dd></div>
  </dl>
- <div class="c-dia spot rise" style="--d:.36s">${flow(l, c)}</div>
+ ${briefRows(l, c, 'brief c-brief rise')}
+ <div class="c-dia spot rise" style="--d:.36s"><div class="c-dh"><span class="lbl">${e(t.sysDiagram)}</span></div>${archDia(l, c)}</div>
  <div class="c-body">
   <nav class="toc" aria-label="${e(t.toc)}"><span class="lbl">${e(t.toc)}</span>${secs.map(([id, title], k) => `<a href="#${id}"><span class="num">${pad(k + 1)}</span>${e(title)}</a>`).join('')}</nav>
   <div>${secs.map(([id, title, html], k) => `<section class="cs rv" id="${id}"><h2><span class="num">${pad(k + 1)}</span>${e(title)}</h2><div class="bd">${html}</div></section>`).join('\n')}</div>
