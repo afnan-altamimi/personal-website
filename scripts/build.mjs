@@ -141,7 +141,7 @@ const tail = (extra = '') => `${extra}<script src="${asset('/assets/js/site.js')
 
 const pill = (l, st) => `<span class="pill ${st}">${e(statuses[st][l])}</span>`;
 const orgOf = (l, c) => c.org || ui[l].professionalWork;
-const secHead = (l, lbl, id, title, intro) => `<div class="sec-h rv"><div><span class="lbl">${e(lbl)}</span><h2 id="${id}-t"><span class="g">${e(title)}</span></h2></div>${intro ? `<p>${e(intro)}</p>` : ''}</div>`;
+const secHead = (l, lbl, id, title, intro) => `<div class="sec-h rv"><div><h2 id="${id}-t"><span class="g">${e(title)}</span></h2></div>${intro ? `<p>${e(intro)}</p>` : ''}</div>`;
 // (legacy column flow kept for reference)
 const flow = (l, c) => `<figure class="flow"><ol>${c.diagram.map(col => `<li class="col">${col.map(n => `<span class="node2">${e(n[l])}</span>`).join('')}</li>`).join('')}</ol><figcaption>${e(ui[l].diagramNote)}</figcaption></figure>`;
 
@@ -149,7 +149,7 @@ const flow = (l, c) => `<figure class="flow"><ol>${c.diagram.map(col => `<li cla
 function archDia(l, c) {
   const x = X(c.slug);
   return `<figure class="flow arch2" data-arch>
- <ol>${c.diagram.map((col, k) => `<li class="col"><span class="a-l">${pad(k + 1)} · ${e(x.layers[k][l])}</span>${col.map(n => `<span class="node2">${e(n[l])}</span>`).join('')}</li>`).join('')}</ol>
+ <ol>${c.diagram.map((col, k) => `<li class="col"><span class="a-l">${e(x.layers[k][l])}</span>${col.map(n => `<span class="node2">${e(n[l])}</span>`).join('')}</li>`).join('')}</ol>
  <svg class="a-w" aria-hidden="true"></svg>
  <figcaption><ul class="a-tags">${x.tags.map(t => `<li>${e(t)}</li>`).join('')}</ul><span>${e(ui[l].diagramNote)}</span></figcaption>
 </figure>`;
@@ -200,7 +200,7 @@ function homePage(l) {
    <div>
     <p class="kick rise"><span class="live" aria-hidden="true"></span>${e(contact[l].place)}</p>
     <h1 id="name" class="name rise" style="--d:.08s">${nameHtml}</h1>
-    <p class="role rise" style="--d:.16s">${e(p.headline)}<span class="sep" aria-hidden="true">/</span>${e(p.headline2)}</p>
+    <p class="role rise" style="--d:.16s">${e(p.headline)}<span class="r2">${e(p.headline2)}</span></p>
     <p class="val rise" style="--d:.22s">${e(p.value)}</p>
     <div class="ctas rise" style="--d:.28s">
      <a class="btn mag" href="#work">${e(t.exploreAll)} ${I.arrow}</a>
@@ -222,7 +222,7 @@ function homePage(l) {
   <div class="xp rv" data-tabs>
    <div class="xp-list" role="tablist" aria-orientation="vertical" aria-label="${e(t.selectedWork)}">${cases.map((c, i) => `<button class="tab" role="tab" id="tab-${c.slug}" aria-controls="p-${c.slug}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" style="--h:${c.hue}"><span class="bar"></span><span class="n">${pad(i + 1)}</span><span class="t"><b>${e(c.short[l])}</b><span>${e(orgOf(l, c))}</span></span><span class="d"></span></button>`).join('')}</div>
    <div class="xp-panels">${cases.map((c, i) => `<div class="xp-p spot" role="tabpanel" id="p-${c.slug}" aria-labelledby="tab-${c.slug}" style="--h:${c.hue}" data-pat="${X(c.slug).pattern}"${i ? '' : ' data-act'}>
-    <div class="xp-top"><div><span class="lbl">${pad(i + 1)} · ${e(domains[c.domain][l])}</span></div>${motif(c.motif)}</div>
+    <div class="xp-top"><div><span class="lbl">${e(domains[c.domain][l])}</span></div>${motif(c.motif)}</div>
     <h3>${e(c[l].title)}</h3>
     <p class="xp-org">${e(orgOf(l, c))}${pill(l, c.status)}</p>
     ${briefRows(l, c)}
@@ -277,7 +277,7 @@ function homePage(l) {
  <div class="wrap">
   ${secHead(l, t.techT, 'capabilities', t.nav.capabilities, t.capsIntro)}
   <div class="mx rv" data-mx>
-   <div>${capabilities.map((c, i) => `<button class="cap" type="button" aria-pressed="${i === 0}" data-t="${e(JSON.stringify(c[l].i))}"><span class="ct"><span class="n">${pad(i + 1)}</span>${e(c[l].t)}</span><p>${e(c[l].d)}</p></button>`).join('')}</div>
+   <div>${capabilities.map((c, i) => `<button class="cap" type="button" aria-pressed="${i === 0}" data-t="${e(JSON.stringify(c[l].i))}"><span class="ct">${e(c[l].t)}</span><p>${e(c[l].d)}</p></button>`).join('')}</div>
    <div class="cloud spot"><span class="lbl">${e(t.techT)}</span><ul>${allTech.map(x => `<li class="tech${capabilities[0][l].i.includes(x) ? ' on' : ''}" data-k="${e(x)}">${e(x)}</li>`).join('')}</ul><p class="hint">${e(t.capsHint)}</p></div>
   </div>
  </div>
@@ -320,9 +320,9 @@ function impactSec(l) {
  <div class="wrap">
   ${secHead(l, t.impactLbl, 'impact', t.impactT, t.impactIntro)}
   <div class="imp rv" data-imp data-state="after">
-   <div class="imp-bar"><div class="sw" role="group" aria-label="${e(t.compare)}"><button type="button" data-s="before" aria-pressed="false">${e(t.before)}</button><button type="button" data-s="after" aria-pressed="true">${e(t.after)}</button><span class="sw-i" aria-hidden="true"></span></div><span class="lbl">${e(t.shiftsN)}</span></div>
+   <div class="imp-bar"><div class="sw" role="group" aria-label="${e(t.compare)}"><button type="button" data-s="before" aria-pressed="false">${e(t.before)}</button><button type="button" data-s="after" aria-pressed="true">${e(t.after)}</button><span class="sw-i" aria-hidden="true"></span></div></div>
    <ol class="shifts">${im.shifts.map((x, k) => { const c = cases.find(z => z.slug === x.case); return `<li class="sh" style="--h:${c.hue};--d:${(k * .05).toFixed(2)}s">
-    <div class="sh-h"><span class="n">${pad(k + 1)}</span><span class="ar">${e(x.area[l])}</span>${vis(k)}</div>
+    <div class="sh-h"><span class="ar">${e(x.area[l])}</span>${vis(k)}</div>
     <div class="sh-b"><span class="lbl">${e(t.before)}</span><p>${e(x[l].b)}</p></div>
     <div class="sh-a"><span class="lbl">${e(t.after)}</span><p>${e(x[l].a)}</p></div>
     <a class="sh-l" href="${u(P.case(l, c.slug))}">${e(c.short[l])} ${I.arrow}</a>
@@ -330,7 +330,7 @@ function impactSec(l) {
   </div>
   <div class="dlv rv">
    <div class="dlv-h"><h3>${e(t.deliveryT)}</h3><p>${e(t.deliveryIntro)}</p></div>
-   <dl class="dlv-g">${im.delivery[l].map((d, k) => `<div${k === 1 ? ' class="ver"' : ''}><dt>${e(num(d.k))}</dt><dd>${e(d.v)}</dd>${k === 1 ? `<ol class="vs" aria-hidden="true">${im.versions.map(v => `<li>${num(v)}</li>`).join('')}</ol>` : ''}</div>`).join('')}</dl>
+   <dl class="dlv-g">${im.delivery[l].map((d, k) => `<div${k === 0 ? ' class="ver"' : ''}><dt>${e(num(d.k))}</dt><dd>${e(d.v)}</dd>${k === 0 ? `<ol class="vs" aria-hidden="true">${im.versions.map(v => `<li>${num(v)}</li>`).join('')}</ol>` : ''}</div>`).join('')}</dl>
   </div>
   ${metrics}
  </div>
@@ -361,9 +361,8 @@ function eduSec(l) {
    </div>
    <div class="ntu-g">
     <div><h3>${e(ed.focusTitle)}</h3><ul class="focus">${ed.focus.map(f => `<li>${e(f)}</li>`).join('')}</ul></div>
-    <div><h3>${e(ed.courseTitle)}</h3><ol class="courses">${ed.courses.map((c, i) => `<li><span class="num">${pad(i + 1)}</span><b>${e(c)}</b></li>`).join('')}</ol></div>
+    <div><h3>${e(ed.courseTitle)}</h3><ol class="courses">${ed.courses.map((c, i) => `<li><b>${e(c)}</b></li>`).join('')}</ol></div>
    </div>
-   <div class="slots"><span class="lbl">${e(ed.nextTitle)}</span><ul>${x.slots.map(s => `<li><b>${e(s.t)}</b><span>${e(s.s)}</span></li>`).join('')}</ul></div>
   </div>
  </div>
 </section>`;

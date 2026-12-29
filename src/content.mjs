@@ -19,11 +19,11 @@ export const site = {
 export const ui = {
   en: {
     skip: 'Skip to content', menu: 'Menu', close: 'Close', home: 'Home',
-    nav: { work: 'Work', impact: 'Impact', experience: 'Experience', capabilities: 'Capabilities', education: 'Education', contact: 'Contact' },
+    nav: { work: 'Work', impact: 'Impact', experience: 'Experience', capabilities: 'Expertise', education: 'Education', contact: 'Contact' },
     resume: 'Résumé', downloadPdf: 'Download PDF', viewResume: 'View résumé', print: 'Print',
     otherLang: 'العربية', otherLangName: 'Arabic',
     selectedWork: 'Selected work', caseStudy: 'Case study', readCase: 'Read the case study', allWork: 'All work',
-    moreCases: 'More case studies', archive: 'Project archive', archiveIntro: 'Further systems from the same body of work, grouped by domain.',
+    moreCases: 'More case studies', archive: 'Project archive', archiveIntro: 'Further systems from the same body of work.',
     status: 'Status', role: 'My role', domain: 'Domain', organization: 'Organization', stack: 'Technology',
     sections: {
       overview: 'Overview', challenge: 'Business challenge', role: 'My role and ownership', architecture: 'System architecture',
@@ -32,74 +32,74 @@ export const ui = {
     },
     diagramNote: 'Simplified view of the main data flow. It is not the production architecture.',
     challengeL: 'Challenge', solutionL: 'Approach',
-    prevCase: 'Previous case study', nextCase: 'Next case study', backToWork: 'Back to selected work',
+    prevCase: 'Previous case study', nextCase: 'Next case study', backToWork: 'Back to projects',
     professionalWork: 'Professional work', related: 'Related',
     emailMe: 'Email', copy: 'Copy', copied: 'Copied',
     footer: 'Afnan Altamimi', rights: 'Saudi Arabia',
     present: 'Present', since: 'Since',
-    practice: 'Professional practice', study: 'Academic focus',
+    practice: 'Professional practice', study: 'Academic path',
     notFound: 'This page does not exist.', notFoundLink: 'Go to the home page',
     resumeTitle: 'Résumé', summary: 'Summary', experienceT: 'Experience', selectedProjects: 'Selected projects',
     skillsT: 'Technical skills', educationT: 'Education', portfolioLink: 'Full case studies',
     lastUpdated: 'Updated',
-    workIntro: 'Six systems that show the range of the work: the problem, my role, the design and the outcome.',
+    workIntro: 'Six enterprise systems, each with its challenge, my part and the result.',
     expIntro: 'Two organizations, one direction: from building systems to leading how they are designed and delivered.',
-    capsIntro: 'What I bring to an engineering organization, with the technologies I use for each.',
+    capsIntro: 'My areas of expertise and the technologies behind each one.',
     eduIntro: 'Where enterprise engineering meets data science.',
     contactCta: 'Write to me',
     hubTitle: 'Enterprise platform', hubSub: 'Odoo · Python · PostgreSQL',
     topNode: 'Portals · APIs · Devices', botNode: 'Data · Reports · Dashboards',
     mapLabel: 'Map of the systems in this portfolio', mapHint: 'Select a system to open its case study',
     trajTitle: 'Career trajectory', laneWork: 'Professional experience', laneStudy: 'Study', now: 'Now',
-    capsHint: 'Select a capability to see the technologies behind it.', techT: 'Technologies',
+    capsHint: 'Select an area to see its technologies.', techT: 'Technologies',
     briefC: 'Challenge', briefR: 'My part', briefO: 'Result',
-    impactLbl: 'Results', impactT: 'Engineering Impact', impactIntro: 'How operations changed once these systems were in place, as documented in the delivered work.',
-    compare: 'Compare before and after', before: 'Before', after: 'After', shiftsN: '6 documented shifts',
-    deliveryT: 'Delivery and leadership', deliveryIntro: 'The engineering practice behind those changes.', measured: 'Measured results',
+    impactLbl: 'Results', impactT: 'Engineering Impact', impactIntro: 'What changed in day-to-day operations once these systems were in place.',
+    compare: 'Compare before and after', before: 'Before', after: 'After', shiftsN: '',
+    deliveryT: 'Leadership and technical delivery', deliveryIntro: 'How the work is led and released.', measured: 'Measured results',
     sysDiagram: 'System diagram',
-    toc: 'On this page', workLbl: 'Case studies', stackShort: 'Core stack', exploreAll: 'Explore all six systems'
+    toc: 'On this page', workLbl: 'Case studies', stackShort: 'Core stack', exploreAll: 'Explore my work'
   },
   ar: {
     skip: 'انتقل إلى المحتوى', menu: 'القائمة', close: 'إغلاق', home: 'الرئيسية',
-    nav: { work: 'الأعمال', impact: 'الأثر', experience: 'الخبرات', capabilities: 'القدرات', education: 'التعليم', contact: 'التواصل' },
+    nav: { work: 'المشاريع', impact: 'الأثر', experience: 'الخبرات', capabilities: 'التخصصات التقنية', education: 'التعليم', contact: 'التواصل' },
     resume: 'السيرة الذاتية', downloadPdf: 'تنزيل PDF', viewResume: 'عرض السيرة الذاتية', print: 'طباعة',
     otherLang: 'English', otherLangName: 'الإنجليزية',
-    selectedWork: 'أعمال مختارة', caseStudy: 'دراسة حالة', readCase: 'اقرأ دراسة الحالة', allWork: 'كل الأعمال',
-    moreCases: 'دراسات حالة أخرى', archive: 'أرشيف المشاريع', archiveIntro: 'أنظمة أخرى من العمل نفسه، مرتبة حسب المجال.',
+    selectedWork: 'مشاريع مختارة', caseStudy: 'دراسة حالة', readCase: 'اقرأ دراسة الحالة', allWork: 'كل الأعمال',
+    moreCases: 'دراسات حالة أخرى', archive: 'أرشيف المشاريع', archiveIntro: 'أنظمة أخرى ضمن العمل نفسه.',
     status: 'الحالة', role: 'دوري', domain: 'المجال', organization: 'الجهة', stack: 'التقنيات',
     sections: {
-      overview: 'نظرة عامة', challenge: 'التحدي في بيئة العمل', role: 'دوري ومسؤوليتي', architecture: 'معمارية النظام',
-      approach: 'المنهج الهندسي', challenges: 'التحديات التقنية وطريقة معالجتها', stack: 'التقنيات المستخدمة',
-      impact: 'الأثر على الأعمال', status: 'حالة المشروع', scope: 'النطاق المنفذ'
+      overview: 'نظرة عامة', challenge: 'التحدي التشغيلي', role: 'دوري ومسؤوليتي', architecture: 'معمارية النظام',
+      approach: 'النهج الهندسي', challenges: 'التحديات التقنية وطريقة معالجتها', stack: 'التقنيات المستخدمة',
+      impact: 'الأثر على العمل', status: 'حالة المشروع', scope: 'نطاق التنفيذ'
     },
     diagramNote: 'عرض مبسط لمسار البيانات الرئيسي، وليس المعمارية الفعلية لبيئة الإنتاج.',
     challengeL: 'التحدي', solutionL: 'المعالجة',
-    prevCase: 'دراسة الحالة السابقة', nextCase: 'دراسة الحالة التالية', backToWork: 'العودة إلى الأعمال المختارة',
-    professionalWork: 'عمل مهني', related: 'مرتبط',
+    prevCase: 'دراسة الحالة السابقة', nextCase: 'دراسة الحالة التالية', backToWork: 'العودة إلى المشاريع',
+    professionalWork: 'ضمن عملي المهني', related: 'مرتبط',
     emailMe: 'البريد', copy: 'نسخ', copied: 'تم النسخ',
     footer: 'أفنان التميمي', rights: 'المملكة العربية السعودية',
     present: 'حتى الآن', since: 'منذ',
-    practice: 'الخبرة المهنية', study: 'التركيز الأكاديمي',
+    practice: 'الخبرة المهنية', study: 'المسار الأكاديمي',
     notFound: 'هذه الصفحة غير موجودة.', notFoundLink: 'الانتقال إلى الصفحة الرئيسية',
     resumeTitle: 'السيرة الذاتية', summary: 'الملخص', experienceT: 'الخبرات المهنية', selectedProjects: 'مشاريع مختارة',
     skillsT: 'المهارات التقنية', educationT: 'التعليم', portfolioLink: 'دراسات الحالة الكاملة',
     lastUpdated: 'آخر تحديث',
-    workIntro: 'ستة أنظمة تعرض نطاق العمل: المشكلة، ودوري، والتصميم، والنتيجة.',
+    workIntro: 'ستة أنظمة مؤسسية، لكل منها التحدي ودوري فيه والنتيجة.',
     expIntro: 'جهتان واتجاه واحد: من بناء الأنظمة إلى قيادة تصميمها وتسليمها.',
-    capsIntro: 'ما أقدمه لفريق هندسي، مع التقنيات التي أستخدمها في كل مجال.',
-    eduIntro: 'حيث تلتقي هندسة الأنظمة المؤسسية بعلوم البيانات.',
+    capsIntro: 'مجالات تخصصي والتقنيات التي أعمل بها في كل منها.',
+    eduIntro: 'حيث تلتقي هندسة الأنظمة المؤسسية بعلم البيانات.',
     contactCta: 'راسلني',
     hubTitle: 'المنصة المؤسسية', hubSub: 'Odoo · Python · PostgreSQL',
     topNode: 'البوابات · الواجهات البرمجية · الأجهزة', botNode: 'البيانات · التقارير · لوحات المعلومات',
-    mapLabel: 'خريطة الأنظمة في هذا الملف', mapHint: 'اختر نظامًا لفتح دراسة الحالة',
+    mapLabel: 'خريطة الأنظمة التي عملت عليها', mapHint: 'اختر نظامًا لفتح دراسة الحالة',
     trajTitle: 'المسار المهني', laneWork: 'الخبرة المهنية', laneStudy: 'الدراسة', now: 'الآن',
-    capsHint: 'اختر قدرة لعرض التقنيات المرتبطة بها.', techT: 'التقنيات',
+    capsHint: 'اختر تخصصًا لعرض تقنياته.', techT: 'التقنيات',
     briefC: 'التحدي', briefR: 'دوري', briefO: 'النتيجة',
-    impactLbl: 'النتائج', impactT: 'الأثر الهندسي', impactIntro: 'كيف تغيّرت العمليات بعد تشغيل هذه الأنظمة، كما يوثقها العمل المنفذ.',
-    compare: 'قارن بين قبل وبعد', before: 'قبل', after: 'بعد', shiftsN: '٦ تحولات موثقة',
-    deliveryT: 'التسليم والقيادة', deliveryIntro: 'الممارسة الهندسية التي صنعت هذه التحولات.', measured: 'نتائج مقيسة',
+    impactLbl: 'النتائج', impactT: 'أثر المشاريع', impactIntro: 'ما الذي تغيّر في العمل اليومي بعد تشغيل هذه الأنظمة.',
+    compare: 'قارن بين قبل وبعد', before: 'قبل', after: 'بعد', shiftsN: '',
+    deliveryT: 'القيادة والتنفيذ التقني', deliveryIntro: 'كيف أقود العمل وأنقله إلى بيئة الإنتاج.', measured: 'نتائج مقيسة',
     sysDiagram: 'مخطط النظام',
-    toc: 'في هذه الصفحة', workLbl: 'دراسات الحالة', stackShort: 'التقنيات الأساسية', exploreAll: 'استكشف الأنظمة الستة'
+    toc: 'في هذه الصفحة', workLbl: 'دراسات الحالة', stackShort: 'التقنيات الأساسية', exploreAll: 'استكشف مشاريعي'
   }
 };
 
@@ -107,18 +107,17 @@ export const ui = {
 export const profile = {
   en: {
     name: 'Afnan Altamimi',
-    headline: 'Lead Software Engineer',
-    headline2: 'Enterprise Systems & Technical Leadership',
+    headline: 'Lead Software Developer & Technical Project Manager',
+    headline2: 'Enterprise Systems Engineering & Digital Transformation',
     study: 'MSc Data Science — Nanyang Technological University (NTU), Singapore',
-    value: 'I lead the design and delivery of enterprise systems that run core operations: workforce and payroll, education, finance, legal services and corporate governance.',
+    value: 'I lead the design and development of enterprise solutions, turning complex business needs into integrated systems that scale.',
     facts: [
       { k: '5+ years', v: 'building enterprise software, since 2021' },
-      { k: '30+', v: 'custom Odoo modules developed and maintained with my team' },
-      { k: 'Lead', v: 'Software Developer and Technical Project Manager at Maten Investment Company' }
+      { k: '30+', v: 'custom Odoo modules developed and maintained by the team I lead' }
     ],
     domainsLabel: 'Systems I have built for',
     domains: ['Workforce and Saudi payroll', 'School operations', 'Finance and custody', 'Legal operations', 'Corporate governance', 'Integrations and messaging'],
-    aboutTitle: 'Approach',
+    aboutTitle: 'How I work',
     about: [
       'My work sits where business rules meet software design. I take operational processes that are usually spread across spreadsheets, paper and separate tools, and turn them into connected systems with clear data models, approval paths and reporting.',
       'I care about systems that the next engineer can understand and extend, about solutions that fit the platform rather than fight it, and about rules that stay explainable when someone asks why a number changed.',
@@ -127,22 +126,21 @@ export const profile = {
   },
   ar: {
     name: 'أفنان التميمي',
-    headline: 'قائدة هندسة البرمجيات',
-    headline2: 'الأنظمة المؤسسية والقيادة التقنية',
-    study: 'ماجستير علوم البيانات — جامعة نانيانغ التقنية (NTU)، سنغافورة',
-    value: 'أقود تصميم وتنفيذ أنظمة مؤسسية تدير العمليات الأساسية: القوى العاملة والرواتب، والتعليم، والمالية، والخدمات القانونية، والحوكمة المؤسسية.',
+    headline: 'قائدة تطوير البرمجيات ومديرة المشاريع التقنية',
+    headline2: 'هندسة الأنظمة المؤسسية والتحول الرقمي',
+    study: 'ماجستير علم البيانات — جامعة نانيانغ التقنية (NTU)، سنغافورة',
+    value: 'أقود تصميم وتطوير الحلول التقنية المؤسسية، وأعمل على تحويل احتياجات الأعمال المعقدة إلى أنظمة متكاملة وقابلة للتوسع.',
     facts: [
       { k: '+٥ سنوات', v: 'في بناء البرمجيات المؤسسية، منذ ٢٠٢١' },
-      { k: '+٣٠', v: 'وحدة Odoo مخصصة طوّرتها وأصونها مع فريقي' },
-      { k: 'قيادة', v: 'قائدة تطوير البرمجيات ومديرة المشاريع التقنية في Maten Investment Company' }
+      { k: '+٣٠', v: 'وحدة Odoo مخصصة يطوّرها ويصونها الفريق الذي أقوده' }
     ],
     domainsLabel: 'أنظمة بنيتها في مجالات',
     domains: ['القوى العاملة والرواتب السعودية', 'تشغيل المدارس', 'المالية والعهد', 'العمليات القانونية', 'الحوكمة المؤسسية', 'التكاملات والمراسلة'],
-    aboutTitle: 'منهجي',
+    aboutTitle: 'منهجي في العمل',
     about: [
       'يقع عملي عند التقاء قواعد الأعمال بتصميم البرمجيات. آخذ الإجراءات التشغيلية الموزعة عادة بين الجداول والأوراق والأدوات المنفصلة، وأحوّلها إلى أنظمة مترابطة بنماذج بيانات واضحة ومسارات اعتماد وتقارير.',
       'أهتم بأنظمة يفهمها المهندس الذي يأتي بعدي ويبني عليها، وبحلول تنسجم مع المنصة بدل أن تعاكسها، وبقواعد تبقى واضحة حين يسأل أحدهم لماذا تغيّر رقم ما.',
-      'إلى جانب عملي، أدرس ماجستير علوم البيانات في جامعة نانيانغ التقنية في سنغافورة، مع تركيز على تعلم الآلة ومعالجة اللغات الطبيعية وتحليل البيانات.'
+      'إلى جانب عملي، أدرس ماجستير علم البيانات في جامعة نانيانغ التقنية في سنغافورة، مع تركيز على تعلم الآلة ومعالجة اللغات الطبيعية وتحليل البيانات.'
     ]
   }
 };
@@ -230,21 +228,21 @@ export const capabilities = [
     ar: { t: 'التحكم في الصلاحيات', d: 'صلاحيات حسب الأدوار وقواعد السجلات والوصول متعدد الشركات والمصادقة في البوابات مع التحقق برمز OTP.', i: ['RBAC', 'قواعد السجلات', 'متعدد الشركات', 'OTP'] } },
   { id: 'delivery',
     en: { t: 'Technical leadership and delivery', d: 'Requirements analysis, solution design, team coordination and release management across staging and production.', i: ['Team leadership', 'Technical project management', 'Git and GitHub', 'Odoo.sh'] },
-    ar: { t: 'القيادة التقنية والتسليم', d: 'تحليل المتطلبات وتصميم الحلول وتنسيق الفريق وإدارة الإصدارات بين بيئتي الاختبار والإنتاج.', i: ['قيادة الفرق', 'إدارة المشاريع التقنية', 'Git وGitHub', 'Odoo.sh'] } }
+    ar: { t: 'القيادة التقنية وإدارة التنفيذ', d: 'تحليل المتطلبات وتصميم الحلول وتنسيق الفريق وإدارة الإصدارات بين بيئتي الاختبار والإنتاج.', i: ['قيادة الفرق', 'إدارة المشاريع التقنية', 'Git وGitHub', 'Odoo.sh'] } }
 ];
 
 /* ---------- education ---------- */
 export const education = {
   en: {
-    degree: 'Master of Science in Data Science', school: 'Nanyang Technological University (NTU)', place: 'Singapore', period: '2026 — Present', status: 'In progress',
-    intro: 'The programme builds on my enterprise engineering background with the methods of data science, including machine learning, data visualisation and data systems.',
+    degree: 'MSc Data Science', school: 'Nanyang Technological University (NTU)', place: 'Singapore', period: '2026 — Present', status: 'In progress',
+    intro: 'The programme adds the methods of data science, including machine learning, data visualisation and data systems, to my enterprise engineering background.',
     focusTitle: 'Areas of study', focus: ['Machine learning', 'Applied AI', 'Natural language processing', 'Data analytics and visualisation', 'Data systems'],
     courseTitle: 'Semester 1 coursework', courses: ['Data Science Thinking', 'Data Visualisation', 'Machine Learning', 'Data Systems'],
     nextTitle: 'Next', next: 'Academic projects and research will be added here as they are completed.'
   },
   ar: {
-    degree: 'ماجستير العلوم في علوم البيانات', school: 'جامعة نانيانغ التقنية (NTU)', place: 'سنغافورة', period: '٢٠٢٦ — حتى الآن', status: 'قيد الدراسة',
-    intro: 'يبني البرنامج على خبرتي في الهندسة المؤسسية بأساليب علوم البيانات، ومنها تعلم الآلة وعرض البيانات وأنظمة البيانات.',
+    degree: 'ماجستير علم البيانات', school: 'جامعة نانيانغ التقنية (NTU)', place: 'سنغافورة', period: '٢٠٢٦ — حتى الآن', status: 'قيد الدراسة',
+    intro: 'أضيف إلى خبرتي في الأنظمة المؤسسية أساليب علم البيانات، ومنها تعلم الآلة وعرض البيانات وأنظمة البيانات.',
     focusTitle: 'مجالات الدراسة', focus: ['تعلم الآلة', 'الذكاء الاصطناعي التطبيقي', 'معالجة اللغات الطبيعية', 'تحليل البيانات وعرضها', 'أنظمة البيانات'],
     courseTitle: 'مقررات الفصل الأول', courses: ['Data Science Thinking', 'Data Visualisation', 'Machine Learning', 'Data Systems'],
     nextTitle: 'لاحقًا', next: 'ستُضاف المشاريع الأكاديمية والأبحاث هنا عند اكتمالها.'
@@ -252,8 +250,8 @@ export const education = {
 };
 
 export const contact = {
-  en: { title: 'Let’s talk', text: 'For roles in enterprise engineering and technical leadership, in Saudi Arabia or internationally, email is the fastest way to reach me.', place: 'Based in Saudi Arabia' },
-  ar: { title: 'لنتحدث', text: 'للفرص في الهندسة المؤسسية والقيادة التقنية، داخل المملكة أو خارجها، البريد الإلكتروني هو أسرع وسيلة للتواصل معي.', place: 'المملكة العربية السعودية' }
+  en: { title: 'Get in touch', text: 'For roles in enterprise engineering and technical leadership, in Saudi Arabia or internationally, email is the fastest way to reach me.', place: 'Based in Saudi Arabia' },
+  ar: { title: 'تواصل معي', text: 'للفرص في هندسة الأنظمة المؤسسية والقيادة التقنية داخل المملكة وخارجها، أسرع طريقة للتواصل معي هي البريد الإلكتروني.', place: 'المملكة العربية السعودية' }
 };
 
 /* ---------- domains ---------- */
@@ -268,9 +266,9 @@ export const domains = {
 /* status: delivered | deployed | ongoing (shown with the text below) */
 export const statuses = {
   ongoing: { en: 'Ongoing — developed and maintained', ar: 'مستمر — تطوير وصيانة' },
-  deployed: { en: 'Deployed', ar: 'مُطلق' },
-  delivered: { en: 'Delivered', ar: 'مُسلَّم' },
-  developed: { en: 'Developed', ar: 'مُطوَّر' }
+  deployed: { en: 'Deployed', ar: 'تم الإطلاق' },
+  delivered: { en: 'Delivered', ar: 'تم التنفيذ' },
+  developed: { en: 'Developed', ar: 'تم التطوير' }
 };
 
 /*
@@ -717,7 +715,7 @@ export const legacy = (() => {
 /* ---------- résumé (public; no phone, no undergraduate entry) ---------- */
 export const resume = {
   en: {
-    summary: 'Lead software engineer and technical project manager with 5+ years designing, building and delivering enterprise applications for HR and payroll, education, finance, legal services and corporate governance. Leads a development team that develops and maintains 30+ custom Odoo modules, with hands-on work in Python, JavaScript, PostgreSQL, workflow automation and systems integration. Currently studying for an MSc in Data Science at NTU Singapore.',
+    summary: 'Lead software developer and technical project manager with 5+ years designing, building and delivering enterprise applications for HR and payroll, education, finance, legal services and corporate governance. Leads a development team that develops and maintains 30+ custom Odoo modules, with hands-on work in Python, JavaScript, PostgreSQL, workflow automation and systems integration. Currently studying for an MSc in Data Science at NTU Singapore.',
     projects: [
       ['workforce-payroll', 'Integrated attendance, schedules, work entries, overtime, payroll adjustments and approvals, including biometric device integration.'],
       ['school-platform', 'Designed and deployed connected workflows for students, guardians, teachers and administration: admission, academic records, attendance, portals, reporting and fees.'],
@@ -736,7 +734,7 @@ export const resume = {
     ]
   },
   ar: {
-    summary: 'قائدة هندسة برمجيات ومديرة مشاريع تقنية بخبرة تتجاوز خمس سنوات في تصميم وبناء وتسليم تطبيقات مؤسسية للموارد البشرية والرواتب والتعليم والمالية والخدمات القانونية والحوكمة المؤسسية. أقود فريق تطوير يطوّر ويصون أكثر من ٣٠ وحدة Odoo مخصصة، مع عمل مباشر في Python وJavaScript وPostgreSQL وأتمتة الإجراءات وتكامل الأنظمة. أدرس حاليًا ماجستير علوم البيانات في جامعة نانيانغ التقنية في سنغافورة.',
+    summary: 'قائدة تطوير برمجيات ومديرة مشاريع تقنية بخبرة تتجاوز خمس سنوات في تصميم وبناء وتسليم تطبيقات مؤسسية للموارد البشرية والرواتب والتعليم والمالية والخدمات القانونية والحوكمة المؤسسية. أقود فريق تطوير يطوّر ويصون أكثر من ٣٠ وحدة Odoo مخصصة، مع عمل مباشر في Python وJavaScript وPostgreSQL وأتمتة الإجراءات وتكامل الأنظمة. أدرس حاليًا ماجستير علم البيانات في جامعة نانيانغ التقنية في سنغافورة.',
     projects: [
       ['workforce-payroll', 'ربط الحضور والجداول وسجلات العمل والعمل الإضافي وتعديلات الرواتب والاعتمادات، بما يشمل التكامل مع أجهزة البصمة.'],
       ['school-platform', 'تصميم وإطلاق إجراءات مترابطة للطلاب وأولياء الأمور والمعلمين والإدارة: القبول والسجلات الأكاديمية والحضور والبوابات والتقارير والرسوم.'],
@@ -749,7 +747,7 @@ export const resume = {
       ['الهندسة', 'Python وJavaScript وSQL وPostgreSQL وXML وHTML وCSS؛ Odoo ERP 15–19 وOdoo ORM وOWL وQWeb'],
       ['المعمارية والبيانات', 'معمارية أنظمة ERP، والتطوير المعياري، ونمذجة البيانات العلائقية، وأتمتة الإجراءات، وإدارة المستندات'],
       ['التكامل', 'REST APIs وWebhooks والتكامل مع الأجهزة وتكاملات المراسلة ومزامنة البيانات والمهام المجدولة'],
-      ['التسليم', 'Git وGitHub وOdoo.sh، وبيئات الاختبار والإنتاج، وتصحيح الأخطاء، وإدارة الإصدارات'],
+      ['التنفيذ والإصدارات', 'Git وGitHub وOdoo.sh، وبيئات الاختبار والإنتاج، وتصحيح الأخطاء، وإدارة الإصدارات'],
       ['القيادة', 'قيادة فرق التطوير، وإدارة المشاريع التقنية، وتحليل المتطلبات، وتصميم الحلول'],
       ['الصلاحيات والتقارير', 'التحكم في الصلاحيات حسب الأدوار، وقواعد السجلات، والوصول متعدد الشركات، والمصادقة في البوابات، ولوحات المعلومات']
     ]
@@ -839,26 +837,18 @@ export const impact = {
       ar: { b: 'العمليات الأكاديمية والإدارية والمالية تُدار منفصلة.', a: 'منصة واحدة ببوابة لكل دور وتقارير مشتركة.' } },
     { case: 'legal-operations', area: { en: 'Digitization', ar: 'الرقمنة' },
       en: { b: 'Case follow-up and client updates without a shared record.', a: 'Digital case workflow, client portal and Telegram notifications.' },
-      ar: { b: 'متابعة القضايا وتحديثات العملاء دون سجل مشترك.', a: 'مسار رقمي للقضايا وبوابة للعملاء وإشعارات Telegram.' } },
-    { case: 'financial-custody', area: { en: 'Process control', ar: 'ضبط الإجراءات' },
-      en: { b: 'Requests, custody and approvals followed up one by one.', a: 'A single approval path to settlement and accounting, with open custody visible.' },
-      ar: { b: 'الطلبات والعهد والاعتمادات تُتابع واحدًا واحدًا.', a: 'مسار اعتماد واحد حتى التسوية والمحاسبة، مع ظهور العهد المفتوحة.' } },
-    { case: 'legal-document-automation', area: { en: 'Reuse', ar: 'إعادة الاستخدام' },
-      en: { b: 'Each legal document drafted individually.', a: 'Reusable clauses and variables generate consistent drafts.' },
-      ar: { b: 'كل مستند قانوني يُصاغ على حدة.', a: 'بنود ومتغيرات قابلة لإعادة الاستخدام تُنتج مسودات متسقة.' } }
+      ar: { b: 'متابعة القضايا وتحديثات العملاء دون سجل مشترك.', a: 'مسار رقمي للقضايا وبوابة للعملاء وإشعارات Telegram.' } }
   ],
   delivery: {
     en: [
-      { k: '30+', v: 'custom Odoo modules developed and maintained by the team I lead' },
       { k: '15 → 19', v: 'Odoo versions the applications have been built and maintained on' },
       { k: 'Developer → Lead', v: 'from building one firm’s legal platform in 2021 to leading a development team today' },
       { k: 'Staging → Production', v: 'release flow with Git, GitHub and Odoo.sh, including debugging and release management' }
     ],
     ar: [
-      { k: '+30', v: 'وحدة Odoo مخصصة يطوّرها ويصونها الفريق الذي أقوده' },
       { k: '15 ← 19', v: 'إصدارات Odoo التي بُنيت عليها التطبيقات وصيانتها' },
       { k: 'مطوّرة ← قائدة', v: 'من بناء منصة قانونية لمكتب واحد في ٢٠٢١ إلى قيادة فريق تطوير اليوم' },
-      { k: 'الاختبار ← الإنتاج', v: 'مسار إصدار عبر Git وGitHub وOdoo.sh، يشمل تصحيح الأخطاء وإدارة الإصدارات' }
+      { k: 'الاختبار ← الإنتاج', v: 'نقل التحديثات من بيئة الاختبار إلى الإنتاج بإدارة منظمة للإصدارات وتصحيح الأخطاء' }
     ]
   },
   versions: [15, 16, 17, 18, 19]
@@ -883,7 +873,7 @@ export const eduExtra = {
     semester: 'Semester 1'
   },
   ar: {
-    from: 'من الأنظمة المؤسسية', to: 'إلى علوم البيانات والذكاء الاصطناعي',
+    from: 'من الأنظمة المؤسسية', to: 'إلى علم البيانات والذكاء الاصطناعي',
     pairs: [
       ['نماذج البيانات العلائقية', 'أنظمة البيانات'],
       ['التقارير ولوحات المعلومات', 'عرض البيانات'],
