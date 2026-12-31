@@ -1,9 +1,12 @@
 /*
- * All site content, English and Arabic. Every professional fact here is approved by Afnan
- * (career brief of 13 Dec 2026 and her website brief of 28 Dec 2026). Do not add claims,
- * numbers, projects or titles that are not supported by those sources.
+ * All site copy, English and Arabic (rewritten 31 Dec 2026).
+ * Every professional fact comes from Afnan's CV and her approved career brief.
+ * Do not add claims, numbers, projects or titles they do not support.
+ * Structural data for the case studies (diagrams, colours, scope, technology) is in structure.mjs.
  * After editing, run: node scripts/build.mjs
  */
+import { caseData, archiveData, domains } from './structure.mjs';
+export { domains };
 
 export const site = {
   url: 'https://afnanaltamimi.com',
@@ -18,88 +21,54 @@ export const site = {
 /* ---------- interface ---------- */
 export const ui = {
   en: {
-    skip: 'Skip to content', menu: 'Menu', close: 'Close', home: 'Home',
-    nav: { work: 'Work', impact: 'Impact', experience: 'Experience', capabilities: 'Expertise', education: 'Education', contact: 'Contact' },
+    skip: 'Skip to content', menu: 'Menu', home: 'Home',
+    nav: { profile: 'Profile', work: 'Work', experience: 'Experience', capabilities: 'Expertise', education: 'Education', contact: 'Contact' },
     resume: 'Résumé', downloadPdf: 'Download PDF', viewResume: 'View résumé', print: 'Print',
-    otherLang: 'العربية', otherLangName: 'Arabic',
-    selectedWork: 'Selected work', caseStudy: 'Case study', readCase: 'Read the case study', allWork: 'All work',
-    moreCases: 'More case studies', archive: 'Project archive', archiveIntro: 'Further systems from the same body of work.',
-    status: 'Status', role: 'My role', domain: 'Domain', organization: 'Organization', stack: 'Technology',
-    sections: {
-      overview: 'Overview', challenge: 'Business challenge', role: 'My role and ownership', architecture: 'System architecture',
-      approach: 'Engineering approach', challenges: 'Technical challenges and how they were addressed', stack: 'Technology stack',
-      impact: 'Business impact', status: 'Project status', scope: 'Scope delivered'
-    },
-    diagramNote: 'Simplified view of the main data flow. It is not the production architecture.',
-    challengeL: 'Challenge', solutionL: 'Approach',
-    prevCase: 'Previous case study', nextCase: 'Next case study', backToWork: 'Back to projects',
-    professionalWork: 'Professional work', related: 'Related',
-    emailMe: 'Email', copy: 'Copy', copied: 'Copied',
-    footer: 'Afnan Altamimi', rights: 'Saudi Arabia',
-    present: 'Present', since: 'Since',
-    practice: 'Professional practice', study: 'Academic path',
+    otherLang: 'العربية',
+    based: 'Based in Saudi Arabia',
+    exploreAll: 'Explore my work', emailMe: 'Email', copy: 'Copy', copied: 'Copied',
+    profileT: 'Profile',
+    workT: 'Selected case studies', readCase: 'Read the case study', moreWork: 'More work',
+    briefP: 'Problem', briefS: 'Solution', briefR: 'My role', briefV: 'Value',
+    experienceT: 'Experience', present: 'Present',
+    capsT: 'Expertise', capsHint: 'Select an area to see the technologies behind it.', techT: 'Technologies',
+    educationT: 'Education', expected: 'Expected graduation 2027', bridgeFrom: 'From enterprise systems', bridgeTo: 'To data science', coursework: 'Coursework',
+    contactT: 'Get in touch',
+    hubTitle: 'Enterprise platform', hubSub: 'Python · PostgreSQL · Odoo',
+    topNode: 'Portals · APIs · Devices', botNode: 'Data · Reports · Dashboards', mapLabel: 'Map of the systems in this portfolio',
+    caseStudy: 'Case study', organization: 'Organization', period: 'Period', domain: 'Domain', professionalWork: 'Professional work',
+    sections: { problem: 'The problem', solution: 'The solution', decisions: 'Key engineering decisions', role: 'My contribution', value: 'Value delivered', scope: 'Scope and technology' },
+    sysDiagram: 'System diagram', diagramNote: 'Simplified view of the main data flow, not the production architecture.',
+    toc: 'On this page', prevCase: 'Previous', nextCase: 'Next', backToWork: 'All case studies', moreCases: 'More case studies',
+    rights: 'Saudi Arabia', related: 'Related',
     notFound: 'This page does not exist.', notFoundLink: 'Go to the home page',
-    resumeTitle: 'Résumé', summary: 'Summary', experienceT: 'Experience', selectedProjects: 'Selected projects',
-    skillsT: 'Technical skills', educationT: 'Education', portfolioLink: 'Full case studies',
-    lastUpdated: 'Updated',
-    workIntro: 'Six enterprise systems, each with its challenge, my part and the result.',
-    expIntro: 'Two organizations, one direction: from building systems to leading how they are designed and delivered.',
-    capsIntro: 'My areas of expertise and the technologies behind each one.',
-    eduIntro: 'Where enterprise engineering meets data science.',
-    contactCta: 'Write to me',
-    hubTitle: 'Enterprise platform', hubSub: 'Odoo · Python · PostgreSQL',
-    topNode: 'Portals · APIs · Devices', botNode: 'Data · Reports · Dashboards',
-    mapLabel: 'Map of the systems in this portfolio', mapHint: 'Select a system to open its case study',
-    trajTitle: 'Career trajectory', laneWork: 'Professional experience', laneStudy: 'Study', now: 'Now',
-    capsHint: 'Select an area to see its technologies.', techT: 'Technologies',
-    briefC: 'Challenge', briefR: 'My part', briefO: 'Result',
-    impactLbl: 'Results', impactT: 'Engineering Impact', impactIntro: 'What changed in day-to-day operations once these systems were in place.',
-    compare: 'Compare before and after', before: 'Before', after: 'After', shiftsN: '',
-    deliveryT: 'Leadership and technical delivery', deliveryIntro: 'How the work is led and released.', measured: 'Measured results',
-    sysDiagram: 'System diagram',
-    toc: 'On this page', workLbl: 'Case studies', stackShort: 'Core stack', exploreAll: 'Explore my work'
+    resumeTitle: 'Résumé', summary: 'Summary', experienceR: 'Experience', selectedProjects: 'Selected projects',
+    skillsT: 'Technical skills', educationR: 'Education', portfolioLink: 'Full case studies'
   },
   ar: {
-    skip: 'انتقل إلى المحتوى', menu: 'القائمة', close: 'إغلاق', home: 'الرئيسية',
-    nav: { work: 'المشاريع', impact: 'الأثر', experience: 'الخبرات', capabilities: 'التخصصات التقنية', education: 'التعليم', contact: 'التواصل' },
+    skip: 'انتقل إلى المحتوى', menu: 'القائمة', home: 'الرئيسية',
+    nav: { profile: 'نبذة', work: 'المشاريع', experience: 'الخبرات', capabilities: 'التخصصات', education: 'التعليم', contact: 'التواصل' },
     resume: 'السيرة الذاتية', downloadPdf: 'تنزيل PDF', viewResume: 'عرض السيرة الذاتية', print: 'طباعة',
-    otherLang: 'English', otherLangName: 'الإنجليزية',
-    selectedWork: 'مشاريع مختارة', caseStudy: 'دراسة حالة', readCase: 'اقرأ دراسة الحالة', allWork: 'كل الأعمال',
-    moreCases: 'دراسات حالة أخرى', archive: 'أرشيف المشاريع', archiveIntro: 'أنظمة أخرى ضمن العمل نفسه.',
-    status: 'الحالة', role: 'دوري', domain: 'المجال', organization: 'الجهة', stack: 'التقنيات',
-    sections: {
-      overview: 'نظرة عامة', challenge: 'التحدي التشغيلي', role: 'دوري ومسؤوليتي', architecture: 'معمارية النظام',
-      approach: 'النهج الهندسي', challenges: 'التحديات التقنية وطريقة معالجتها', stack: 'التقنيات المستخدمة',
-      impact: 'الأثر على العمل', status: 'حالة المشروع', scope: 'نطاق التنفيذ'
-    },
-    diagramNote: 'عرض مبسط لمسار البيانات الرئيسي، وليس المعمارية الفعلية لبيئة الإنتاج.',
-    challengeL: 'التحدي', solutionL: 'المعالجة',
-    prevCase: 'دراسة الحالة السابقة', nextCase: 'دراسة الحالة التالية', backToWork: 'العودة إلى المشاريع',
-    professionalWork: 'ضمن عملي المهني', related: 'مرتبط',
-    emailMe: 'البريد', copy: 'نسخ', copied: 'تم النسخ',
-    footer: 'أفنان التميمي', rights: 'المملكة العربية السعودية',
-    present: 'حتى الآن', since: 'منذ',
-    practice: 'الخبرة المهنية', study: 'المسار الأكاديمي',
+    otherLang: 'English',
+    based: 'المملكة العربية السعودية',
+    exploreAll: 'استكشف مشاريعي', emailMe: 'البريد', copy: 'نسخ', copied: 'تم النسخ',
+    profileT: 'نبذة',
+    workT: 'دراسات حالة مختارة', readCase: 'اقرأ دراسة الحالة', moreWork: 'أعمال أخرى',
+    briefP: 'المشكلة', briefS: 'الحل', briefR: 'دوري', briefV: 'القيمة',
+    experienceT: 'الخبرات', present: 'حتى الآن',
+    capsT: 'التخصصات التقنية', capsHint: 'اختر مجالًا لعرض التقنيات المرتبطة به.', techT: 'التقنيات',
+    educationT: 'التعليم', expected: 'التخرج المتوقع ٢٠٢٧', bridgeFrom: 'من الأنظمة المؤسسية', bridgeTo: 'إلى علم البيانات', coursework: 'المقررات',
+    contactT: 'تواصل معي',
+    hubTitle: 'المنصة المؤسسية', hubSub: 'Python · PostgreSQL · Odoo',
+    topNode: 'البوابات · الواجهات البرمجية · الأجهزة', botNode: 'البيانات · التقارير · لوحات المعلومات', mapLabel: 'خريطة الأنظمة التي عملت عليها',
+    caseStudy: 'دراسة حالة', organization: 'الجهة', period: 'الفترة', domain: 'المجال', professionalWork: 'عمل مهني',
+    sections: { problem: 'المشكلة', solution: 'الحل', decisions: 'قرارات هندسية رئيسية', role: 'مساهمتي', value: 'القيمة المتحققة', scope: 'النطاق والتقنيات' },
+    sysDiagram: 'مخطط النظام', diagramNote: 'عرض مبسط لمسار البيانات الرئيسي، وليس المعمارية الفعلية لبيئة الإنتاج.',
+    toc: 'في هذه الصفحة', prevCase: 'السابق', nextCase: 'التالي', backToWork: 'كل دراسات الحالة', moreCases: 'دراسات حالة أخرى',
+    rights: 'المملكة العربية السعودية', related: 'مرتبط',
     notFound: 'هذه الصفحة غير موجودة.', notFoundLink: 'الانتقال إلى الصفحة الرئيسية',
-    resumeTitle: 'السيرة الذاتية', summary: 'الملخص', experienceT: 'الخبرات المهنية', selectedProjects: 'مشاريع مختارة',
-    skillsT: 'المهارات التقنية', educationT: 'التعليم', portfolioLink: 'دراسات الحالة الكاملة',
-    lastUpdated: 'آخر تحديث',
-    workIntro: 'ستة أنظمة مؤسسية، لكل منها التحدي ودوري فيه والنتيجة.',
-    expIntro: 'جهتان واتجاه واحد: من بناء الأنظمة إلى قيادة تصميمها وتسليمها.',
-    capsIntro: 'مجالات تخصصي والتقنيات التي أعمل بها في كل منها.',
-    eduIntro: 'حيث تلتقي هندسة الأنظمة المؤسسية بعلم البيانات.',
-    contactCta: 'راسلني',
-    hubTitle: 'المنصة المؤسسية', hubSub: 'Odoo · Python · PostgreSQL',
-    topNode: 'البوابات · الواجهات البرمجية · الأجهزة', botNode: 'البيانات · التقارير · لوحات المعلومات',
-    mapLabel: 'خريطة الأنظمة التي عملت عليها', mapHint: 'اختر نظامًا لفتح دراسة الحالة',
-    trajTitle: 'المسار المهني', laneWork: 'الخبرة المهنية', laneStudy: 'الدراسة', now: 'الآن',
-    capsHint: 'اختر تخصصًا لعرض تقنياته.', techT: 'التقنيات',
-    briefC: 'التحدي', briefR: 'دوري', briefO: 'النتيجة',
-    impactLbl: 'النتائج', impactT: 'أثر المشاريع', impactIntro: 'ما الذي تغيّر في العمل اليومي بعد تشغيل هذه الأنظمة.',
-    compare: 'قارن بين قبل وبعد', before: 'قبل', after: 'بعد', shiftsN: '',
-    deliveryT: 'القيادة والتنفيذ التقني', deliveryIntro: 'كيف أقود العمل وأنقله إلى بيئة الإنتاج.', measured: 'نتائج مقيسة',
-    sysDiagram: 'مخطط النظام',
-    toc: 'في هذه الصفحة', workLbl: 'دراسات الحالة', stackShort: 'التقنيات الأساسية', exploreAll: 'استكشف مشاريعي'
+    resumeTitle: 'السيرة الذاتية', summary: 'الملخص', experienceR: 'الخبرات المهنية', selectedProjects: 'مشاريع مختارة',
+    skillsT: 'المهارات التقنية', educationR: 'التعليم', portfolioLink: 'دراسات الحالة الكاملة'
   }
 };
 
@@ -107,40 +76,36 @@ export const ui = {
 export const profile = {
   en: {
     name: 'Afnan Altamimi',
-    headline: 'Lead Software Developer & Technical Project Manager',
-    headline2: 'Enterprise Systems Engineering & Digital Transformation',
-    study: 'MSc Data Science — Nanyang Technological University (NTU), Singapore',
-    value: 'I lead the design and development of enterprise solutions, turning complex business needs into integrated systems that scale.',
+    title: 'Lead Software Developer & Technical Project Manager',
+    pillars: ['Technical leadership', 'Enterprise systems & digital transformation', 'Data science & AI'],
+    intro: 'I lead the engineering of enterprise systems that run core operations in HR and payroll, education, finance and legal services, from first requirement to production.',
+    study: 'MSc Data Science, Nanyang Technological University (NTU), Singapore',
     facts: [
-      { k: '5+ years', v: 'building enterprise software, since 2021' },
-      { k: '30+', v: 'custom Odoo modules developed and maintained by the team I lead' }
+      { k: '5+', v: 'years building enterprise software' },
+      { k: '30+', v: 'custom modules delivered by the team I lead' }
     ],
-    domainsLabel: 'Systems I have built for',
-    domains: ['Workforce and Saudi payroll', 'School operations', 'Finance and custody', 'Legal operations', 'Corporate governance', 'Integrations and messaging'],
-    aboutTitle: 'How I work',
-    about: [
-      'My work sits where business rules meet software design. I take operational processes that are usually spread across spreadsheets, paper and separate tools, and turn them into connected systems with clear data models, approval paths and reporting.',
-      'I care about systems that the next engineer can understand and extend, about solutions that fit the platform rather than fight it, and about rules that stay explainable when someone asks why a number changed.',
-      'Alongside my work, I am studying for an MSc in Data Science at NTU Singapore, focusing on machine learning, natural language processing and data analytics.'
+    statement: 'Good enterprise software makes complex operations feel simple, and stays clear to the next engineer who works on it.',
+    pillarText: [
+      'I lead the development team at Maten Investment Company: turning requirements into a delivery plan, setting technical direction and taking each release from staging to production.',
+      'I design systems that replace scattered manual work with connected records, approval paths and clear reporting. Python, PostgreSQL and Odoo are the stack I know most deeply, and much of the value comes from integrating them with devices, portals and messaging channels.',
+      'Years of modeling business data and rules are the foundation I am building on as I move into machine learning and natural language processing for business settings.'
     ]
   },
   ar: {
     name: 'أفنان التميمي',
-    headline: 'قائدة تطوير البرمجيات ومديرة المشاريع التقنية',
-    headline2: 'هندسة الأنظمة المؤسسية والتحول الرقمي',
-    study: 'ماجستير علم البيانات — جامعة نانيانغ التقنية (NTU)، سنغافورة',
-    value: 'أقود تصميم وتطوير الحلول التقنية المؤسسية، وأعمل على تحويل احتياجات الأعمال المعقدة إلى أنظمة متكاملة وقابلة للتوسع.',
+    title: 'قائدة تطوير البرمجيات ومديرة المشاريع التقنية',
+    pillars: ['القيادة التقنية', 'الأنظمة المؤسسية والتحول الرقمي', 'علم البيانات والذكاء الاصطناعي'],
+    intro: 'أقود هندسة أنظمة مؤسسية تدير العمليات الأساسية في الموارد البشرية والرواتب والتعليم والمالية والخدمات القانونية، من تحليل الاحتياج حتى التشغيل.',
+    study: 'ماجستير علم البيانات، جامعة نانيانغ التقنية (NTU)، سنغافورة',
     facts: [
-      { k: '+٥ سنوات', v: 'في بناء البرمجيات المؤسسية، منذ ٢٠٢١' },
-      { k: '+٣٠', v: 'وحدة Odoo مخصصة يطوّرها ويصونها الفريق الذي أقوده' }
+      { k: '+٥', v: 'سنوات في تطوير البرمجيات المؤسسية' },
+      { k: '+٣٠', v: 'وحدة برمجية مخصصة يطوّرها الفريق الذي أقوده' }
     ],
-    domainsLabel: 'أنظمة بنيتها في مجالات',
-    domains: ['القوى العاملة والرواتب السعودية', 'تشغيل المدارس', 'المالية والعهد', 'العمليات القانونية', 'الحوكمة المؤسسية', 'التكاملات والمراسلة'],
-    aboutTitle: 'منهجي في العمل',
-    about: [
-      'يقع عملي عند التقاء قواعد الأعمال بتصميم البرمجيات. آخذ الإجراءات التشغيلية الموزعة عادة بين الجداول والأوراق والأدوات المنفصلة، وأحوّلها إلى أنظمة مترابطة بنماذج بيانات واضحة ومسارات اعتماد وتقارير.',
-      'أهتم بأنظمة يفهمها المهندس الذي يأتي بعدي ويبني عليها، وبحلول تنسجم مع المنصة بدل أن تعاكسها، وبقواعد تبقى واضحة حين يسأل أحدهم لماذا تغيّر رقم ما.',
-      'إلى جانب عملي، أدرس ماجستير علم البيانات في جامعة نانيانغ التقنية في سنغافورة، مع تركيز على تعلم الآلة ومعالجة اللغات الطبيعية وتحليل البيانات.'
+    statement: 'البرمجيات المؤسسية الجيدة تجعل العمليات المعقدة تبدو بسيطة، وتبقى واضحة للمهندس الذي يعمل عليها من بعدك.',
+    pillarText: [
+      'أقود فريق التطوير في Maten Investment Company: أحوّل المتطلبات إلى خطة تنفيذ واضحة، وأحدد التوجه التقني، وأتابع كل إصدار حتى بيئة الإنتاج.',
+      'أصمم أنظمة تحل محل العمل اليدوي المتفرق بسجلات مترابطة ومسارات اعتماد وتقارير واضحة. أعمل بعمق على Python وPostgreSQL وOdoo، ويأتي جزء كبير من القيمة من ربط هذه الأنظمة بالأجهزة والبوابات وقنوات التواصل.',
+      'سنوات من نمذجة بيانات الأعمال وقواعدها هي الأساس الذي أبني عليه توجهي نحو تعلم الآلة ومعالجة اللغات الطبيعية في بيئات العمل.'
     ]
   }
 };
@@ -148,561 +113,246 @@ export const profile = {
 /* ---------- experience ---------- */
 export const experience = [
   {
-    id: 'maten', org: 'Maten Investment Company', from: 2023, to: null,
+    id: 'maten', org: 'Maten Investment Company', from: 2023,
     en: {
       title: 'Lead Software Developer | Technical Project Manager', period: 'Feb 2023 — Present', place: 'Saudi Arabia',
-      scope: 'Lead the development team and own the technical delivery of the company’s enterprise applications across HR, payroll, education, finance and legal operations.',
-      groups: [
-        { t: 'Leadership and delivery', i: [
-          'Lead a development team that develops and maintains 30+ custom Odoo modules.',
-          'Turn cross-department requirements into scoped solutions, plan the work and coordinate implementation through to delivery.' ] },
-        { t: 'Architecture and engineering', i: [
-          'Designed integrated workforce workflows that connect attendance, work entries, timesheets, schedules, overtime, payroll deductions and approvals.',
-          'Engineered employee performance and reward systems integrated with HR and payroll, and employee-facing portals.',
-          'Designed and deployed a school management platform connecting students, guardians, teachers and administrators.' ] },
-        { t: 'Platform and releases', i: [
-          'Develop integrations, workflow automation, relational data models and user interfaces on Odoo versions 15 to 19.',
-          'Work with Git, GitHub and Odoo.sh across staging and production environments, including debugging and release management.' ] }
+      scope: 'I lead the development team responsible for the company’s enterprise applications across HR, payroll, education, finance and legal operations.',
+      points: [
+        'Lead a team that develops and maintains more than 30 custom Odoo modules, from requirements and technical design to release.',
+        'Designed the integrated workforce and payroll flow that links attendance, working schedules and approvals to payroll.',
+        'Designed and deployed the school management platform used by students, guardians, teachers and administrators.',
+        'Built employee performance and reward systems and self-service portals integrated with HR and payroll.',
+        'Manage releases across staging and production with Git, GitHub and Odoo.sh, on Odoo versions 15 to 19.'
       ]
     },
     ar: {
       title: 'قائدة تطوير البرمجيات | مديرة المشاريع التقنية', period: 'فبراير ٢٠٢٣ — حتى الآن', place: 'المملكة العربية السعودية',
-      scope: 'أقود فريق التطوير وأتولى التنفيذ التقني للتطبيقات المؤسسية في الشركة، في مجالات الموارد البشرية والرواتب والتعليم والمالية والعمليات القانونية.',
-      groups: [
-        { t: 'القيادة والتنفيذ', i: [
-          'قيادة فريق تطوير يطوّر ويصون أكثر من ٣٠ وحدة Odoo مخصصة.',
-          'تحويل متطلبات الإدارات المختلفة إلى حلول محددة النطاق، وتخطيط العمل وتنسيق التنفيذ حتى التسليم.' ] },
-        { t: 'المعمارية والهندسة', i: [
-          'تصميم إجراءات متكاملة للقوى العاملة تربط الحضور وسجلات العمل وساعات العمل والجداول والعمل الإضافي وخصومات الرواتب والاعتمادات.',
-          'هندسة أنظمة لأداء الموظفين ومكافآتهم متكاملة مع الموارد البشرية والرواتب، وبوابات خدمات للموظفين.',
-          'تصميم وإطلاق منصة لإدارة المدارس تربط الطلاب وأولياء الأمور والمعلمين والإدارة.' ] },
-        { t: 'المنصة والإصدارات', i: [
-          'تطوير التكاملات وأتمتة الإجراءات ونماذج البيانات العلائقية وواجهات المستخدم على إصدارات Odoo من ١٥ إلى ١٩.',
-          'العمل باستخدام Git وGitHub وOdoo.sh في بيئات الاختبار والإنتاج، بما يشمل تصحيح الأخطاء وإدارة الإصدارات.' ] }
+      scope: 'أقود فريق التطوير المسؤول عن التطبيقات المؤسسية في الشركة، في مجالات الموارد البشرية والرواتب والتعليم والمالية والشؤون القانونية.',
+      points: [
+        'أقود فريقًا يطوّر ويصون أكثر من ٣٠ وحدة Odoo مخصصة، من تحليل المتطلبات والتصميم التقني حتى الإصدار.',
+        'صممت منظومة القوى العاملة والرواتب التي تربط الحضور وجداول العمل والاعتمادات بالرواتب.',
+        'صممت منصة إدارة المدارس وأطلقتها لخدمة الطلاب وأولياء الأمور والمعلمين والإدارة.',
+        'بنيت أنظمة لأداء الموظفين ومكافآتهم وبوابات للخدمات الذاتية متكاملة مع الموارد البشرية والرواتب.',
+        'أدير الإصدارات بين بيئتي الاختبار والإنتاج باستخدام Git وGitHub وOdoo.sh، على إصدارات Odoo من ١٥ إلى ١٩.'
       ]
     }
   },
   {
-    id: 'citylaw', org: 'The City Law Firm', from: 2021, to: 2023,
+    id: 'citylaw', org: 'The City Law Firm', from: 2021,
     en: {
       title: 'Software Developer', period: 'Jan 2021 — Feb 2023', place: 'Saudi Arabia',
-      scope: 'Built the firm’s legal operations software, from case and document management to compliance tracking and client communication.',
-      groups: [
-        { t: 'Systems built', i: [
-          'Designed and developed an Odoo-based platform for litigation, legal consultations and regulatory documentation, with secure client access to case and consultation information.',
-          'Developed corporate compliance and document-tracking workflows that support internal governance and process traceability.',
-          'Integrated Telegram API notifications for real-time task updates and client communication.',
-          'Automated internal workflows and built analytical reports and dashboards for legal and administrative teams.' ] }
+      scope: 'I built the firm’s legal operations software.',
+      points: [
+        'Designed and developed the firm’s case, consultation and document platform, including a secure client portal.',
+        'Developed compliance and document-tracking workflows that support internal governance.',
+        'Integrated Telegram notifications for task updates and client communication.',
+        'Automated internal workflows and built reports and dashboards for legal and administrative teams.'
       ]
     },
     ar: {
       title: 'مطوّرة برمجيات', period: 'يناير ٢٠٢١ — فبراير ٢٠٢٣', place: 'المملكة العربية السعودية',
-      scope: 'بنيت برمجيات العمليات القانونية في المكتب، من إدارة القضايا والمستندات إلى متابعة الامتثال والتواصل مع العملاء.',
-      groups: [
-        { t: 'الأنظمة التي بنيتها', i: [
-          'تصميم وتطوير منصة على Odoo للتقاضي والاستشارات القانونية والمستندات النظامية، مع وصول آمن للعملاء إلى معلومات قضاياهم واستشاراتهم.',
-          'تطوير إجراءات للامتثال المؤسسي وتتبع المستندات تدعم الحوكمة الداخلية وإمكانية تتبع الإجراءات.',
-          'تكامل إشعارات Telegram API لتحديثات المهام والتواصل مع العملاء لحظيًا.',
-          'أتمتة الإجراءات الداخلية وبناء تقارير تحليلية ولوحات معلومات للفرق القانونية والإدارية.' ] }
+      scope: 'بنيت برمجيات العمليات القانونية في المكتب.',
+      points: [
+        'صممت وطوّرت منصة القضايا والاستشارات والمستندات، ومعها بوابة آمنة للعملاء.',
+        'طوّرت إجراءات الامتثال وتتبع المستندات لدعم الحوكمة الداخلية.',
+        'ربطت النظام بإشعارات Telegram لتحديثات المهام والتواصل مع العملاء.',
+        'أتمتّ الإجراءات الداخلية وبنيت تقارير ولوحات معلومات للفرق القانونية والإدارية.'
       ]
     }
   }
 ];
 
-/* ---------- capabilities (professional practice) ---------- */
+/* ---------- expertise ---------- */
 export const capabilities = [
-  { id: 'architecture',
-    en: { t: 'Enterprise architecture and ERP engineering', d: 'Modular Odoo applications, data models and business logic that stay maintainable as requirements grow.', i: ['Odoo ERP 15–19', 'Odoo ORM', 'Python', 'PostgreSQL', 'Modular design'] },
-    ar: { t: 'المعمارية المؤسسية وهندسة أنظمة ERP', d: 'تطبيقات Odoo معيارية ونماذج بيانات ومنطق أعمال تبقى قابلة للصيانة مع نمو المتطلبات.', i: ['Odoo ERP 15–19', 'Odoo ORM', 'Python', 'PostgreSQL', 'التصميم المعياري'] } },
-  { id: 'process',
-    en: { t: 'Business process automation', d: 'Approval paths, rule engines and scheduled processing for HR, payroll, finance, education and legal operations.', i: ['Workflow design', 'Business rules', 'Scheduled jobs', 'Document automation'] },
-    ar: { t: 'أتمتة إجراءات الأعمال', d: 'مسارات اعتماد وقواعد أعمال ومعالجة مجدولة للموارد البشرية والرواتب والمالية والتعليم والعمليات القانونية.', i: ['تصميم الإجراءات', 'قواعد الأعمال', 'المهام المجدولة', 'أتمتة المستندات'] } },
-  { id: 'integration',
-    en: { t: 'Systems integration and data', d: 'Connecting devices, messaging channels and external services to business records, with synchronization and validation.', i: ['REST APIs', 'Webhooks', 'Hardware integration', 'Data synchronization', 'Relational modeling'] },
-    ar: { t: 'تكامل الأنظمة والبيانات', d: 'ربط الأجهزة وقنوات المراسلة والخدمات الخارجية بسجلات الأعمال، مع المزامنة والتحقق من البيانات.', i: ['REST APIs', 'Webhooks', 'التكامل مع الأجهزة', 'مزامنة البيانات', 'النمذجة العلائقية'] } },
-  { id: 'interfaces',
-    en: { t: 'Portals, interfaces and reporting', d: 'Role-specific portals, interactive interfaces, dashboards and Arabic-first localization.', i: ['OWL', 'QWeb', 'JavaScript', 'Web portals', 'Dashboards'] },
-    ar: { t: 'البوابات والواجهات والتقارير', d: 'بوابات مخصصة للأدوار وواجهات تفاعلية ولوحات معلومات وتعريب يضع العربية أولًا.', i: ['OWL', 'QWeb', 'JavaScript', 'البوابات الإلكترونية', 'لوحات المعلومات'] } },
-  { id: 'access',
-    en: { t: 'Access control', d: 'Role-based permissions, record rules, multi-company access and portal authentication with OTP verification.', i: ['RBAC', 'Record rules', 'Multi-company', 'OTP'] },
-    ar: { t: 'التحكم في الصلاحيات', d: 'صلاحيات حسب الأدوار وقواعد السجلات والوصول متعدد الشركات والمصادقة في البوابات مع التحقق برمز OTP.', i: ['RBAC', 'قواعد السجلات', 'متعدد الشركات', 'OTP'] } },
-  { id: 'delivery',
-    en: { t: 'Technical leadership and delivery', d: 'Requirements analysis, solution design, team coordination and release management across staging and production.', i: ['Team leadership', 'Technical project management', 'Git and GitHub', 'Odoo.sh'] },
-    ar: { t: 'القيادة التقنية وإدارة التنفيذ', d: 'تحليل المتطلبات وتصميم الحلول وتنسيق الفريق وإدارة الإصدارات بين بيئتي الاختبار والإنتاج.', i: ['قيادة الفرق', 'إدارة المشاريع التقنية', 'Git وGitHub', 'Odoo.sh'] } }
+  { en: { t: 'Technical leadership', d: 'Turning business requirements into scoped plans, guiding a development team and owning delivery through to production.', i: ['Team leadership', 'Technical project management', 'Requirements analysis', 'Release management'] },
+    ar: { t: 'القيادة التقنية', d: 'تحويل متطلبات الأعمال إلى خطط محددة النطاق، وتوجيه فريق التطوير، ومتابعة التنفيذ حتى بيئة الإنتاج.', i: ['قيادة الفرق', 'إدارة المشاريع التقنية', 'تحليل المتطلبات', 'إدارة الإصدارات'] } },
+  { en: { t: 'Enterprise architecture', d: 'Modular applications, relational data models and business logic that stay maintainable as an organization grows.', i: ['Python', 'PostgreSQL', 'Odoo ERP 15–19', 'Odoo ORM', 'Modular design', 'Role-based access'] },
+    ar: { t: 'هندسة الأنظمة المؤسسية', d: 'تطبيقات معيارية ونماذج بيانات علائقية ومنطق أعمال يبقى قابلًا للصيانة مع نمو المنشأة.', i: ['Python', 'PostgreSQL', 'Odoo ERP 15–19', 'Odoo ORM', 'التصميم المعياري', 'الصلاحيات حسب الأدوار'] } },
+  { en: { t: 'Process automation', d: 'Approval paths, business rules and scheduled processing for HR, finance, education and legal work.', i: ['Workflow design', 'Business rules', 'Scheduled jobs', 'Document automation'] },
+    ar: { t: 'أتمتة الإجراءات', d: 'مسارات اعتماد وقواعد أعمال ومعالجة مجدولة لأعمال الموارد البشرية والمالية والتعليم والشؤون القانونية.', i: ['تصميم الإجراءات', 'قواعد الأعمال', 'المهام المجدولة', 'أتمتة المستندات'] } },
+  { en: { t: 'Systems integration', d: 'Connecting biometric devices, messaging channels and external services to business records.', i: ['REST APIs', 'Webhooks', 'Hardware integration', 'Data synchronization', 'Telegram API'] },
+    ar: { t: 'تكامل الأنظمة', d: 'ربط أجهزة البصمة وقنوات التواصل والخدمات الخارجية بسجلات الأعمال.', i: ['REST APIs', 'Webhooks', 'التكامل مع الأجهزة', 'مزامنة البيانات', 'Telegram API'] } },
+  { en: { t: 'Portals and reporting', d: 'Role-based portals, interactive interfaces and dashboards, built Arabic-first.', i: ['OWL', 'QWeb', 'JavaScript', 'Web portals', 'Dashboards'] },
+    ar: { t: 'البوابات والتقارير', d: 'بوابات حسب الأدوار وواجهات تفاعلية ولوحات معلومات تضع العربية أولًا.', i: ['OWL', 'QWeb', 'JavaScript', 'البوابات الإلكترونية', 'لوحات المعلومات'] } },
+  { en: { t: 'Data science and AI', d: 'Machine learning, natural language processing and data visualisation, through my MSc at NTU.', i: ['Machine learning', 'NLP', 'Data visualisation', 'Data systems'] },
+    ar: { t: 'علم البيانات والذكاء الاصطناعي', d: 'تعلم الآلة ومعالجة اللغات الطبيعية وعرض البيانات، من خلال دراستي للماجستير في NTU.', i: ['تعلم الآلة', 'معالجة اللغات الطبيعية', 'عرض البيانات', 'أنظمة البيانات'] } }
 ];
 
 /* ---------- education ---------- */
 export const education = {
   en: {
-    degree: 'MSc Data Science', school: 'Nanyang Technological University (NTU)', place: 'Singapore', period: '2026 — Present', status: 'In progress',
-    intro: 'The programme adds the methods of data science, including machine learning, data visualisation and data systems, to my enterprise engineering background.',
-    focusTitle: 'Areas of study', focus: ['Machine learning', 'Applied AI', 'Natural language processing', 'Data analytics and visualisation', 'Data systems'],
-    courseTitle: 'Semester 1 coursework', courses: ['Data Science Thinking', 'Data Visualisation', 'Machine Learning', 'Data Systems'],
-    nextTitle: 'Next', next: 'Academic projects and research will be added here as they are completed.'
+    degree: 'MSc Data Science', school: 'Nanyang Technological University (NTU)', place: 'Singapore', period: '2026 — 2027',
+    text: 'The programme adds machine learning, natural language processing and data systems to how I approach enterprise problems. Business data, rules and documents, the material I have worked with for years, are where I intend to apply them.',
+    pairs: [['Relational data models', 'Data systems'], ['Reports and dashboards', 'Data visualisation'], ['Business rules and workflows', 'Machine learning'], ['Legal documents and templates', 'Natural language processing']],
+    courses: ['Data Science Thinking', 'Data Visualisation', 'Machine Learning', 'Data Systems']
   },
   ar: {
-    degree: 'ماجستير علم البيانات', school: 'جامعة نانيانغ التقنية (NTU)', place: 'سنغافورة', period: '٢٠٢٦ — حتى الآن', status: 'قيد الدراسة',
-    intro: 'أضيف إلى خبرتي في الأنظمة المؤسسية أساليب علم البيانات، ومنها تعلم الآلة وعرض البيانات وأنظمة البيانات.',
-    focusTitle: 'مجالات الدراسة', focus: ['تعلم الآلة', 'الذكاء الاصطناعي التطبيقي', 'معالجة اللغات الطبيعية', 'تحليل البيانات وعرضها', 'أنظمة البيانات'],
-    courseTitle: 'مقررات الفصل الأول', courses: ['Data Science Thinking', 'Data Visualisation', 'Machine Learning', 'Data Systems'],
-    nextTitle: 'لاحقًا', next: 'ستُضاف المشاريع الأكاديمية والأبحاث هنا عند اكتمالها.'
+    degree: 'ماجستير علم البيانات', school: 'جامعة نانيانغ التقنية (NTU)', place: 'سنغافورة', period: '٢٠٢٦ — ٢٠٢٧',
+    text: 'يضيف البرنامج تعلم الآلة ومعالجة اللغات الطبيعية وأنظمة البيانات إلى طريقة تعاملي مع المشكلات المؤسسية. وبيانات الأعمال وقواعدها ومستنداتها، وهي المادة التي عملت عليها لسنوات، هي المجال الذي أعتزم توظيف هذه الأساليب فيه.',
+    pairs: [['نماذج البيانات العلائقية', 'أنظمة البيانات'], ['التقارير ولوحات المعلومات', 'عرض البيانات'], ['قواعد الأعمال والإجراءات', 'تعلم الآلة'], ['المستندات والقوالب القانونية', 'معالجة اللغات الطبيعية']],
+    courses: ['Data Science Thinking', 'Data Visualisation', 'Machine Learning', 'Data Systems']
   }
 };
 
 export const contact = {
-  en: { title: 'Get in touch', text: 'For roles in enterprise engineering and technical leadership, in Saudi Arabia or internationally, email is the fastest way to reach me.', place: 'Based in Saudi Arabia' },
-  ar: { title: 'تواصل معي', text: 'للفرص في هندسة الأنظمة المؤسسية والقيادة التقنية داخل المملكة وخارجها، أسرع طريقة للتواصل معي هي البريد الإلكتروني.', place: 'المملكة العربية السعودية' }
+  en: { text: 'Open to senior roles in engineering leadership, enterprise systems and applied data, in Saudi Arabia and internationally.' },
+  ar: { text: 'أرحب بالفرص القيادية في هندسة البرمجيات والأنظمة المؤسسية والبيانات التطبيقية، داخل المملكة وخارجها.' }
 };
 
-/* ---------- domains ---------- */
-export const domains = {
-  hr: { en: 'HR and payroll', ar: 'الموارد البشرية والرواتب' },
-  education: { en: 'Education', ar: 'التعليم' },
-  finance: { en: 'Finance', ar: 'المالية' },
-  legal: { en: 'Legal and governance', ar: 'القانون والحوكمة' },
-  platform: { en: 'Platform and integration', ar: 'المنصة والتكامل' }
-};
-
-/* status: delivered | deployed | ongoing (shown with the text below) */
-export const statuses = {
-  ongoing: { en: 'Ongoing — developed and maintained', ar: 'مستمر — تطوير وصيانة' },
-  deployed: { en: 'Deployed', ar: 'تم الإطلاق' },
-  delivered: { en: 'Delivered', ar: 'تم التنفيذ' },
-  developed: { en: 'Developed', ar: 'تم التطوير' }
-};
-
-/*
- * Case studies (own pages under /work/<slug>/). Ordered by professional value.
- * diagram: columns of nodes, left to right; each node {en, ar}; arrows connect consecutive columns.
- */
-export const cases = [
-  {
-    slug: 'workforce-payroll', hue: '#A88BFF', short: { en: 'Workforce & payroll', ar: 'القوى العاملة والرواتب' }, motif: 'grid', domain: 'hr', org: 'Maten Investment Company', years: '2023 —', status: 'ongoing',
-    aliases: ['workforce-payroll', 'attendance', 'biometric-integration'],
-    stack: ['Python', 'Odoo ORM', 'Odoo HR & Payroll', 'PostgreSQL', 'REST API', 'XML / QWeb'],
-    diagram: [
-      [{ en: 'Biometric devices', ar: 'أجهزة البصمة' }, { en: 'Employee requests', ar: 'طلبات الموظفين' }],
-      [{ en: 'Attendance and exceptions', ar: 'الحضور والاستثناءات' }],
-      [{ en: 'Work entries by schedule', ar: 'سجلات العمل حسب الجدول' }],
-      [{ en: 'Payroll adjustments', ar: 'تعديلات الرواتب' }, { en: 'Approvals', ar: 'الاعتمادات' }],
-      [{ en: 'Payslips and reports', ar: 'مسيرات الرواتب والتقارير' }]
-    ],
+/* ---------- case studies ---------- */
+const copy = {
+  'workforce-payroll': {
     en: {
-      title: 'Integrated Workforce and Saudi Payroll Platform',
-      dek: 'Connecting time records, working schedules and business rules to payroll, so that what happens on the floor is reflected correctly in what employees are paid.',
-      role: 'Led the design of the integrated workflows and the development team that built them.',
-      overview: 'An integrated workforce and payroll solution in a Saudi business context. It brings together attendance, late arrival, absence and corrections, working schedules, overtime and work trips, and carries their effect through work entries into payroll adjustments, approvals and payslips.',
-      challenge: 'Attendance and payroll are usually handled as separate steps. Exceptions such as lateness, corrections, exemptions, leave and overtime have to be interpreted against different working schedules, and errors surface only at the end of the month. The business needed one connected flow, with rules applied consistently and every adjustment traceable to its source.',
-      ownership: [
-        'Designed the end-to-end workflow from attendance events to payroll.',
-        'Led the development team and coordinated requirements with HR and payroll stakeholders.',
-        'Owned the business rules for schedules, exceptions, deductions and approvals.'
-      ],
-      architecture: 'Attendance events arrive from biometric devices and from employee requests. They are validated against location and IP restrictions, matched to the employee’s working schedule and converted into work entries. Payroll then consumes those work entries together with contracts, debts, violations and penalties, and adjustments pass through approval before payslips are confirmed.',
-      approach: [
-        'Work entries are generated per schedule type, covering normal, flexible and multi-period schedules, breaks and shifts, so that payroll reads one consistent record instead of raw punches.',
-        'Time-related requests such as corrections and exemptions follow their own approval path before they can affect pay.',
-        'Deductions, penalties, debts and salary adjustments are separate, reviewable records rather than manual edits to the payslip.',
-        'Biometric devices are integrated through the BioStar 2 API, with scheduled and real-time synchronization of users and attendance logs.'
-      ],
-      challenges: [
-        ['Different working patterns: normal, flexible and multi-period schedules, shifts, breaks and work trips.', 'A schedule-aware work-entry layer that normalizes all of them before payroll runs.'],
-        ['Attendance data arriving from several devices and from manual requests.', 'Device synchronization with log matching, combined with a correction and approval workflow for manual changes.'],
-        ['Keeping payroll changes explainable.', 'Every deduction and adjustment is its own record linked to its cause, with approval before payslips are confirmed, plus reports and spreadsheet exports for review.']
-      ],
-      impact: [
-        'One connected flow from attendance to payroll instead of separate manual steps.',
-        'Business rules applied consistently across schedule types.',
-        'Less manual transfer of attendance data from devices.',
-        'Payroll adjustments that can be reviewed and traced back to their source.'
-      ],
-      scope: ['Attendance, lateness, absence, corrections, exemptions and leave', 'Normal, flexible and multi-period schedules; shifts, breaks, overtime and work trips', 'Location and IP-based attendance restrictions', 'Contracts, probation, debts, violations and penalties', 'Payroll deductions, payslip approval and clearance', 'Biometric device integration with BioStar 2', 'Payroll reports and spreadsheet exports'],
-      statusNote: 'Part of the systems I lead at Maten Investment Company. Developed and maintained by my team.'
+      title: 'Workforce and Saudi Payroll Platform', short: 'Workforce & payroll',
+      dek: 'Connecting attendance, working schedules and business rules to payroll, so every adjustment can be traced to its cause.',
+      problem: 'Attendance and payroll were handled as separate steps. Lateness, corrections, leave and overtime had to be interpreted against different working schedules, and errors surfaced only at month end, when they were hardest to fix.',
+      solution: 'A single flow from attendance to payslip. Events from biometric devices and employee requests are validated, matched to each employee’s schedule and turned into work entries. Payroll reads those entries together with contracts, debts and penalties, and no payslip is confirmed until every adjustment is approved.',
+      decisions: ['Normalize every schedule type, from flexible to multi-period and shift-based, into one work-entry layer before payroll runs.', 'Treat deductions, penalties and salary adjustments as reviewable records, never as manual edits to a payslip.', 'Synchronize biometric devices through the BioStar 2 API, both on a schedule and in real time.'],
+      role: ['Designed the end-to-end workflow and the business rules that govern it.', 'Led the development team and coordinated requirements with HR and payroll.'],
+      value: ['One connected flow in place of separate manual steps.', 'Rules applied the same way across every schedule type.', 'Payroll changes that can be explained and reviewed.'],
+      brief: { p: 'Attendance and payroll ran as separate steps, and errors appeared only at month end.', s: 'One schedule-aware flow from device punch to approved payslip.', r: 'Workflow design, business rules and team leadership.', v: 'Consistent payroll that can be traced to its source.' }
     },
     ar: {
-      title: 'منظومة القوى العاملة والرواتب السعودية',
-      dek: 'ربط سجلات الوقت وجداول العمل وقواعد الأعمال بالرواتب، حتى ينعكس ما يحدث فعليًا في العمل بشكل صحيح على ما يتقاضاه الموظف.',
-      role: 'قدت تصميم الإجراءات المتكاملة وفريق التطوير الذي بناها.',
-      overview: 'منظومة متكاملة للقوى العاملة والرواتب في سياق الأعمال السعودي. تجمع الحضور والتأخر والغياب والتصحيحات وجداول العمل والعمل الإضافي والمهمات، وتنقل أثرها عبر سجلات العمل إلى تعديلات الرواتب والاعتمادات ومسيرات الرواتب.',
-      challenge: 'عادةً ما يُدار الحضور والرواتب كخطوتين منفصلتين، بينما تحتاج الاستثناءات مثل التأخر والتصحيح والإعفاء والإجازات والعمل الإضافي إلى تفسير وفق جداول عمل مختلفة، فتظهر الأخطاء في نهاية الشهر فقط. احتاجت الشركة إلى مسار واحد مترابط تُطبق فيه القواعد بشكل ثابت، ويمكن تتبع كل تعديل إلى مصدره.',
-      ownership: [
-        'تصميم الإجراء الكامل من أحداث الحضور حتى الرواتب.',
-        'قيادة فريق التطوير وتنسيق المتطلبات مع فرق الموارد البشرية والرواتب.',
-        'تحديد قواعد الأعمال للجداول والاستثناءات والخصومات والاعتمادات.'
-      ],
-      architecture: 'تصل أحداث الحضور من أجهزة البصمة ومن طلبات الموظفين، ويُتحقق منها وفق قيود الموقع وعنوان IP، ثم تُطابق مع جدول عمل الموظف وتتحول إلى سجلات عمل. بعد ذلك تقرأ الرواتب هذه السجلات مع العقود والمديونيات والمخالفات والجزاءات، وتمر التعديلات بالاعتماد قبل تأكيد مسيرات الرواتب.',
-      approach: [
-        'تُولّد سجلات العمل حسب نوع الجدول، العادي والمرن ومتعدد الفترات، مع الاستراحات والمناوبات، فتقرأ الرواتب سجلًا موحدًا بدل البصمات الخام.',
-        'للطلبات المتعلقة بالوقت، مثل التصحيح والإعفاء، مسار اعتماد خاص قبل أن تؤثر على الراتب.',
-        'الخصومات والجزاءات والمديونيات وتعديلات الرواتب سجلات مستقلة قابلة للمراجعة، وليست تعديلات يدوية على المسير.',
-        'تُربط أجهزة البصمة عبر واجهات BioStar 2، مع مزامنة دورية ولحظية للمستخدمين وسجلات الحضور.'
-      ],
-      challenges: [
-        ['أنماط عمل مختلفة: جداول عادية ومرنة ومتعددة الفترات، ومناوبات واستراحات ومهمات.', 'طبقة لسجلات العمل تراعي نوع الجدول وتوحّد كل ذلك قبل احتساب الرواتب.'],
-        ['بيانات حضور تصل من عدة أجهزة ومن طلبات يدوية.', 'مزامنة الأجهزة مع مطابقة السجلات، إلى جانب إجراء للتصحيح والاعتماد للتعديلات اليدوية.'],
-        ['إبقاء تغييرات الرواتب قابلة للتفسير.', 'كل خصم أو تعديل سجل مستقل مرتبط بسببه، يُعتمد قبل تأكيد المسير، مع تقارير وتصدير للجداول للمراجعة.']
-      ],
-      impact: [
-        'مسار واحد مترابط من الحضور إلى الرواتب بدل خطوات يدوية منفصلة.',
-        'تطبيق قواعد الأعمال بشكل ثابت على مختلف أنواع الجداول.',
-        'تقليل النقل اليدوي لبيانات الحضور من الأجهزة.',
-        'تعديلات رواتب يمكن مراجعتها وتتبعها إلى مصدرها.'
-      ],
-      scope: ['الحضور والتأخر والغياب والتصحيح والإعفاءات والإجازات', 'الجداول العادية والمرنة ومتعددة الفترات، والمناوبات والاستراحات والعمل الإضافي والمهمات', 'قيود الحضور حسب الموقع وعنوان IP', 'العقود وفترة التجربة والمديونيات والمخالفات والجزاءات', 'خصومات الرواتب واعتماد المسيرات والمخالصات', 'التكامل مع أجهزة البصمة عبر BioStar 2', 'تقارير الرواتب والتصدير إلى الجداول'],
-      statusNote: 'جزء من الأنظمة التي أقودها في Maten Investment Company، يطوّرها ويصونها فريقي.'
+      title: 'منظومة القوى العاملة والرواتب', short: 'القوى العاملة والرواتب',
+      dek: 'ربط الحضور وجداول العمل وقواعد الأعمال بالرواتب، بحيث يمكن تتبع كل تعديل إلى سببه.',
+      problem: 'كان الحضور والرواتب يُداران كخطوتين منفصلتين، وكان التأخر والتصحيحات والإجازات والعمل الإضافي تُفسَّر وفق جداول عمل مختلفة، فلا تظهر الأخطاء إلا في نهاية الشهر، حين يكون تصحيحها أصعب.',
+      solution: 'مسار واحد من الحضور حتى مسير الراتب. تصل الأحداث من أجهزة البصمة وطلبات الموظفين، فيُتحقق منها وتُطابق مع جدول كل موظف وتتحول إلى سجلات عمل. ثم تقرأ الرواتب هذه السجلات مع العقود والمديونيات والجزاءات، ولا يُعتمد أي مسير قبل اعتماد كل تعديل فيه.',
+      decisions: ['توحيد جميع أنواع الجداول، من المرنة إلى متعددة الفترات والمناوبات، في طبقة واحدة لسجلات العمل قبل احتساب الرواتب.', 'معاملة الخصومات والجزاءات وتعديلات الرواتب كسجلات قابلة للمراجعة، لا كتعديلات يدوية على المسير.', 'مزامنة أجهزة البصمة عبر واجهة BioStar 2 بشكل دوري ولحظي.'],
+      role: ['صممت مسار العمل الكامل وقواعد الأعمال التي تحكمه.', 'قدت فريق التطوير، ونسّقت المتطلبات مع إدارتي الموارد البشرية والرواتب.'],
+      value: ['مسار مترابط واحد بدل خطوات يدوية منفصلة.', 'قواعد تُطبق بالطريقة نفسها على جميع أنواع الجداول.', 'تعديلات رواتب يمكن تفسيرها ومراجعتها.'],
+      brief: { p: 'كان الحضور والرواتب خطوتين منفصلتين، ولا تظهر الأخطاء إلا في نهاية الشهر.', s: 'مسار واحد يراعي جداول العمل، من البصمة حتى المسير المعتمد.', r: 'تصميم المسار وقواعد الأعمال وقيادة الفريق.', v: 'رواتب متسقة يمكن تتبعها إلى مصدرها.' }
     }
   },
-  {
-    slug: 'school-platform', hue: '#5CC8E8', short: { en: 'School platform', ar: 'منصة المدارس' }, motif: 'timetable', domain: 'education', org: 'Maten Investment Company', years: '2023 —', status: 'deployed',
-    aliases: ['school-management', 'school', 'academic-scheduling', 'enrichment-enrollment'],
-    stack: ['Python', 'Odoo ORM', 'PostgreSQL', 'OWL', 'QWeb', 'JavaScript', 'Web portals'],
-    diagram: [
-      [{ en: 'Admission and enrollment', ar: 'القبول والتسجيل' }],
-      [{ en: 'Academic core', ar: 'النواة الأكاديمية' }, { en: 'Attendance and behavior', ar: 'الحضور والسلوك' }, { en: 'Fees and contracts', ar: 'الرسوم والعقود' }],
-      [{ en: 'Role-based portals', ar: 'بوابات حسب الدور' }, { en: 'Dashboards and reports', ar: 'لوحات المعلومات والتقارير' }]
-    ],
+  'school-platform': {
     en: {
-      title: 'Integrated School Management Platform',
-      dek: 'One platform for the academic, administrative and financial life of a school, with a dedicated experience for each role.',
-      role: 'Designed and deployed the platform; led the team that develops and maintains it.',
-      overview: 'A school management platform that connects administration, students, guardians, teachers, counselors and operational staff. It covers school structure, admission and enrollment, academic records, attendance and behavior, counseling, fees and contracts, and portals for every role.',
-      challenge: 'A school runs on many connected processes: admission, timetables, grades, attendance, behavior, counseling and tuition. When each lives in a different place, staff duplicate work and guardians see only fragments. The platform had to model the whole school once and serve different people through the right interface.',
-      ownership: [
-        'Designed the platform and its data model across academic, administrative and financial areas.',
-        'Led delivery of the portals, scheduling and enrichment-program extensions.',
-        'Coordinated requirements with school administration and staff.'
-      ],
-      architecture: 'A shared academic core holds the school structure: stages, tracks, sections, classes, academic years and terms. Admission and enrollment create the student and guardian records that everything else references. Attendance, behavior, grades, counseling and fees attach to those records, and role-based portals and dashboards present them to students, guardians, teachers, counselors, observers and drivers.',
-      approach: [
-        'The school structure is modeled once and reused by timetables, grades, attendance and reporting, so the same class or term is never defined twice.',
-        'Portals are separated by role, with national-ID based signup and OTP verification for portal access.',
-        'Financial processes such as tuition, student contracts, discounts, invoicing and promissory notes are connected to enrollment rather than tracked apart from it.',
-        'Timetable planning has an interactive OWL grid with filtering, teaching quotas, unavailable periods and overlap handling.'
-      ],
-      challenges: [
-        ['Many user groups with different needs and permissions.', 'Separate portals and access rules per role on top of one shared data model.'],
-        ['Timetables with teaching quotas, unavailable periods and overlapping periods or terms.', 'Scheduling rules built into the planning application, with an interactive grid for teachers and classes.'],
-        ['Enrichment programs with limited capacity.', 'Online enrollment with student selection, capacity limits and waiting lists, linked to attendance and invoicing.']
-      ],
-      impact: [
-        'Academic, administrative and financial processes connected in one system.',
-        'Role-specific services for students, guardians, teachers and staff.',
-        'School-wide operational visibility through dashboards and reports.'
-      ],
-      scope: ['Schools, stages, tracks, sections, classes, academic years, terms and vacations', 'Online admission, enrollment and registration', 'Subjects, exams, grades, assignments, weekly plans and virtual classes', 'Attendance, absence, behavior, permissions and student points', 'Counseling cases and programs, student councils and parent visits', 'Qiyas results and academic comparisons', 'Tuition, contracts, discounts, invoicing and promissory notes', 'Portals for students, guardians, teachers, counselors, observers and drivers', 'Timetable planning and enrichment-program enrollment'],
-      statusNote: 'Designed and deployed at Maten Investment Company. Developed and maintained by my team.'
+      title: 'Integrated School Management Platform', short: 'School platform',
+      dek: 'One platform for the academic, administrative and financial life of a school, with the right interface for every role.',
+      problem: 'Admission, timetables, grades, attendance, counseling and tuition lived in different places. Staff entered the same information more than once, and guardians saw only fragments of their child’s school life.',
+      solution: 'A shared academic core models the school once: stages, sections, classes, years and terms. Enrollment creates the student and guardian records that grades, attendance, counseling and fees build on, and separate portals serve students, guardians, teachers, counselors and staff.',
+      decisions: ['Model the school structure once and reuse it everywhere, so no class or term is defined twice.', 'Separate portals and permissions by role, with national-ID sign-up and OTP verification.', 'Tie tuition, contracts and invoicing to enrollment instead of tracking them apart.'],
+      role: ['Designed the platform and its data model, and led its deployment.', 'Lead the team that develops and maintains it, including the portals and the interactive timetable grid.'],
+      value: ['Academic, administrative and financial work in one system.', 'A dedicated experience for each group, from guardians to drivers.', 'A school-wide view through dashboards and reports.'],
+      brief: { p: 'School processes were scattered, and guardians saw only fragments.', s: 'One academic core, with a portal for every role.', r: 'Platform design, deployment and team leadership.', v: 'A single view of the whole school.' }
     },
     ar: {
-      title: 'منظومة إدارة المدارس المتكاملة',
-      dek: 'منصة واحدة للحياة الأكاديمية والإدارية والمالية للمدرسة، مع تجربة خاصة لكل دور.',
-      role: 'صممت المنصة وأطلقتها، وأقود الفريق الذي يطوّرها ويصونها.',
-      overview: 'منصة لإدارة المدارس تربط الإدارة والطلاب وأولياء الأمور والمعلمين والمرشدين والفرق التشغيلية. تغطي هيكلة المدرسة والقبول والتسجيل والسجلات الأكاديمية والحضور والسلوك والإرشاد والرسوم والعقود، وبوابات لكل دور.',
-      challenge: 'تعمل المدرسة عبر إجراءات كثيرة مترابطة: القبول والجداول والدرجات والحضور والسلوك والإرشاد والرسوم. وعندما يكون كل منها في مكان مختلف يتكرر العمل، ولا يرى ولي الأمر إلا أجزاء متفرقة. وكان المطلوب منصة تمثّل المدرسة كاملة في مكان واحد، وتخدم كل فئة بالواجهة المناسبة لها.',
-      ownership: [
-        'تصميم المنصة ونموذج بياناتها في الجوانب الأكاديمية والإدارية والمالية.',
-        'قيادة تنفيذ البوابات وامتدادات الجداول والبرامج الإثرائية.',
-        'تنسيق المتطلبات مع إدارة المدرسة وفرق العمل.'
-      ],
-      architecture: 'تحمل نواة أكاديمية مشتركة هيكلة المدرسة: المراحل والمسارات والأقسام والفصول والسنوات والفصول الدراسية. وينشئ القبول والتسجيل سجلات الطلاب وأولياء الأمور التي يعتمد عليها كل ما عداها. ثم ترتبط بها سجلات الحضور والسلوك والدرجات والإرشاد والرسوم، وتعرضها البوابات ولوحات المعلومات للطلاب وأولياء الأمور والمعلمين والمرشدين والمراقبين والسائقين حسب الدور.',
-      approach: [
-        'تُمثَّل هيكلة المدرسة مرة واحدة وتستخدمها الجداول والدرجات والحضور والتقارير، فلا يُعرَّف الفصل أو الفصل الدراسي مرتين.',
-        'البوابات منفصلة حسب الدور، مع التسجيل بالهوية الوطنية والتحقق برمز OTP للدخول.',
-        'العمليات المالية كالرسوم وعقود الطلاب والخصومات والفواتير والسندات لأمر مرتبطة بالتسجيل، لا تُتابع بمعزل عنه.',
-        'لتخطيط الجداول شبكة تفاعلية مبنية بـ OWL، مع الفلاتر وأنصبة المعلمين والفترات غير المتاحة ومعالجة التداخل.'
-      ],
-      challenges: [
-        ['فئات مستخدمين كثيرة باحتياجات وصلاحيات مختلفة.', 'بوابات وقواعد وصول منفصلة لكل دور فوق نموذج بيانات واحد مشترك.'],
-        ['جداول بأنصبة تدريس وفترات غير متاحة وتداخل في الفترات أو الفصول الدراسية.', 'قواعد جدولة مدمجة في تطبيق التخطيط، مع شبكة تفاعلية للمعلمين والفصول.'],
-        ['برامج إثرائية بطاقة استيعابية محدودة.', 'تسجيل إلكتروني مع اختيار الطلاب وحدود للطاقة وقوائم انتظار، مرتبط بالحضور والفوترة.']
-      ],
-      impact: [
-        'ربط العمليات الأكاديمية والإدارية والمالية في نظام واحد.',
-        'خدمات مخصصة لكل دور للطلاب وأولياء الأمور والمعلمين والموظفين.',
-        'رؤية تشغيلية على مستوى المدرسة عبر لوحات المعلومات والتقارير.'
-      ],
-      scope: ['المدارس والمراحل والمسارات والأقسام والفصول والسنوات والفصول الدراسية والإجازات', 'القبول والتسجيل الإلكتروني', 'المواد والاختبارات والدرجات والواجبات والخطط الأسبوعية والفصول الافتراضية', 'الحضور والغياب والسلوك والاستئذان ونقاط الطلاب', 'حالات وبرامج الإرشاد والمجالس الطلابية وزيارات أولياء الأمور', 'نتائج قياس والمقارنات الأكاديمية', 'الرسوم والعقود والخصومات والفواتير والسندات لأمر', 'بوابات للطلاب وأولياء الأمور والمعلمين والمرشدين والمراقبين والسائقين', 'تخطيط الجداول والتسجيل في البرامج الإثرائية'],
-      statusNote: 'صُممت وأُطلقت في Maten Investment Company، ويطوّرها ويصونها فريقي.'
+      title: 'منصة إدارة المدارس المتكاملة', short: 'منصة المدارس',
+      dek: 'منصة واحدة للحياة الأكاديمية والإدارية والمالية في المدرسة، بواجهة مناسبة لكل فئة.',
+      problem: 'كانت إجراءات القبول والجداول والدرجات والحضور والإرشاد والرسوم موزعة في أماكن مختلفة، فيتكرر إدخال البيانات، ولا يرى ولي الأمر إلا صورة جزئية عن حياة ابنه المدرسية.',
+      solution: 'نواة أكاديمية مشتركة تمثّل المدرسة مرة واحدة: المراحل والأقسام والفصول والأعوام والفصول الدراسية. وينشئ التسجيل سجلات الطلاب وأولياء الأمور التي تُبنى عليها الدرجات والحضور والإرشاد والرسوم، فيما تخدم بوابات منفصلة الطلاب وأولياء الأمور والمعلمين والمرشدين والموظفين.',
+      decisions: ['تمثيل هيكل المدرسة مرة واحدة وإعادة استخدامه في كل مكان، فلا يُعرَّف الفصل أو الفصل الدراسي مرتين.', 'فصل البوابات وصلاحياتها حسب الدور، مع التسجيل بالهوية الوطنية والتحقق برمز OTP.', 'ربط الرسوم والعقود والفوترة بالتسجيل بدل متابعتها بمعزل عنه.'],
+      role: ['صممت المنصة ونموذج بياناتها، وقدت إطلاقها.', 'أقود الفريق الذي يطوّرها ويصونها، بما في ذلك البوابات وشبكة الجداول التفاعلية.'],
+      value: ['العمل الأكاديمي والإداري والمالي في نظام واحد.', 'تجربة مخصصة لكل فئة، من أولياء الأمور إلى السائقين.', 'رؤية شاملة للمدرسة عبر لوحات المعلومات والتقارير.'],
+      brief: { p: 'إجراءات مدرسية متفرقة وصورة جزئية لدى أولياء الأمور.', s: 'نواة أكاديمية واحدة وبوابة لكل فئة.', r: 'تصميم المنصة وإطلاقها وقيادة الفريق.', v: 'صورة موحدة للمدرسة كاملة.' }
     }
   },
-  {
-    slug: 'legal-operations', hue: '#E9B872', short: { en: 'Legal operations', ar: 'العمليات القانونية' }, motif: 'pipeline', domain: 'legal', org: 'The City Law Firm', years: '2021 — 2023', status: 'delivered',
-    aliases: ['legal-operations', 'legal', 'messaging-automation', 'telegram', 'reporting'],
-    stack: ['Python', 'Odoo ORM', 'PostgreSQL', 'QWeb', 'Web portals', 'Telegram API'],
-    diagram: [
-      [{ en: 'Client requests', ar: 'طلبات العملاء' }],
-      [{ en: 'Cases and litigation', ar: 'القضايا والتقاضي' }, { en: 'Consultations and services', ar: 'الاستشارات والخدمات' }],
-      [{ en: 'Documents', ar: 'المستندات' }, { en: 'Tasks and service stages', ar: 'المهام ومراحل الخدمة' }],
-      [{ en: 'Client portal', ar: 'بوابة العملاء' }, { en: 'Telegram updates', ar: 'تحديثات Telegram' }, { en: 'Reports', ar: 'التقارير' }]
-    ],
+  'legal-operations': {
     en: {
-      title: 'Legal Operations and Case Management Platform',
-      dek: 'Moving a law firm’s cases, consultations and documents onto one platform, with clients able to follow their own matters securely.',
-      role: 'Designed and developed the platform as the firm’s software developer.',
-      overview: 'A legal operations platform built on Odoo that connects litigation, legal consultations, service requests, documents, client portals and operational tracking, with Telegram notifications and analytical reporting.',
-      challenge: 'Legal work produces many cases, deadlines and documents, and clients expect to know where their matter stands. Tracking this through files and messages makes follow-up slow and hard to audit. The firm needed digitized legal operations with secure client access.',
-      ownership: [
-        'Designed and developed the case, consultation and document workflows.',
-        'Built the client-facing portal and secure access to case information.',
-        'Integrated Telegram notifications and built reports and dashboards for legal and administrative teams.'
-      ],
-      architecture: 'Client requests become cases or consultation and contract-service requests. Each matter carries its documents, tasks and service stages. Clients see their own matters through a portal, the team receives Telegram updates on tasks, and management reads workload, quality and service-level reports.',
-      approach: [
-        'Cases, consultations and service requests are separate record types with their own classifications and stages, so each kind of legal work follows its own path.',
-        'Documents and attachments are linked to the matter they belong to, not stored separately.',
-        'Client access goes through a portal limited to the client’s own matters.',
-        'Notifications are pushed to Telegram for real-time task updates and client communication.'
-      ],
-      challenges: [
-        ['Different kinds of legal work in one system.', 'Distinct record types, classifications and service stages for litigation, consultations and contract services.'],
-        ['Giving clients visibility without exposing other matters.', 'A client portal scoped to each client’s own cases and consultations.'],
-        ['Keeping management informed.', 'Reports on workload, weekly tasks, quality and service levels.']
-      ],
-      impact: [
-        'Digitized delivery of legal services.',
-        'Clear visibility of cases for the firm and for clients.',
-        'Traceable operational workflows and faster communication through notifications.'
-      ],
-      scope: ['Case and litigation management with classifications and legal tasks', 'Consultation and contract-service requests', 'Client-facing legal service portal', 'Helpdesk and service-delivery stages', 'Attachment and document workflows', 'Workload, weekly tasks, quality and SLA-related reporting', 'Telegram API notifications'],
-      statusNote: 'Delivered at The City Law Firm (2021–2023).'
+      title: 'Legal Operations and Case Management Platform', short: 'Legal operations',
+      dek: 'Bringing a law firm’s cases, consultations and documents into one platform, with secure access for clients.',
+      problem: 'Cases, deadlines and documents were followed through files and messages. Follow-up was slow and hard to audit, and clients had no direct view of where their matter stood.',
+      solution: 'An Odoo-based platform where client requests become cases, consultations or contract-service requests, each with its documents, tasks and service stages. Clients follow their own matters through a portal, the team receives Telegram updates, and management reviews workload and service-level reports.',
+      decisions: ['Give litigation, consultations and contract services their own record types and stages.', 'Scope the client portal strictly to each client’s own matters.', 'Push task updates to Telegram, so the team does not have to check the system for changes.'],
+      role: ['Designed and built the platform as the firm’s software developer.', 'Built the client portal, the Telegram integration and the management reporting.'],
+      value: ['Legal services delivered digitally from intake to closure.', 'The firm and its clients see the same, current status.', 'Every step of a matter can be traced.'],
+      brief: { p: 'Cases and deadlines were tracked through files and messages.', s: 'A case platform with a client portal and Telegram updates.', r: 'Designed and built it as the firm’s developer.', v: 'Digital, traceable legal services.' }
     },
     ar: {
-      title: 'منصة العمليات والخدمات القانونية',
-      dek: 'نقل قضايا المكتب واستشاراته ومستنداته إلى منصة واحدة، مع تمكين العملاء من متابعة قضاياهم بأمان.',
-      role: 'صممت المنصة وطوّرتها بصفتي مطوّرة البرمجيات في المكتب.',
-      overview: 'منصة للعمليات القانونية مبنية على Odoo تربط التقاضي والاستشارات القانونية وطلبات الخدمات والمستندات وبوابات العملاء والمتابعة التشغيلية، مع إشعارات Telegram وتقارير تحليلية.',
-      challenge: 'ينتج العمل القانوني قضايا ومواعيد ومستندات كثيرة، ويتوقع العميل أن يعرف موقف قضيته. وإدارة ذلك عبر الملفات والرسائل تُبطئ المتابعة وتصعّب التدقيق. احتاج المكتب إلى رقمنة عملياته القانونية مع وصول آمن للعملاء.',
-      ownership: [
-        'تصميم وتطوير إجراءات القضايا والاستشارات والمستندات.',
-        'بناء بوابة العملاء والوصول الآمن إلى معلومات القضايا.',
-        'تكامل إشعارات Telegram وبناء التقارير ولوحات المعلومات للفرق القانونية والإدارية.'
-      ],
-      architecture: 'تتحول طلبات العملاء إلى قضايا أو طلبات استشارات وخدمات عقود، ولكل منها مستنداتها ومهامها ومراحل خدمتها. يرى العميل قضاياه عبر البوابة، ويتلقى الفريق تحديثات المهام عبر Telegram، وتطّلع الإدارة على تقارير أعباء العمل والجودة ومستويات الخدمة.',
-      approach: [
-        'القضايا والاستشارات وطلبات الخدمات أنواع سجلات منفصلة لكل منها تصنيفاتها ومراحلها، فيسير كل نوع من العمل القانوني في مساره الخاص.',
-        'المستندات والمرفقات مرتبطة بالقضية التي تخصها، ولا تُحفظ بمعزل عنها.',
-        'وصول العميل عبر بوابة تقتصر على قضاياه هو.',
-        'تُرسل الإشعارات إلى Telegram لتحديثات المهام والتواصل مع العملاء لحظيًا.'
-      ],
-      challenges: [
-        ['أنواع مختلفة من العمل القانوني في نظام واحد.', 'أنواع سجلات وتصنيفات ومراحل خدمة مستقلة للتقاضي والاستشارات وخدمات العقود.'],
-        ['إتاحة الاطلاع للعميل دون كشف قضايا الآخرين.', 'بوابة عملاء تقتصر على قضايا كل عميل واستشاراته.'],
-        ['إبقاء الإدارة على اطلاع.', 'تقارير عن أعباء العمل والمهام الأسبوعية والجودة ومستويات الخدمة.']
-      ],
-      impact: [
-        'رقمنة تقديم الخدمات القانونية.',
-        'وضوح متابعة القضايا للمكتب وللعملاء.',
-        'إجراءات تشغيلية قابلة للتتبع وتواصل أسرع عبر الإشعارات.'
-      ],
-      scope: ['إدارة القضايا والتقاضي مع التصنيفات والمهام القانونية', 'طلبات الاستشارات وخدمات العقود', 'بوابة العملاء للخدمات القانونية', 'التذاكر ومراحل تقديم الخدمة', 'إجراءات المرفقات والمستندات', 'تقارير أعباء العمل والمهام الأسبوعية والجودة ومستويات الخدمة', 'إشعارات Telegram API'],
-      statusNote: 'سُلّمت في The City Law Firm (٢٠٢١–٢٠٢٣).'
+      title: 'منصة العمليات القانونية وإدارة القضايا', short: 'العمليات القانونية',
+      dek: 'جمع قضايا المكتب واستشاراته ومستنداته في منصة واحدة، مع وصول آمن للعملاء.',
+      problem: 'كانت القضايا والمواعيد والمستندات تُتابع عبر الملفات والرسائل، فتبطؤ المتابعة ويصعب التدقيق، ولا يملك العميل رؤية مباشرة لموقف قضيته.',
+      solution: 'منصة مبنية على Odoo تتحول فيها طلبات العملاء إلى قضايا أو استشارات أو طلبات خدمات عقود، ولكل منها مستنداتها ومهامها ومراحلها. يتابع العميل قضاياه عبر بوابة خاصة، ويتلقى الفريق التحديثات عبر Telegram، وتطّلع الإدارة على تقارير أعباء العمل ومستويات الخدمة.',
+      decisions: ['تخصيص نوع سجل ومراحل مستقلة لكل من التقاضي والاستشارات وخدمات العقود.', 'حصر بوابة العميل في قضاياه واستشاراته فقط.', 'إرسال تحديثات المهام إلى Telegram، حتى لا يضطر الفريق إلى مراجعة النظام باستمرار.'],
+      role: ['صممت المنصة وبنيتها بصفتي مطوّرة البرمجيات في المكتب.', 'بنيت بوابة العملاء وتكامل Telegram وتقارير الإدارة.'],
+      value: ['خدمات قانونية تُقدَّم رقميًا من استلام الطلب حتى إغلاقه.', 'رؤية واحدة ومحدّثة للقضية لدى المكتب والعميل.', 'إمكانية تتبع كل خطوة في القضية.'],
+      brief: { p: 'قضايا ومواعيد تُتابع عبر الملفات والرسائل.', s: 'منصة قضايا ببوابة للعملاء وتحديثات عبر Telegram.', r: 'صممتها وبنيتها بصفتي مطوّرة البرمجيات في المكتب.', v: 'خدمات قانونية رقمية قابلة للتتبع.' }
     }
   },
-  {
-    slug: 'financial-custody', hue: '#6ED6A6', short: { en: 'Finance & custody', ar: 'المالية والعهد' }, motif: 'ledger', domain: 'finance', org: null, years: null, status: 'developed',
-    aliases: ['financial-custody'],
-    stack: ['Python', 'Odoo ORM', 'Odoo Accounting', 'PostgreSQL', 'QWeb reports'],
-    diagram: [
-      [{ en: 'Expense and purchase requests', ar: 'طلبات المصروفات والشراء' }, { en: 'Custody requests', ar: 'طلبات العهد' }],
-      [{ en: 'Multi-level approvals', ar: 'اعتمادات متعددة المستويات' }],
-      [{ en: 'Settlement and payment', ar: 'التسوية والصرف' }],
-      [{ en: 'Accounting entries', ar: 'القيود المحاسبية' }, { en: 'Budgets and reports', ar: 'الموازنات والتقارير' }]
-    ],
+  'financial-custody': {
     en: {
-      title: 'Enterprise Financial and Custody Management',
-      dek: 'Giving every expense, purchase request and custody a clear owner, an approval path and a place in the accounts.',
-      role: 'Engineering contribution to the custom financial workflows.',
-      overview: 'Customized financial workflows for expenses, purchase requests, allowances and commissions, cash and asset custody, settlements and payments, connected to accounting, tax, journals, assets and analytic budgets.',
-      challenge: 'Financial requests pass through several departments before money moves, and custody of cash or assets has to be tracked until it is settled or handed back. Without a structured flow, approvals and outstanding custody are hard to follow.',
-      ownership: [
-        'Developed request, approval, custody and settlement workflows.',
-        'Extended accounting, tax, journal, asset and analytic-budget behavior to fit those workflows.'
-      ],
-      architecture: 'Requests for expenses, purchases, allowances, bonuses, commissions and custody move through administrative, HR and accounting approvals. Approved items are settled and paid, and the resulting entries reach accounting, assets and analytic budgets, where reports show the position.',
-      approach: [
-        'Temporary and permanent cash custody and asset custody are tracked as records with an owner until settlement or handover.',
-        'Approval steps follow the department that owns each decision: administrative, HR or accounting.',
-        'Accounting, sales-order, customer-classification and fiscal-year customizations keep reporting aligned with the new workflows.'
-      ],
-      challenges: [
-        ['Following custody until it is closed.', 'Custody records with handover and settlement steps, for both cash and assets.'],
-        ['Approvals that cross several departments.', 'Configured approval stages per request type.']
-      ],
-      impact: [
-        'Financial requests, custody, approvals and accounting connected in one structured flow.',
-        'Clear follow-up of outstanding custody and pending approvals.'
-      ],
-      scope: ['Expense and purchase-request management', 'Allowance, bonus and commission requests', 'Administrative, HR and accounting approvals', 'Temporary and permanent cash custody', 'Asset custody and handover', 'Settlement and payment workflow', 'Accounting, tax, journal, asset and analytic-budget extensions', 'Sales order, customer classification, fiscal year and report customizations'],
-      statusNote: 'Developed as part of my professional work.'
+      title: 'Financial Requests and Custody Management', short: 'Finance & custody',
+      dek: 'Giving every expense, purchase request and custody item an owner, an approval path and a place in the accounts.',
+      problem: 'Financial requests crossed several departments before money moved, and cash or asset custody had to be followed until it was settled. Without a structured flow, pending approvals and open custody were difficult to track.',
+      solution: 'Custom workflows take expenses, purchases, allowances, commissions and custody through administrative, HR and accounting approvals, then settlement and payment. The resulting entries flow into accounting, assets and analytic budgets.',
+      decisions: ['Track cash and asset custody as owned records until settlement or handover.', 'Route each approval to the department that owns the decision.'],
+      role: ['Engineering contribution to the request, approval, custody and settlement workflows and the related accounting extensions.'],
+      value: ['A controlled path from request to accounting entry.', 'Open custody and pending approvals visible at any time.'],
+      brief: { p: 'Requests and custody were followed up one by one.', s: 'One approval path from request to accounting entry.', r: 'Engineering contribution to the workflows.', v: 'Open custody visible at any time.' }
     },
     ar: {
-      title: 'منظومة الإدارة المالية والعهد المؤسسية',
+      title: 'إدارة الطلبات المالية والعهد', short: 'المالية والعهد',
       dek: 'لكل مصروف وطلب شراء وعهدة مالك واضح ومسار اعتماد ومكان في الحسابات.',
-      role: 'مساهمة هندسية في تطوير الإجراءات المالية المخصصة.',
-      overview: 'إجراءات مالية مخصصة للمصروفات وطلبات الشراء والبدلات والعمولات والعهد المالية والعينية والتسويات والصرف، مرتبطة بالمحاسبة والضرائب والقيود والأصول والموازنات التحليلية.',
-      challenge: 'تمر الطلبات المالية بعدة إدارات قبل الصرف، ويجب تتبع العهد المالية أو العينية حتى تسويتها أو إعادتها. ومن دون مسار منظم يصعب متابعة الاعتمادات والعهد المفتوحة.',
-      ownership: [
-        'تطوير إجراءات الطلبات والاعتمادات والعهد والتسويات.',
-        'توسيع سلوك المحاسبة والضرائب والقيود والأصول والموازنات التحليلية ليتوافق مع هذه الإجراءات.'
-      ],
-      architecture: 'تمر طلبات المصروفات والشراء والبدلات والمكافآت والعمولات والعهد عبر اعتمادات إدارية وموارد بشرية ومحاسبية. ثم تُسوّى البنود المعتمدة وتُصرف، وتصل قيودها إلى المحاسبة والأصول والموازنات التحليلية حيث تعرض التقارير الوضع.',
-      approach: [
-        'تُتابع العهد المالية المؤقتة والمستديمة والعهد العينية كسجلات لها مالك حتى التسوية أو التسليم.',
-        'تتبع خطوات الاعتماد الإدارة المسؤولة عن كل قرار: الإدارية أو الموارد البشرية أو المحاسبة.',
-        'تخصيصات المحاسبة وأوامر البيع وتصنيفات العملاء والسنة المالية تُبقي التقارير متسقة مع الإجراءات الجديدة.'
-      ],
-      challenges: [
-        ['متابعة العهدة حتى إغلاقها.', 'سجلات عهد بخطوات تسليم وتسوية للعهد المالية والعينية.'],
-        ['اعتمادات تمر بعدة إدارات.', 'مراحل اعتماد مهيأة لكل نوع من الطلبات.']
-      ],
-      impact: [
-        'ربط الطلبات المالية والعهد والاعتمادات والمحاسبة في مسار منظم واحد.',
-        'متابعة واضحة للعهد المفتوحة والاعتمادات المعلقة.'
-      ],
-      scope: ['إدارة المصروفات وطلبات الشراء', 'طلبات البدلات والمكافآت والعمولات', 'الاعتمادات الإدارية والمالية والموارد البشرية', 'العهد المالية المؤقتة والمستديمة', 'العهد العينية وتسليم الأصول', 'التسويات وإجراءات الصرف', 'تخصيص المحاسبة والضرائب والقيود والأصول والموازنات التحليلية', 'تخصيص أوامر البيع وتصنيفات العملاء والسنة المالية والتقارير'],
-      statusNote: 'طُوّرت ضمن عملي المهني.'
+      problem: 'كانت الطلبات المالية تمر بعدة إدارات قبل الصرف، وكان لا بد من متابعة العهد النقدية والعينية حتى تسويتها. ومن دون مسار منظم، يصعب تتبع الاعتمادات المعلقة والعهد المفتوحة.',
+      solution: 'إجراءات مخصصة تنقل المصروفات والمشتريات والبدلات والعمولات والعهد عبر الاعتمادات الإدارية واعتمادات الموارد البشرية والمحاسبة، ثم التسوية والصرف، لتصل قيودها إلى المحاسبة والأصول والموازنات التحليلية.',
+      decisions: ['متابعة العهد النقدية والعينية كسجلات لها مالك حتى التسوية أو التسليم.', 'توجيه كل اعتماد إلى الإدارة المسؤولة عن القرار.'],
+      role: ['مساهمة هندسية في إجراءات الطلبات والاعتمادات والعهد والتسويات، وما يرتبط بها من تخصيصات محاسبية.'],
+      value: ['مسار منضبط من الطلب حتى القيد المحاسبي.', 'العهد المفتوحة والاعتمادات المعلقة واضحة في أي وقت.'],
+      brief: { p: 'طلبات وعهد تُتابع كلٌّ على حدة.', s: 'مسار اعتماد واحد من الطلب حتى القيد المحاسبي.', r: 'مساهمة هندسية في تطوير الإجراءات.', v: 'العهد المفتوحة واضحة في أي وقت.' }
     }
   },
-  {
-    slug: 'governance-compliance', hue: '#EE8FBF', short: { en: 'Governance', ar: 'الحوكمة' }, motif: 'vote', domain: 'legal', org: 'The City Law Firm', years: '2021 — 2023', status: 'delivered',
-    aliases: ['compliance-governance', 'compliance'],
-    stack: ['Python', 'Odoo ORM', 'PostgreSQL', 'QWeb reports'],
-    diagram: [
-      [{ en: 'Organizations and activities', ar: 'المنشآت والأنشطة' }],
-      [{ en: 'Compliance requirements', ar: 'متطلبات الامتثال' }, { en: 'Boards and assemblies', ar: 'المجالس والجمعيات' }],
-      [{ en: 'Obligations and violations', ar: 'الالتزامات والمخالفات' }, { en: 'Meetings, votes and decisions', ar: 'الاجتماعات والتصويت والقرارات' }],
-      [{ en: 'Compliance reports', ar: 'تقارير الامتثال' }, { en: 'Minutes and signatures', ar: 'المحاضر والتوقيعات' }]
-    ],
+  'governance-compliance': {
     en: {
-      title: 'Corporate Compliance and Digital Governance',
-      dek: 'Turning regulatory obligations and board-level decisions into structured, traceable records.',
-      role: 'Developed the compliance and document-tracking workflows.',
-      overview: 'Enterprise applications for tracking regulatory obligations and running formal governance: assemblies, boards and committees, meetings, agenda items, votes, decisions, minutes and signatures.',
-      challenge: 'Regulatory obligations depend on the type of organization and its activities, and governance decisions need a clear record of who was invited, who attended, what was voted on and what was decided. Spread across documents, both are hard to follow and to audit.',
-      ownership: [
-        'Developed corporate compliance and document-tracking workflows that support internal governance and traceability.'
-      ],
-      architecture: 'Organizations are classified by system, type and activity, which determines the compliance questions and requirements that apply. Obligations, violations and penalties are tracked against them. In parallel, governance bodies run meetings with invitations, attendance, agenda items, discussions, votes and decisions, closed by minutes, signatures and objections.',
-      approach: [
-        'Compliance requirements are configured, not hard-coded, so they can follow the organization’s classification.',
-        'Every governance step from invitation to minutes is its own record, which keeps decisions traceable.'
-      ],
-      challenges: [
-        ['Requirements that differ by organization type and activity.', 'Configurable questions and requirements driven by classification.'],
-        ['Making decisions auditable.', 'Structured records for agenda items, votes, decisions, signatures and objections.']
-      ],
-      impact: [
-        'Structured follow-up of regulatory obligations.',
-        'Traceable meetings and decisions for formal governance.'
-      ],
-      scope: ['Classification of organizations, systems, types and activities', 'Configurable compliance questions and requirements', 'Obligations, violations and penalties where defined', 'Compliance reports', 'Assemblies, partners, boards and committees', 'Invitations, attendance, agenda items, discussions, votes and decisions', 'Minutes, signatures and objections'],
-      statusNote: 'Compliance and document-tracking workflows delivered at The City Law Firm (2021–2023).'
+      title: 'Corporate Compliance and Digital Governance', short: 'Governance',
+      dek: 'Turning regulatory obligations and board decisions into structured records that can be audited.',
+      problem: 'Obligations depend on an organization’s type and activities, and governance decisions need a clear record of who was invited, who attended, what was voted on and what was decided. Spread across documents, neither was easy to follow or audit.',
+      solution: 'Organizations are classified by regime, type and activity, and that classification determines the compliance requirements that apply. Governance bodies run their meetings inside the system, from invitations and agenda items to votes, decisions, minutes and signatures.',
+      decisions: ['Configure compliance requirements instead of hard-coding them, so they follow each organization’s classification.', 'Record every governance step, from invitation to minutes, as its own entry.'],
+      role: ['Developed the compliance and document-tracking workflows.'],
+      value: ['Structured follow-up of regulatory obligations.', 'Board and committee decisions that can be traced and audited.'],
+      brief: { p: 'Obligations and decisions were spread across documents.', s: 'Configurable compliance and governance recorded in the system.', r: 'Developed the compliance and document-tracking workflows.', v: 'Decisions that can be audited.' }
     },
     ar: {
-      title: 'الامتثال المؤسسي والحوكمة الرقمية',
-      dek: 'تحويل الالتزامات النظامية وقرارات مجالس الإدارة إلى سجلات منظمة يمكن تتبعها.',
-      role: 'طوّرت إجراءات الامتثال وتتبع المستندات.',
-      overview: 'تطبيقات مؤسسية لمتابعة الالتزامات النظامية وإدارة الحوكمة الرسمية: الجمعيات ومجالس الإدارة واللجان والاجتماعات وبنود جدول الأعمال والتصويت والقرارات والمحاضر والتوقيعات.',
-      challenge: 'تعتمد الالتزامات النظامية على نوع المنشأة وأنشطتها، وتحتاج قرارات الحوكمة إلى سجل واضح بمن دُعي ومن حضر وما صُوّت عليه وما تقرر. وعندما يتوزع ذلك بين المستندات يصعب متابعته وتدقيقه.',
-      ownership: [
-        'تطوير إجراءات الامتثال المؤسسي وتتبع المستندات لدعم الحوكمة الداخلية وإمكانية التتبع.'
-      ],
-      architecture: 'تُصنَّف المنشآت حسب النظام والنوع والنشاط، وهذا التصنيف يحدد أسئلة الامتثال ومتطلباته المنطبقة، وتُتابع الالتزامات والمخالفات والجزاءات بناءً عليها. وبالتوازي تعقد جهات الحوكمة اجتماعاتها بالدعوات والحضور وبنود الجدول والمناقشات والتصويت والقرارات، وتُختم بالمحاضر والتوقيعات والاعتراضات.',
-      approach: [
-        'تُهيّأ متطلبات الامتثال من الإعدادات بدل كتابتها في الكود، وتتبع تصنيف المنشأة.',
-        'كل خطوة في الحوكمة، من الدعوة إلى المحضر، سجل مستقل، مما يبقي القرارات قابلة للتتبع.'
-      ],
-      challenges: [
-        ['متطلبات تختلف حسب نوع المنشأة ونشاطها.', 'أسئلة ومتطلبات قابلة للتهيئة يحددها التصنيف.'],
-        ['جعل القرارات قابلة للتدقيق.', 'سجلات منظمة لبنود الجدول والتصويت والقرارات والتوقيعات والاعتراضات.']
-      ],
-      impact: [
-        'متابعة منظمة للالتزامات النظامية.',
-        'اجتماعات وقرارات قابلة للتتبع في الحوكمة الرسمية.'
-      ],
-      scope: ['تصنيف المنشآت والأنظمة والأنواع والأنشطة', 'أسئلة ومتطلبات امتثال قابلة للتهيئة', 'الالتزامات والمخالفات والجزاءات حيث تكون معرّفة', 'تقارير الامتثال', 'الجمعيات والشركاء ومجالس الإدارة واللجان', 'الدعوات والحضور وبنود الجدول والمناقشات والتصويت والقرارات', 'المحاضر والتوقيعات والاعتراضات'],
-      statusNote: 'سُلّمت إجراءات الامتثال وتتبع المستندات في The City Law Firm (٢٠٢١–٢٠٢٣).'
+      title: 'الامتثال المؤسسي والحوكمة الرقمية', short: 'الحوكمة والامتثال',
+      dek: 'تحويل الالتزامات النظامية وقرارات المجالس إلى سجلات منظمة قابلة للتدقيق.',
+      problem: 'تختلف الالتزامات النظامية باختلاف نوع المنشأة ونشاطها، وتحتاج قرارات الحوكمة إلى سجل واضح بمن دُعي ومن حضر وما صُوّت عليه وما تقرر. وحين تتوزع هذه المعلومات بين المستندات يصعب تتبعها وتدقيقها.',
+      solution: 'تُصنَّف المنشآت حسب النظام والنوع والنشاط، ويحدد هذا التصنيف متطلبات الامتثال المنطبقة. وتعقد جهات الحوكمة اجتماعاتها داخل النظام، من الدعوات وجدول الأعمال إلى التصويت والقرارات والمحاضر والتوقيعات.',
+      decisions: ['تهيئة متطلبات الامتثال من الإعدادات بدل كتابتها في الكود، لتتبع تصنيف كل منشأة.', 'تسجيل كل خطوة في الحوكمة، من الدعوة إلى المحضر، كسجل مستقل.'],
+      role: ['طوّرت إجراءات الامتثال وتتبع المستندات.'],
+      value: ['متابعة منظمة للالتزامات النظامية.', 'قرارات مجالس ولجان يمكن تتبعها وتدقيقها.'],
+      brief: { p: 'التزامات وقرارات موزعة بين المستندات.', s: 'امتثال قابل للتهيئة وحوكمة مسجلة داخل النظام.', r: 'تطوير إجراءات الامتثال وتتبع المستندات.', v: 'قرارات قابلة للتدقيق.' }
     }
   },
-  {
-    slug: 'legal-document-automation', hue: '#8FA9FF', short: { en: 'Legal documents', ar: 'المستندات القانونية' }, motif: 'doc', domain: 'legal', org: null, years: null, status: 'developed',
-    aliases: ['legal-document-automation'],
-    stack: ['Python', 'Odoo ORM', 'PostgreSQL', 'QWeb', 'Bilingual templates'],
-    diagram: [
-      [{ en: 'Templates and clauses', ar: 'القوالب والبنود' }],
-      [{ en: 'Variables and options', ar: 'المتغيرات والخيارات' }, { en: 'Parties and terms', ar: 'الأطراف والشروط' }],
-      [{ en: 'Draft and review', ar: 'المسودة والمراجعة' }],
-      [{ en: 'Generated document', ar: 'المستند النهائي' }]
-    ],
+  'legal-document-automation': {
     en: {
-      title: 'Dynamic Legal Document and Contract Automation',
-      dek: 'Building contracts, standard forms and legal notices from reusable clauses and variables instead of starting from a blank page.',
-      role: 'Engineering contribution to the template and generation workflows.',
-      overview: 'Configurable generation of legal documents and contracts, standardized forms, internal labor regulations and legal notification documents, with drafting, submission and review before a document is produced.',
-      challenge: 'Contracts and legal forms repeat the same structures with different parties, terms and options. Writing each by hand is slow and invites inconsistency, especially when documents are bilingual.',
-      ownership: [
-        'Developed the dynamic template, clause and variable model and the drafting and review workflow.'
-      ],
-      architecture: 'A template defines clauses, options and replacement variables. A user selects the options, adds parties, tables and payment terms, and submits a draft for review. The approved draft produces the final bilingual document. The same model supports labor regulation sections and violation categories, and legal notices with recipients and request tracking.',
-      approach: [
-        'Documents are assembled from structured parts, clauses, variables and selections, so a change in a template applies everywhere it is used.',
-        'Bilingual content is part of the template model, not a separate copy.'
-      ],
-      challenges: [
-        ['Many variations of similar documents.', 'Reusable templates with options and variables.'],
-        ['Arabic and English versions that must match.', 'Bilingual content held in the same template.']
-      ],
-      impact: [
-        'Reusable, configurable legal document workflows.',
-        'More structured and consistent document preparation.'
-      ],
-      scope: ['Dynamic contract and form templates', 'Clauses, options, replacement variables and selections', 'Related parties, tables and payment terms', 'Bilingual document content', 'Labor regulation sections and violation categories', 'Drafting, submission, review and generation', 'Legal notification templates, recipients and request tracking'],
-      statusNote: 'Developed as part of my professional work.'
+      title: 'Legal Document and Contract Automation', short: 'Legal documents',
+      dek: 'Assembling contracts and legal notices from reusable clauses and variables instead of starting from a blank page.',
+      problem: 'Contracts and legal forms repeat the same structure with different parties, terms and options. Drafting each one by hand was slow and invited inconsistency, especially between the Arabic and English versions.',
+      solution: 'Templates define clauses, options and variables. Users choose the options, add parties and payment terms, and submit a draft for review; the approved draft produces the final bilingual document. The same model covers labor regulations and legal notices.',
+      decisions: ['Build documents from structured parts, so a change to a template applies everywhere it is used.', 'Keep both languages inside the same template rather than as separate copies.'],
+      role: ['Engineering contribution to the template model and the drafting and review workflow.'],
+      value: ['Consistent documents in both languages.', 'Less manual drafting for recurring contracts and forms.'],
+      brief: { p: 'Every contract was drafted by hand.', s: 'Bilingual templates built from reusable clauses.', r: 'Engineering contribution to the template model.', v: 'Consistent documents in both languages.' }
     },
     ar: {
-      title: 'أتمتة العقود والمستندات القانونية',
-      dek: 'بناء العقود والنماذج والإشعارات القانونية من بنود ومتغيرات قابلة لإعادة الاستخدام، بدل البدء من صفحة فارغة.',
-      role: 'مساهمة هندسية في تطوير القوالب وإجراءات توليد المستندات.',
-      overview: 'نظام قابل للتهيئة لتوليد المستندات القانونية والعقود والنماذج الموحدة ولوائح تنظيم العمل والإشعارات القانونية، يمر فيه كل مستند بالمسودة والتقديم والمراجعة قبل إصداره.',
-      challenge: 'تتكرر في العقود والنماذج القانونية البنية نفسها مع اختلاف الأطراف والشروط والخيارات. وكتابة كل منها يدويًا بطيئة وتفتح الباب لعدم الاتساق، خاصة عندما تكون المستندات بلغتين.',
-      ownership: [
-        'تطوير نموذج القوالب والبنود والمتغيرات وإجراء المسودة والمراجعة.'
-      ],
-      architecture: 'يحدد القالب البنود والخيارات والمتغيرات. يختار المستخدم الخيارات ويضيف الأطراف والجداول وشروط الدفع، ثم يقدّم المسودة للمراجعة، وتُنتج المسودة المعتمدة المستند النهائي باللغتين. ويدعم النموذج نفسه أقسام لوائح تنظيم العمل وتصنيفات المخالفات، والإشعارات القانونية بمستلميها ومتابعة طلباتها.',
-      approach: [
-        'تُجمَّع المستندات من أجزاء منظمة، بنود ومتغيرات وخيارات، فيسري أي تعديل على القالب في كل مكان يُستخدم فيه.',
-        'المحتوى باللغتين جزء من نموذج القالب، وليس نسخة منفصلة.'
-      ],
-      challenges: [
-        ['صيغ كثيرة لمستندات متشابهة.', 'قوالب قابلة لإعادة الاستخدام بخيارات ومتغيرات.'],
-        ['نسخ عربية وإنجليزية يجب أن تتطابق.', 'محتوى باللغتين داخل القالب نفسه.']
-      ],
-      impact: [
-        'إجراءات مستندات قانونية قابلة لإعادة الاستخدام والتهيئة.',
-        'إعداد أكثر تنظيمًا واتساقًا للمستندات.'
-      ],
-      scope: ['قوالب ديناميكية للعقود والنماذج', 'البنود والخيارات والمتغيرات وحقول الاختيار', 'الأطراف والجداول وشروط الدفع', 'محتوى المستندات باللغتين', 'أقسام لوائح تنظيم العمل وتصنيفات المخالفات', 'المسودة والتقديم والمراجعة والتوليد', 'قوالب الإشعارات القانونية والمستلمون ومتابعة الطلبات'],
-      statusNote: 'طُوّرت ضمن عملي المهني.'
+      title: 'أتمتة العقود والمستندات القانونية', short: 'المستندات القانونية',
+      dek: 'بناء العقود والإشعارات القانونية من بنود ومتغيرات قابلة لإعادة الاستخدام، بدل البدء من صفحة فارغة.',
+      problem: 'تتكرر في العقود والنماذج القانونية البنية نفسها مع اختلاف الأطراف والشروط والخيارات. وكانت صياغة كل مستند يدويًا تستهلك الوقت وتفتح الباب لعدم الاتساق، خاصة بين النسختين العربية والإنجليزية.',
+      solution: 'يحدد القالب البنود والخيارات والمتغيرات، فيختار المستخدم الخيارات ويضيف الأطراف وشروط الدفع ثم يقدّم المسودة للمراجعة، وتُنتج المسودة المعتمدة المستند النهائي باللغتين. ويغطي النموذج نفسه لوائح تنظيم العمل والإشعارات القانونية.',
+      decisions: ['بناء المستندات من أجزاء منظمة، فينعكس أي تعديل على القالب في كل مكان يُستخدم فيه.', 'حفظ اللغتين داخل القالب نفسه بدل نسختين منفصلتين.'],
+      role: ['مساهمة هندسية في نموذج القوالب وإجراءات الصياغة والمراجعة.'],
+      value: ['مستندات متسقة باللغتين.', 'صياغة يدوية أقل للعقود والنماذج المتكررة.'],
+      brief: { p: 'كل عقد يُصاغ يدويًا من البداية.', s: 'قوالب ثنائية اللغة مبنية من بنود قابلة لإعادة الاستخدام.', r: 'مساهمة هندسية في نموذج القوالب.', v: 'مستندات متسقة باللغتين.' }
     }
   }
-];
+};
+export const cases = caseData.map(c => ({ ...c, en: { ...copy[c.slug].en, scope: c.scope.en }, ar: { ...copy[c.slug].ar, scope: c.scope.ar } }));
 
-/* ---------- archive (on the home page; no separate pages) ---------- */
-export const archive = [
-  { id: 'employee-services', domain: 'hr', org: null, status: 'developed', related: 'workforce-payroll',
-    en: { title: 'Employee self-service and talent management', text: 'Employee portal for attendance corrections, leave and approvals, tasks and time, employee documents with expiry reminders, personnel and appraisal records, and recruitment with applicant qualifications and résumés.', tags: ['Employee portals', 'HRIS', 'Recruitment', 'Access control'] },
-    ar: { title: 'الخدمات الذاتية وإدارة الموظفين والتوظيف', text: 'بوابة للموظفين لتصحيح الحضور والإجازات والموافقات والمهام والوقت، ومستندات الموظفين مع تذكيرات الانتهاء، والسجلات الوظيفية وسجلات التقييم، والتوظيف مع مؤهلات المتقدمين وسيرهم الذاتية.', tags: ['بوابات الموظفين', 'أنظمة الموارد البشرية', 'التوظيف', 'الصلاحيات'] } },
-  { id: 'performance-gamification', domain: 'hr', org: 'Maten Investment Company', status: 'ongoing', related: 'workforce-payroll',
-    en: { title: 'Employee performance, assessment and rewards', text: 'Configurable points, levels and rewards, automated and recurring points, remote-work rewards, onboarding, and management of Birkman assessment records, integrated with HR and payroll.', tags: ['Business rules', 'HR automation', 'Assessment data'] },
-    ar: { title: 'أداء الموظفين والتقييم والمكافآت', text: 'نقاط ومستويات ومكافآت قابلة للتهيئة، ونقاط آلية ودورية، ومكافآت العمل عن بُعد، وتأهيل الموظفين الجدد، وإدارة سجلات تقييمات Birkman، بتكامل مع الموارد البشرية والرواتب.', tags: ['قواعد الأعمال', 'أتمتة الموارد البشرية', 'بيانات التقييم'] } },
-  { id: 'messaging-automation', domain: 'platform', org: null, status: 'developed', related: 'legal-operations',
-    en: { title: 'Enterprise messaging and workflow automation', text: 'Telegram API integrations, customized WhatsApp and helpdesk messaging, application notifications and employee announcements, webhook integrations and scheduled synchronization jobs with error logging and retries.', tags: ['Telegram API', 'Webhooks', 'Scheduled jobs', 'Messaging'] },
-    ar: { title: 'المراسلة المؤسسية وأتمتة الإجراءات', text: 'تكاملات Telegram API، وتخصيص المراسلة عبر WhatsApp والتذاكر، وإشعارات التطبيقات وإعلانات الموظفين، وتكاملات Webhooks ومهام مزامنة مجدولة مع تسجيل الأخطاء وإعادة المحاولة.', tags: ['Telegram API', 'Webhooks', 'المهام المجدولة', 'المراسلة'] } },
-  { id: 'erp-platform-engineering', domain: 'platform', org: null, status: 'ongoing', related: null,
-    en: { title: 'ERP platform engineering', text: 'The shared engineering behind the systems above: custom module design and maintenance, data models and cross-module integration, interface and report customization, Arabic typography and language switching, issue tracking, and release management across staging and production.', tags: ['ERP architecture', 'Modular development', 'Localization', 'Releases'] },
-    ar: { title: 'هندسة منصة ERP', text: 'العمل الهندسي المشترك خلف الأنظمة السابقة: تصميم الوحدات المخصصة وصيانتها، ونماذج البيانات والتكامل بين الوحدات، وتخصيص الواجهات والتقارير، والخطوط العربية والتبديل بين اللغات، ومتابعة المشكلات، وإدارة الإصدارات بين بيئتي الاختبار والإنتاج.', tags: ['معمارية ERP', 'التطوير المعياري', 'التعريب', 'الإصدارات'] } }
-];
+/* ---------- more work ---------- */
+const archiveCopy = {
+  'employee-services': {
+    en: { title: 'Employee self-service', text: 'A portal for attendance corrections, leave and approvals, employee documents with expiry reminders, and recruitment.' },
+    ar: { title: 'الخدمات الذاتية للموظفين', text: 'بوابة لتصحيح الحضور والإجازات والموافقات، ومستندات الموظفين مع تذكيرات انتهائها، والتوظيف.' } },
+  'performance-gamification': {
+    en: { title: 'Performance and recognition', text: 'Configurable points, levels and rewards, and assessment records, integrated with HR and payroll.' },
+    ar: { title: 'الأداء والتقدير الوظيفي', text: 'نقاط ومستويات ومكافآت قابلة للتهيئة، وسجلات للتقييم، متكاملة مع الموارد البشرية والرواتب.' } },
+  'messaging-automation': {
+    en: { title: 'Messaging and integration', text: 'Telegram and WhatsApp integrations, application notifications, and scheduled synchronization jobs with error logging and retries.' },
+    ar: { title: 'التكامل وأتمتة المراسلة', text: 'تكاملات Telegram وWhatsApp وإشعارات التطبيقات، ومهام مزامنة مجدولة مع تسجيل الأخطاء وإعادة المحاولة.' } },
+  'erp-platform-engineering': {
+    en: { title: 'Enterprise platform engineering', text: 'The shared engineering behind these systems: module design, data models, Arabic localization and release management.' },
+    ar: { title: 'هندسة المنصة المؤسسية', text: 'العمل الهندسي المشترك خلف هذه الأنظمة: تصميم الوحدات، ونماذج البيانات، والتعريب، وإدارة الإصدارات.' } }
+};
+export const archive = archiveData.map(a => ({ ...a, ...archiveCopy[a.id] }));
 
-/* Older shared links: #project-<old id> → new location */
 export const legacy = (() => {
   const m = {};
   cases.forEach(c => c.aliases.forEach(a => { m[a] = `/work/${c.slug}/`; }));
@@ -712,21 +362,13 @@ export const legacy = (() => {
   return m;
 })();
 
-/* ---------- résumé (public; no phone, no undergraduate entry) ---------- */
+/* ---------- résumé ---------- */
 export const resume = {
   en: {
-    summary: 'Lead software developer and technical project manager with 5+ years designing, building and delivering enterprise applications for HR and payroll, education, finance, legal services and corporate governance. Leads a development team that develops and maintains 30+ custom Odoo modules, with hands-on work in Python, JavaScript, PostgreSQL, workflow automation and systems integration. Currently studying for an MSc in Data Science at NTU Singapore.',
-    projects: [
-      ['workforce-payroll', 'Integrated attendance, schedules, work entries, overtime, payroll adjustments and approvals, including biometric device integration.'],
-      ['school-platform', 'Designed and deployed connected workflows for students, guardians, teachers and administration: admission, academic records, attendance, portals, reporting and fees.'],
-      ['legal-operations', 'Digitized case, consultation, client portal, document and legal service workflows, with Telegram notifications.'],
-      ['financial-custody', 'Customized expense, purchasing, cash and asset custody, settlement and financial approval processes.'],
-      ['governance-compliance', 'Structured obligation, meeting, decision and voting workflows.'],
-      ['legal-document-automation', 'Configurable contract and document generation from reusable clauses, variables and templates.']
-    ],
+    summary: 'Lead software developer and technical project manager with 5+ years building enterprise systems for HR and payroll, education, finance, legal services and corporate governance. Leads a development team that develops and maintains 30+ custom Odoo modules, working hands-on in Python, JavaScript and PostgreSQL across workflow automation and systems integration. Completing an MSc in Data Science at Nanyang Technological University, Singapore (expected 2027).',
     skills: [
       ['Engineering', 'Python, JavaScript, SQL, PostgreSQL, XML, HTML, CSS; Odoo ERP 15–19, Odoo ORM, OWL, QWeb'],
-      ['Architecture and data', 'ERP architecture, modular development, relational data modeling, workflow automation, document management'],
+      ['Architecture and data', 'Enterprise architecture, modular development, relational data modeling, workflow automation, document management'],
       ['Integration', 'REST APIs, webhooks, hardware integration, messaging integrations, data synchronization, scheduled jobs'],
       ['Delivery', 'Git, GitHub, Odoo.sh, staging and production environments, debugging, release management'],
       ['Leadership', 'Development team leadership, technical project management, requirements analysis, solution design'],
@@ -734,158 +376,14 @@ export const resume = {
     ]
   },
   ar: {
-    summary: 'قائدة تطوير برمجيات ومديرة مشاريع تقنية بخبرة تتجاوز خمس سنوات في تصميم وبناء وتسليم تطبيقات مؤسسية للموارد البشرية والرواتب والتعليم والمالية والخدمات القانونية والحوكمة المؤسسية. أقود فريق تطوير يطوّر ويصون أكثر من ٣٠ وحدة Odoo مخصصة، مع عمل مباشر في Python وJavaScript وPostgreSQL وأتمتة الإجراءات وتكامل الأنظمة. أدرس حاليًا ماجستير علم البيانات في جامعة نانيانغ التقنية في سنغافورة.',
-    projects: [
-      ['workforce-payroll', 'ربط الحضور والجداول وسجلات العمل والعمل الإضافي وتعديلات الرواتب والاعتمادات، بما يشمل التكامل مع أجهزة البصمة.'],
-      ['school-platform', 'تصميم وإطلاق إجراءات مترابطة للطلاب وأولياء الأمور والمعلمين والإدارة: القبول والسجلات الأكاديمية والحضور والبوابات والتقارير والرسوم.'],
-      ['legal-operations', 'رقمنة إجراءات القضايا والاستشارات وبوابة العملاء والمستندات والخدمات القانونية، مع إشعارات Telegram.'],
-      ['financial-custody', 'تخصيص إجراءات المصروفات والشراء والعهد المالية والعينية والتسويات والاعتمادات المالية.'],
-      ['governance-compliance', 'إجراءات منظمة للالتزامات والاجتماعات والقرارات والتصويت.'],
-      ['legal-document-automation', 'توليد العقود والمستندات من بنود ومتغيرات وقوالب قابلة لإعادة الاستخدام.']
-    ],
+    summary: 'قائدة تطوير برمجيات ومديرة مشاريع تقنية بخبرة تزيد على خمس سنوات في بناء أنظمة مؤسسية للموارد البشرية والرواتب والتعليم والمالية والخدمات القانونية والحوكمة المؤسسية. أقود فريق تطوير يطوّر ويصون أكثر من ٣٠ وحدة Odoo مخصصة، مع عمل مباشر في Python وJavaScript وPostgreSQL وأتمتة الإجراءات وتكامل الأنظمة. أدرس ماجستير علم البيانات في جامعة نانيانغ التقنية بسنغافورة، والتخرج المتوقع في ٢٠٢٧.',
     skills: [
       ['الهندسة', 'Python وJavaScript وSQL وPostgreSQL وXML وHTML وCSS؛ Odoo ERP 15–19 وOdoo ORM وOWL وQWeb'],
-      ['المعمارية والبيانات', 'معمارية أنظمة ERP، والتطوير المعياري، ونمذجة البيانات العلائقية، وأتمتة الإجراءات، وإدارة المستندات'],
+      ['المعمارية والبيانات', 'هندسة الأنظمة المؤسسية، والتطوير المعياري، ونمذجة البيانات العلائقية، وأتمتة الإجراءات، وإدارة المستندات'],
       ['التكامل', 'REST APIs وWebhooks والتكامل مع الأجهزة وتكاملات المراسلة ومزامنة البيانات والمهام المجدولة'],
       ['التنفيذ والإصدارات', 'Git وGitHub وOdoo.sh، وبيئات الاختبار والإنتاج، وتصحيح الأخطاء، وإدارة الإصدارات'],
       ['القيادة', 'قيادة فرق التطوير، وإدارة المشاريع التقنية، وتحليل المتطلبات، وتصميم الحلول'],
-      ['الصلاحيات والتقارير', 'التحكم في الصلاحيات حسب الأدوار، وقواعد السجلات، والوصول متعدد الشركات، والمصادقة في البوابات، ولوحات المعلومات']
+      ['الصلاحيات والتقارير', 'الصلاحيات حسب الأدوار، وقواعد السجلات، والوصول متعدد الشركات، والمصادقة في البوابات، ولوحات المعلومات']
     ]
-  }
-};
-
-/*
- * Refinement layer (29 Dec 2026).
- * caseExtra: per-case engineering diagram labels, integration tags and a three-line brief
- * (challenge, my part, result) used on the home explorer and at the top of each case page.
- * Every line restates approved case content; nothing here adds a claim.
- */
-export const caseExtra = {
-  'workforce-payroll': {
-    layers: [{ en: 'Sources', ar: 'المصادر' }, { en: 'Validation', ar: 'التحقق' }, { en: 'Schedule engine', ar: 'محرك الجداول' }, { en: 'Rules and approvals', ar: 'القواعد والاعتمادات' }, { en: 'Outputs', ar: 'المخرجات' }],
-    tags: ['BioStar 2 API', 'Scheduled sync', 'Location and IP rules', 'Approval workflow'],
-    pattern: 'grid',
-    brief: {
-      en: { c: 'Attendance and payroll ran as separate steps, so exceptions surfaced only at month end.', r: 'Led the workflow design and the team that built it.', o: 'One traceable flow from device punch to approved payslip.' },
-      ar: { c: 'كان الحضور والرواتب خطوتين منفصلتين، فلا تظهر الاستثناءات إلا في نهاية الشهر.', r: 'قدت تصميم الإجراءات والفريق الذي نفّذها.', o: 'مسار واحد قابل للتتبع من بصمة الجهاز إلى مسير الراتب المعتمد.' }
-    }
-  },
-  'school-platform': {
-    layers: [{ en: 'Intake', ar: 'الاستقبال' }, { en: 'Core records', ar: 'السجلات الأساسية' }, { en: 'Services', ar: 'الخدمات' }],
-    tags: ['National ID sign-up', 'OTP sign-in', 'OWL timetable grid', 'QWeb reports'],
-    pattern: 'timetable',
-    brief: {
-      en: { c: 'Academic, administrative and financial work lived in separate places.', r: 'Designed and deployed the platform; lead the team that maintains it.', o: 'One system with a portal for each role and school-wide reporting.' },
-      ar: { c: 'كانت الأعمال الأكاديمية والإدارية والمالية موزعة في أماكن منفصلة.', r: 'صممت المنصة وأطلقتها، وأقود الفريق الذي يطوّرها.', o: 'نظام واحد ببوابة لكل دور وتقارير على مستوى المدرسة.' }
-    }
-  },
-  'legal-operations': {
-    layers: [{ en: 'Intake', ar: 'الاستقبال' }, { en: 'Matters', ar: 'الملفات' }, { en: 'Work', ar: 'التنفيذ' }, { en: 'Channels', ar: 'قنوات التواصل' }],
-    tags: ['Telegram API', 'Client portal', 'Service stages', 'Document tracking'],
-    pattern: 'pipeline',
-    brief: {
-      en: { c: 'Cases, consultations and client updates had no shared digital record.', r: 'Designed and built the platform as the firm’s developer.', o: 'Digitized legal services with a client portal and instant notifications.' },
-      ar: { c: 'لم يكن للقضايا والاستشارات وتحديثات العملاء سجل رقمي مشترك.', r: 'صممت المنصة وبنيتها بصفتي مطوّرة البرمجيات في المكتب.', o: 'خدمات قانونية رقمية مع بوابة للعملاء وإشعارات فورية.' }
-    }
-  },
-  'financial-custody': {
-    layers: [{ en: 'Requests', ar: 'الطلبات' }, { en: 'Control', ar: 'الرقابة' }, { en: 'Settlement', ar: 'التسوية' }, { en: 'Accounting', ar: 'المحاسبة' }],
-    tags: ['Multi-level approvals', 'Custody tracking', 'Accounting entries', 'Budget reports'],
-    pattern: 'ledger',
-    brief: {
-      en: { c: 'Requests, custody and approvals were followed up separately.', r: 'Engineering contribution to the custom financial workflows.', o: 'One controlled path from request to accounting entry.' },
-      ar: { c: 'كانت الطلبات والعهد والاعتمادات تُتابع كلٌّ على حدة.', r: 'مساهمة هندسية في تطوير الإجراءات المالية المخصصة.', o: 'مسار واحد منضبط من الطلب حتى القيد المحاسبي.' }
-    }
-  },
-  'governance-compliance': {
-    layers: [{ en: 'Entities', ar: 'الجهات' }, { en: 'Requirements', ar: 'المتطلبات' }, { en: 'Follow-up', ar: 'المتابعة' }, { en: 'Records', ar: 'السجلات' }],
-    tags: ['Obligation tracking', 'Voting', 'Minutes', 'Digital signatures'],
-    pattern: 'vote',
-    brief: {
-      en: { c: 'Regulatory obligations and board decisions were hard to trace.', r: 'Developed the compliance and document-tracking workflows.', o: 'Structured follow-up of obligations and traceable decisions.' },
-      ar: { c: 'كان تتبع الالتزامات النظامية وقرارات المجالس صعبًا.', r: 'طوّرت إجراءات الامتثال وتتبع المستندات.', o: 'متابعة منظمة للالتزامات وقرارات قابلة للتتبع.' }
-    }
-  },
-  'legal-document-automation': {
-    layers: [{ en: 'Library', ar: 'المكتبة' }, { en: 'Inputs', ar: 'المدخلات' }, { en: 'Review', ar: 'المراجعة' }, { en: 'Output', ar: 'المخرج' }],
-    tags: ['Reusable clauses', 'Variables', 'Conditional sections', 'Generated documents'],
-    pattern: 'doc',
-    brief: {
-      en: { c: 'Each contract and legal document was prepared from scratch.', r: 'Engineering contribution to the template and generation workflows.', o: 'Configurable templates that produce consistent drafts.' },
-      ar: { c: 'كان كل عقد ومستند قانوني يُعدّ من البداية.', r: 'مساهمة هندسية في تطوير القوالب وإجراءات التوليد.', o: 'قوالب قابلة للتهيئة تُنتج مسودات متسقة.' }
-    }
-  }
-};
-
-/*
- * Engineering Impact. Only documented outcomes from approved case content.
- * metrics: measured before/after figures. Leave empty until Afnan supplies figures she
- * approves for publication; the site renders a chart only when this list has entries.
- *   { area, en, ar, before, after, unit, period }   (lower is better unless better: 'up')
- */
-export const impact = {
-  metrics: [],
-  shifts: [
-    { case: 'workforce-payroll', area: { en: 'Integration', ar: 'التكامل' },
-      en: { b: 'Attendance moved from devices to payroll through separate manual steps.', a: 'Devices sync on a schedule; work entries feed payroll directly.' },
-      ar: { b: 'تنتقل بيانات الحضور من الأجهزة إلى الرواتب عبر خطوات يدوية منفصلة.', a: 'مزامنة مجدولة مع الأجهزة، وسجلات عمل تغذي الرواتب مباشرة.' } },
-    { case: 'workforce-payroll', area: { en: 'Data integrity', ar: 'سلامة البيانات' },
-      en: { b: 'Exceptions were interpreted at month end and adjustments were hard to explain.', a: 'Every deduction is its own record, linked to its cause and approved before payslips.' },
-      ar: { b: 'تُفسَّر الاستثناءات في نهاية الشهر، ويصعب تفسير التعديلات.', a: 'كل خصم سجل مستقل مرتبط بسببه ومعتمد قبل إصدار المسير.' } },
-    { case: 'school-platform', area: { en: 'Consolidation', ar: 'التوحيد' },
-      en: { b: 'Academic, administrative and financial processes handled apart.', a: 'One platform, with a portal for each role and shared reporting.' },
-      ar: { b: 'العمليات الأكاديمية والإدارية والمالية تُدار منفصلة.', a: 'منصة واحدة ببوابة لكل دور وتقارير مشتركة.' } },
-    { case: 'legal-operations', area: { en: 'Digitization', ar: 'الرقمنة' },
-      en: { b: 'Case follow-up and client updates without a shared record.', a: 'Digital case workflow, client portal and Telegram notifications.' },
-      ar: { b: 'متابعة القضايا وتحديثات العملاء دون سجل مشترك.', a: 'مسار رقمي للقضايا وبوابة للعملاء وإشعارات Telegram.' } }
-  ],
-  delivery: {
-    en: [
-      { k: '15 → 19', v: 'Odoo versions the applications have been built and maintained on' },
-      { k: 'Developer → Lead', v: 'from building one firm’s legal platform in 2021 to leading a development team today' },
-      { k: 'Staging → Production', v: 'release flow with Git, GitHub and Odoo.sh, including debugging and release management' }
-    ],
-    ar: [
-      { k: '15 ← 19', v: 'إصدارات Odoo التي بُنيت عليها التطبيقات وصيانتها' },
-      { k: 'مطوّرة ← قائدة', v: 'من بناء منصة قانونية لمكتب واحد في ٢٠٢١ إلى قيادة فريق تطوير اليوم' },
-      { k: 'الاختبار ← الإنتاج', v: 'نقل التحديثات من بيئة الاختبار إلى الإنتاج بإدارة منظمة للإصدارات وتصحيح الأخطاء' }
-    ]
-  },
-  versions: [15, 16, 17, 18, 19]
-};
-
-/* Education: the bridge from enterprise engineering to data science, and room to grow. */
-export const eduExtra = {
-  en: {
-    from: 'From enterprise systems', to: 'Toward data science and AI',
-    pairs: [
-      ['Relational data models', 'Data systems'],
-      ['Reports and dashboards', 'Data visualisation'],
-      ['Business rules and workflows', 'Machine learning'],
-      ['Legal documents and templates', 'Natural language processing']
-    ],
-    bridge: 'Years of modeling business data and rules now meet the methods that learn from that data.',
-    slots: [
-      { t: 'Academic projects', s: 'Added as they are completed' },
-      { t: 'Capstone project', s: 'Added once it starts' },
-      { t: 'Research and writing', s: 'Added when published' }
-    ],
-    semester: 'Semester 1'
-  },
-  ar: {
-    from: 'من الأنظمة المؤسسية', to: 'إلى علم البيانات والذكاء الاصطناعي',
-    pairs: [
-      ['نماذج البيانات العلائقية', 'أنظمة البيانات'],
-      ['التقارير ولوحات المعلومات', 'عرض البيانات'],
-      ['قواعد الأعمال والإجراءات', 'تعلم الآلة'],
-      ['المستندات والقوالب القانونية', 'معالجة اللغات الطبيعية']
-    ],
-    bridge: 'سنوات من نمذجة بيانات الأعمال وقواعدها تلتقي الآن بالأساليب التي تتعلم من هذه البيانات.',
-    slots: [
-      { t: 'المشاريع الأكاديمية', s: 'تُضاف عند اكتمالها' },
-      { t: 'مشروع التخرج', s: 'يُضاف عند بدئه' },
-      { t: 'الأبحاث والكتابات', s: 'تُضاف عند نشرها' }
-    ],
-    semester: 'الفصل الأول'
   }
 };
